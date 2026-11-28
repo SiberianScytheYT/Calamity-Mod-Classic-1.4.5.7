@@ -962,10 +962,10 @@ namespace CalRD
             {
                 { "Terraria KingSlime", new List<int>() { ItemType<KnowledgeKingSlime>() } },
                 { "Terraria EyeofCthulhu", new List<int>() { ItemType<KnowledgeEyeofCthulhu>() } },
-                { "Terraria EaterofWorldsHead", new List<int>() { ItemType<KnowledgeEaterofWorlds>(), ItemType<KnowledgeCorruption>() } },
+                { "Terraria EaterofWorlds", new List<int>() { ItemType<KnowledgeEaterofWorlds>(), ItemType<KnowledgeCorruption>() } },
                 { "Terraria BrainofCthulhu", new List<int>() { ItemType<KnowledgeBrainofCthulhu>(), ItemType<KnowledgeCrimson>() } },
                 { "Terraria QueenBee", new List<int>() { ItemType<KnowledgeQueenBee>() } },
-                { "Terraria SkeletronHead", new List<int>() { ItemType<KnowledgeSkeletron>() } },
+                { "Terraria Skeletron", new List<int>() { ItemType<KnowledgeSkeletron>() } },
                 { "Terraria WallofFlesh", new List<int>() { ItemType<KnowledgeWallofFlesh>(), ItemType<KnowledgeUnderworld>(), ItemType<IbarakiBox>() } },
                 { "Terraria TheTwins", new List<int>() { ItemType<KnowledgeTwins>(), ItemType<KnowledgeMechs>() } },
                 { "Terraria TheDestroyer", new List<int>() { ItemType<KnowledgeDestroyer>(), ItemType<KnowledgeMechs>() } },
