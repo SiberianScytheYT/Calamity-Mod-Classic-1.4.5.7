@@ -12,7 +12,7 @@ namespace CalRD.Items.Placeables.FurnitureAstral
 
         public override void SetDefaults()
         {
-            Item.SetNameOverride("Monolith Bookcase");
+            // Item.SetNameOverride("Monolith Bookcase");
             Item.width = 28;
             Item.height = 20;
             Item.maxStack = 999;

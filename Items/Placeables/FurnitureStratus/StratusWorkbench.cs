@@ -11,7 +11,7 @@ namespace CalRD.Items.Placeables.FurnitureStratus
 
         public override void SetDefaults()
         {
-            Item.SetNameOverride("Stratus Work Bench");
+            // Item.SetNameOverride("Stratus Work Bench");
             Item.width = 26;
             Item.height = 26;
             Item.maxStack = 999;

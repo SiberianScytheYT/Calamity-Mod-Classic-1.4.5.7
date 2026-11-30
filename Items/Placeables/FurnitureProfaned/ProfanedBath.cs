@@ -12,7 +12,7 @@ namespace CalRD.Items.Placeables.FurnitureProfaned
 
         public override void SetDefaults()
         {
-            Item.SetNameOverride("Profaned Bathtub");
+            // Item.SetNameOverride("Profaned Bathtub");
             Item.width = 28;
             Item.height = 20;
             Item.maxStack = 999;

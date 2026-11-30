@@ -12,7 +12,7 @@ namespace CalRD.Items.Placeables.FurnitureOccult
 
         public override void SetDefaults()
         {
-            Item.SetNameOverride("Otherworldly Piano");
+            // Item.SetNameOverride("Otherworldly Piano");
             Item.width = 28;
             Item.height = 20;
             Item.maxStack = 999;

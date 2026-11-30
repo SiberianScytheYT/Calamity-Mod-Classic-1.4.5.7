@@ -13,7 +13,7 @@ namespace CalRD.Items.Placeables.FurnitureOccult
 
         public override void SetDefaults()
         {
-            Item.SetNameOverride("Otherworldly Lantern");
+            // Item.SetNameOverride("Otherworldly Lantern");
             Item.width = 28;
             Item.height = 20;
             Item.maxStack = 999;

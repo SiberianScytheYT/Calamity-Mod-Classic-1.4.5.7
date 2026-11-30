@@ -12,7 +12,7 @@ namespace CalRD.Items.Placeables.FurnitureVoid
 
         public override void SetDefaults()
         {
-            Item.SetNameOverride("Void Bathtub");
+            // Item.SetNameOverride("Void Bathtub");
             Item.width = 28;
             Item.height = 20;
             Item.maxStack = 999;

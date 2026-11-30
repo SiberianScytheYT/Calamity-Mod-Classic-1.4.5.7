@@ -13,7 +13,7 @@ namespace CalRD.Items.Placeables.FurnitureCosmilite
 
         public override void SetDefaults()
         {
-            Item.SetNameOverride("Cosmilite Work Bench");
+            // Item.SetNameOverride("Cosmilite Work Bench");
             Item.width = 28;
             Item.height = 14;
             Item.maxStack = 99;

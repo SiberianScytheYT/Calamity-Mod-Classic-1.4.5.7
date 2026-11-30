@@ -13,7 +13,7 @@ namespace CalRD.Items.Placeables.FurnitureAshen
 
         public override void SetDefaults()
         {
-            Item.SetNameOverride("Ashen Bathtub");
+            // Item.SetNameOverride("Ashen Bathtub");
             Item.width = 28;
             Item.height = 20;
             Item.maxStack = 999;

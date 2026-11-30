@@ -12,7 +12,7 @@ namespace CalRD.Items.Placeables.FurnitureStatigel
 
         public override void SetDefaults()
         {
-            Item.SetNameOverride("Statigel Bathtub");
+            // Item.SetNameOverride("Statigel Bathtub");
             Item.width = 28;
             Item.height = 20;
             Item.maxStack = 999;

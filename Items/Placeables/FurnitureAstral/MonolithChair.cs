@@ -12,7 +12,7 @@ namespace CalRD.Items.Placeables.FurnitureAstral
 
         public override void SetDefaults()
         {
-            Item.SetNameOverride("Monolith Chair");
+            // Item.SetNameOverride("Monolith Chair");
             Item.width = 28;
             Item.height = 20;
             Item.maxStack = 999;

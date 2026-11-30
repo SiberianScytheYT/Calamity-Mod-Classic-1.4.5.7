@@ -12,7 +12,7 @@ namespace CalRD.Items.Placeables.FurnitureStatigel
 
         public override void SetDefaults()
         {
-            Item.SetNameOverride("Statigel Work Bench");
+            // Item.SetNameOverride("Statigel Work Bench");
             Item.width = 28;
             Item.height = 14;
             Item.maxStack = 99;

@@ -13,7 +13,7 @@ namespace CalRD.Items.Placeables.FurnitureAshen
 
         public override void SetDefaults()
         {
-            Item.SetNameOverride("Ashen Work Bench");
+            // Item.SetNameOverride("Ashen Work Bench");
             Item.width = 28;
             Item.height = 14;
             Item.maxStack = 99;

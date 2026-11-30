@@ -14,7 +14,7 @@ namespace CalRD.Items.Placeables.FurnitureOccult
 
         public override void SetDefaults()
         {
-            Item.SetNameOverride("Otherworldly Stone");
+            // Item.SetNameOverride("Otherworldly Stone");
             Item.width = 12;
             Item.height = 12;
             Item.maxStack = 999;

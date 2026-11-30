@@ -12,7 +12,7 @@ namespace CalRD.Items.Placeables.FurnitureOccult
 
         public override void SetDefaults()
         {
-            Item.SetNameOverride("Otherworldly Platform");
+            // Item.SetNameOverride("Otherworldly Platform");
             Item.width = 8;
             Item.height = 10;
             Item.maxStack = 999;

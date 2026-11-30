@@ -12,7 +12,7 @@ namespace CalRD.Items.Placeables.FurnitureAshen
 
         public override void SetDefaults()
         {
-            Item.SetNameOverride("Ashen Pipe Organ");
+            // Item.SetNameOverride("Ashen Pipe Organ");
             Item.width = 26;
             Item.height = 26;
             Item.maxStack = 99;

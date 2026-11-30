@@ -13,7 +13,7 @@ namespace CalRD.Items.Placeables.Walls
 
         public override void SetDefaults()
         {
-            Item.SetNameOverride("Otherworldly Stone Wall");
+            // Item.SetNameOverride("Otherworldly Stone Wall");
             Item.width = 12;
             Item.height = 12;
             Item.maxStack = 999;

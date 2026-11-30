@@ -12,7 +12,7 @@ namespace CalRD.Items.Placeables.FurnitureProfaned
 
         public override void SetDefaults()
         {
-            Item.SetNameOverride("Profaned Work Bench");
+            // Item.SetNameOverride("Profaned Work Bench");
             Item.width = 28;
             Item.height = 14;
             Item.maxStack = 99;

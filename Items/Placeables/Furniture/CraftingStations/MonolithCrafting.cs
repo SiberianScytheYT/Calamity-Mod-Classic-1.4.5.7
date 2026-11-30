@@ -14,7 +14,7 @@ namespace CalRD.Items.Placeables.Furniture.CraftingStations
 
         public override void SetDefaults()
         {
-            Item.SetNameOverride("Monolith Amalgam");
+            // Item.SetNameOverride("Monolith Amalgam");
             Item.width = 28;
             Item.height = 20;
             Item.maxStack = 999;

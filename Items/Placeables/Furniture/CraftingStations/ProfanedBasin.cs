@@ -16,7 +16,7 @@ namespace CalRD.Items.Placeables.Furniture.CraftingStations
 
         public override void SetDefaults()
         {
-            Item.SetNameOverride("Profaned Crucible");
+            // Item.SetNameOverride("Profaned Crucible");
             Item.width = 8;
             Item.height = 10;
             Item.maxStack = 999;

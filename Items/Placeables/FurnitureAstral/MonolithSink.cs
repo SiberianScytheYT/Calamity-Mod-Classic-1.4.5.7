@@ -15,7 +15,7 @@ namespace CalRD.Items.Placeables.FurnitureAstral
 
         public override void SetDefaults()
         {
-            Item.SetNameOverride("Monolith Sink");
+            // Item.SetNameOverride("Monolith Sink");
             Item.width = 28;
             Item.height = 20;
             Item.maxStack = 999;

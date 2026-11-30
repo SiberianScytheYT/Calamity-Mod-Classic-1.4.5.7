@@ -2879,12 +2879,12 @@ Items: {
 
 	OccultStoneWall: {
 		Tooltip: ""
-		DisplayName: Occult Stone Wall
+		DisplayName: Otherworldly Stone Wall
 	}
 
 	OccultStone: {
 		Tooltip: ""
-		DisplayName: Occult Stone
+		DisplayName: Otherworldly Stone
 	}
 
 	NavystoneWallSafe: {
@@ -3294,7 +3294,7 @@ Items: {
 
 	VoidWorkbench: {
 		Tooltip: ""
-		DisplayName: Void Workbench
+		DisplayName: Void Work Bench
 	}
 
 	VoidTable: {
@@ -3339,7 +3339,7 @@ Items: {
 
 	VoidClock: {
 		Tooltip: ""
-		DisplayName: Void Clock
+		DisplayName: Void Obelisk
 	}
 
 	VoidChest: {
@@ -3379,7 +3379,7 @@ Items: {
 
 	VoidBath: {
 		Tooltip: ""
-		DisplayName: Void Bath
+		DisplayName: Void Bathtub
 	}
 
 	SmoothVoidstonePlatform: {
@@ -3394,7 +3394,7 @@ Items: {
 
 	StratusWorkbench: {
 		Tooltip: ""
-		DisplayName: Stratus Workbench
+		DisplayName: Stratus Work Bench
 	}
 
 	StratusTable: {
@@ -3494,7 +3494,7 @@ Items: {
 
 	StatigelWorkbench: {
 		Tooltip: ""
-		DisplayName: Statigel Workbench
+		DisplayName: Statigel Work Bench
 	}
 
 	StatigelTable: {
@@ -3589,7 +3589,7 @@ Items: {
 
 	StatigelBath: {
 		Tooltip: ""
-		DisplayName: Statigel Bath
+		DisplayName: Statigel Bathtub
 	}
 
 	SilvaWorkBench: {
@@ -3694,7 +3694,7 @@ Items: {
 
 	ProfanedWorkbench: {
 		Tooltip: ""
-		DisplayName: Profaned Workbench
+		DisplayName: Profaned Work Bench
 	}
 
 	ProfanedTable: {
@@ -3784,7 +3784,7 @@ Items: {
 
 	ProfanedBath: {
 		Tooltip: ""
-		DisplayName: Profaned Bath
+		DisplayName: Profaned Bathtub
 	}
 
 	PlaguedPlateWorkbench: {
@@ -3884,97 +3884,97 @@ Items: {
 
 	OccultWorkBench: {
 		Tooltip: ""
-		DisplayName: Occult Work Bench
+		DisplayName: Otherworldly Work Bench
 	}
 
 	OccultTable: {
 		Tooltip: ""
-		DisplayName: Occult Table
+		DisplayName: Otherworldly Table
 	}
 
 	OccultSofa: {
 		Tooltip: ""
-		DisplayName: Occult Sofa
+		DisplayName: Otherworldly Sofa
 	}
 
 	OccultSink: {
-		DisplayName: Occult Sink
+		DisplayName: Otherworldly Sink
 		Tooltip: Counts as a water source
 	}
 
 	OccultPlatform: {
 		Tooltip: ""
-		DisplayName: Occult Platform
+		DisplayName: Otherworldly Platform
 	}
 
 	OccultPiano: {
 		Tooltip: ""
-		DisplayName: Occult Piano
+		DisplayName: Otherworldly Piano
 	}
 
 	OccultLantern: {
 		Tooltip: ""
-		DisplayName: Occult Lantern
+		DisplayName: Otherworldly Lantern
 	}
 
 	OccultLamp: {
 		Tooltip: ""
-		DisplayName: Occult Lamp
+		DisplayName: Otherworldly Lamp
 	}
 
 	OccultDresser: {
 		Tooltip: ""
-		DisplayName: Occult Dresser
+		DisplayName: Otherworldly Dresser
 	}
 
 	OccultDoor: {
 		Tooltip: ""
-		DisplayName: Occult Door
+		DisplayName: Otherworldly Door
 	}
 
 	OccultClock: {
 		Tooltip: ""
-		DisplayName: Occult Clock
+		DisplayName: Otherworldly Clock
 	}
 
 	OccultChest: {
 		Tooltip: ""
-		DisplayName: Occult Chest
+		DisplayName: Otherworldly Chest
 	}
 
 	OccultChandelier: {
 		Tooltip: ""
-		DisplayName: Occult Chandelier
+		DisplayName: Otherworldly Chandelier
 	}
 
 	OccultChair: {
 		Tooltip: ""
-		DisplayName: Occult Chair
+		DisplayName: Otherworldly Chair
 	}
 
 	OccultCandle: {
 		Tooltip: ""
-		DisplayName: Occult Candle
+		DisplayName: Otherworldly Candle
 	}
 
 	OccultCandelabra: {
 		Tooltip: ""
-		DisplayName: Occult Candelabra
+		DisplayName: Otherworldly Candelabra
 	}
 
 	OccultBookcase: {
 		Tooltip: ""
-		DisplayName: Occult Bookcase
+		DisplayName: Otherworldly Bookcase
 	}
 
 	OccultBed: {
 		Tooltip: ""
-		DisplayName: Occult Bed
+		DisplayName: Otherworldly Bed
 	}
 
 	OccultBathtub: {
 		Tooltip: ""
-		DisplayName: Occult Bathtub
+		DisplayName: Otherworldly Bathtub
 	}
 
 	EutrophicWorkBench: {
@@ -4074,7 +4074,7 @@ Items: {
 
 	CosmiliteWorkbench: {
 		Tooltip: ""
-		DisplayName: Cosmilite Workbench
+		DisplayName: Cosmilite Work Bench
 	}
 
 	CosmiliteTable: {
@@ -4169,7 +4169,7 @@ Items: {
 
 	CosmiliteBath: {
 		Tooltip: ""
-		DisplayName: Cosmilite Bath
+		DisplayName: Cosmilite Bathtub
 	}
 
 	CosmiliteBasin: {
@@ -4369,7 +4369,7 @@ Items: {
 
 	AshenWorkbench: {
 		Tooltip: ""
-		DisplayName: Ashen Workbench
+		DisplayName: Ashen Work Bench
 	}
 
 	AshenTable: {
@@ -4394,7 +4394,7 @@ Items: {
 
 	AshenPiano: {
 		Tooltip: ""
-		DisplayName: Ashen Piano
+		DisplayName: Ashen Pipe Organ
 	}
 
 	AshenMonolith: {
@@ -4459,7 +4459,7 @@ Items: {
 
 	AshenBath: {
 		Tooltip: ""
-		DisplayName: Ashen Bath
+		DisplayName: Ashen Bathtub
 	}
 
 	AshenBasin: {
@@ -4469,7 +4469,7 @@ Items: {
 
 	AncientWorkbench: {
 		Tooltip: ""
-		DisplayName: Ancient Workbench
+		DisplayName: Ancient Work Bench
 	}
 
 	AncientTable: {
@@ -4489,7 +4489,7 @@ Items: {
 
 	AncientPiano: {
 		Tooltip: ""
-		DisplayName: Ancient Piano
+		DisplayName: Ancient Pipe Organ
 	}
 
 	AncientMonolith: {
@@ -4539,7 +4539,7 @@ Items: {
 
 	AncientBath: {
 		Tooltip: ""
-		DisplayName: Ancient Bath
+		DisplayName: Ancient Bathtub
 	}
 
 	AncientBasin: {
@@ -4559,7 +4559,7 @@ Items: {
 
 	AbyssWorkbench: {
 		Tooltip: ""
-		DisplayName: Abyss Workbench
+		DisplayName: Abyss Work Bench
 	}
 
 	AbyssTorch: {
@@ -4584,7 +4584,7 @@ Items: {
 
 	AbyssPiano: {
 		Tooltip: ""
-		DisplayName: Abyss Piano
+		DisplayName: Abyss Synth
 	}
 
 	AbyssLantern: {
@@ -4649,7 +4649,7 @@ Items: {
 
 	AbyssBath: {
 		Tooltip: ""
-		DisplayName: Abyss Bath
+		DisplayName: Abyss Bathtub
 	}
 
 	TwinklerInABottle: {
@@ -4843,12 +4843,12 @@ Items: {
 	}
 
 	SilvaBasin: {
-		DisplayName: Silva Basin
+		DisplayName: Effulgent Manipulator
 		Tooltip: Used for special crafting
 	}
 
 	ProfanedBasin: {
-		DisplayName: Profaned Basin
+		DisplayName: Profaned Crucible
 		Tooltip: Used for special crafting
 	}
 
@@ -4858,12 +4858,12 @@ Items: {
 	}
 
 	MonolithCrafting: {
-		DisplayName: Monolith Crafting
+		DisplayName: Monolith Amalgam
 		Tooltip: Used for special crafting
 	}
 
 	EutrophicCrafting: {
-		DisplayName: Eutrophic Crafting
+		DisplayName: Eutrophic Shelf
 		Tooltip: Used for special crafting
 	}
 

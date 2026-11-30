@@ -12,7 +12,7 @@ namespace CalRD.Items.Placeables.FurnitureAbyss
 
         public override void SetDefaults()
         {
-            Item.SetNameOverride("Abyss Synth");
+            // Item.SetNameOverride("Abyss Synth");
             Item.width = 26;
             Item.height = 26;
             Item.maxStack = 99;
