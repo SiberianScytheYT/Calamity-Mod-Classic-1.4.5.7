@@ -89,6 +89,7 @@ namespace CalRD.NPCs.Providence
 			};
 			value.Position.Y += 6f;
 			NPCID.Sets.NPCBestiaryDrawOffset[Type] = value;
+			NPCID.Sets.MPAllowedEnemies[Type] = true;
         }
 		
         public override void SetBestiary(BestiaryDatabase database, BestiaryEntry bestiaryEntry)

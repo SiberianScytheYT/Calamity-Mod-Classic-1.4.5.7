@@ -42,6 +42,7 @@ namespace CalRD.NPCs.Perforator
             NPCID.Sets.BossBestiaryPriority.Add(Type);
             NPCID.Sets.NPCBestiaryDrawModifiers value = new NPCID.Sets.NPCBestiaryDrawModifiers();
             NPCID.Sets.NPCBestiaryDrawOffset[Type] = value;
+            NPCID.Sets.MPAllowedEnemies[Type] = true;
         }
         
         public override void SetBestiary(BestiaryDatabase database, BestiaryEntry bestiaryEntry)

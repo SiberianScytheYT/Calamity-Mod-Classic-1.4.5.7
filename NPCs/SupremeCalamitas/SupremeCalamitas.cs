@@ -93,6 +93,7 @@ namespace CalRD.NPCs.SupremeCalamitas
 			};
 			value.Position.Y -= 10f;
 			NPCID.Sets.NPCBestiaryDrawOffset[Type] = value;
+			NPCID.Sets.MPAllowedEnemies[Type] = true;
 		}
         
         public override void SetBestiary(BestiaryDatabase database, BestiaryEntry bestiaryEntry)

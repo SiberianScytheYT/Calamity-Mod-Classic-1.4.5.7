@@ -46,6 +46,7 @@ namespace CalRD.NPCs.Signus
 			value.Position.X += 6f;
 			value.Position.Y += 10f;
 			NPCID.Sets.NPCBestiaryDrawOffset[Type] = value;
+			NPCID.Sets.MPAllowedEnemies[Type] = true;
 		}
         
         public override void SetBestiary(BestiaryDatabase database, BestiaryEntry bestiaryEntry)

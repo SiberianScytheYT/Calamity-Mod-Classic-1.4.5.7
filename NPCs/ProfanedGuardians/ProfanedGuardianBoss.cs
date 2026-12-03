@@ -43,6 +43,7 @@ namespace CalRD.NPCs.ProfanedGuardians
             value.Position.X += 25;
             value.Position.Y += 15;
             NPCID.Sets.NPCBestiaryDrawOffset[Type] = value;
+            NPCID.Sets.MPAllowedEnemies[Type] = true;
         }
 		
         public override void SetBestiary(BestiaryDatabase database, BestiaryEntry bestiaryEntry)

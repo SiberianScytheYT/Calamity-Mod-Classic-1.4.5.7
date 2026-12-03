@@ -35,6 +35,7 @@ namespace CalRD.NPCs.SlimeGod
         public override void SetStaticDefaults()
         {
             //DisplayName.SetDefault("The Slime God");
+            NPCID.Sets.MPAllowedEnemies[Type] = true;
         }
         
         public override void SetBestiary(BestiaryDatabase database, BestiaryEntry bestiaryEntry)

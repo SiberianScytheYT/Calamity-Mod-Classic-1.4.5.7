@@ -25,6 +25,7 @@ namespace CalRD.NPCs.Calamitas
 				Hide = true
 			};
 			NPCID.Sets.NPCBestiaryDrawOffset.Add(NPC.type, value);
+			NPCID.Sets.MPAllowedEnemies[Type] = true;
 		}
 
         public override void SetDefaults()

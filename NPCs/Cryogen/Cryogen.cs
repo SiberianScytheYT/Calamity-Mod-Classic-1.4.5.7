@@ -43,6 +43,7 @@ namespace CalRD.NPCs.Cryogen
         {
             //DisplayName.SetDefault("Cryogen");
             NPCID.Sets.BossBestiaryPriority.Add(Type);
+            NPCID.Sets.MPAllowedEnemies[Type] = true;
         }
         
         public override void SetBestiary(BestiaryDatabase database, BestiaryEntry bestiaryEntry)

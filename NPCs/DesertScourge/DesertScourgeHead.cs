@@ -46,6 +46,7 @@ namespace CalRD.NPCs.DesertScourge
             value.Position.X += 95;
             value.Position.Y += 45;
             NPCID.Sets.NPCBestiaryDrawOffset[Type] = value;
+            NPCID.Sets.MPAllowedEnemies[Type] = true;
         }
         
         public override void SetBestiary(BestiaryDatabase database, BestiaryEntry bestiaryEntry)
