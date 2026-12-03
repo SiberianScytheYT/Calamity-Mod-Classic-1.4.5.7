@@ -51,12 +51,12 @@ namespace CalRD.Projectiles.Rogue
 							Vector2 velocity = CalamityUtils.RandomVelocity(50f, 30f, 60f, 0.2f);
 							if (numSpecProj < 2 && !hitEnemy)
 							{
-								Projectile.NewProjectile(Entity.GetSource_FromThis(), Projectile.Center, velocity, ModContent.ProjectileType<Prismalline3>(), (int)(Projectile.damage * 1.1), Projectile.knockBack, Projectile.owner, 0f, 0f);
+								Projectile.NewProjectile(Projectile.GetSource_FromThis(), Projectile.Center, velocity, ModContent.ProjectileType<Prismalline3>(), (int)(Projectile.damage * 1.1), Projectile.knockBack, Projectile.owner, 0f, 0f);
 								++numSpecProj;
 							}
 							else
 							{
-								Projectile.NewProjectile(Entity.GetSource_FromThis(), Projectile.Center, velocity, ModContent.ProjectileType<Prismalline2>(), (int)(Projectile.damage * 0.75), Projectile.knockBack, Projectile.owner, 0f, 0f);
+								Projectile.NewProjectile(Projectile.GetSource_FromThis(), Projectile.Center, velocity, ModContent.ProjectileType<Prismalline2>(), (int)(Projectile.damage * 0.75), Projectile.knockBack, Projectile.owner, 0f, 0f);
 							}
 						}
 					}
@@ -66,7 +66,7 @@ namespace CalRD.Projectiles.Rogue
 						for (int num252 = 0; num252 < shardCount; num252++)
 						{
 							Vector2 velocity = CalamityUtils.RandomVelocity(100f, 70f, 100f);
-							int shard = Projectile.NewProjectile(Entity.GetSource_FromThis(), Projectile.Center, velocity, ModContent.ProjectileType<AquashardSplit>(), Projectile.damage / 2, 0f, Projectile.owner, 0f, 0f);
+							int shard = Projectile.NewProjectile(Projectile.GetSource_FromThis(), Projectile.Center, velocity, ModContent.ProjectileType<AquashardSplit>(), Projectile.damage / 2, 0f, Projectile.owner, 0f, 0f);
 							Main.projectile[shard].Calamity().forceRogue = true;
 							Main.projectile[shard].usesLocalNPCImmunity = true;
 							Main.projectile[shard].localNPCHitCooldown = 10;
@@ -74,7 +74,7 @@ namespace CalRD.Projectiles.Rogue
 						for (int i = 0; i < numProj + 1; i++)
 						{
 							Vector2 velocity = CalamityUtils.RandomVelocity(50f, 30f, 60f, 0.2f);
-							Projectile.NewProjectile(Entity.GetSource_FromThis(), Projectile.Center, velocity, ModContent.ProjectileType<Prismalline3>(), (int)(Projectile.damage * 1.15), Projectile.knockBack, Projectile.owner, 1f, 0f);
+							Projectile.NewProjectile(Projectile.GetSource_FromThis(), Projectile.Center, velocity, ModContent.ProjectileType<Prismalline3>(), (int)(Projectile.damage * 1.15), Projectile.knockBack, Projectile.owner, 1f, 0f);
 						}
 					}
                 }
@@ -101,7 +101,7 @@ namespace CalRD.Projectiles.Rogue
 				for (int s = 0; s < shardCount; s++)
 				{
 					Vector2 velocity = CalamityUtils.RandomVelocity(100f, 70f, 100f);
-					int shard = Projectile.NewProjectile(Entity.GetSource_FromThis(), Projectile.Center, velocity, ModContent.ProjectileType<AquashardSplit>(), Projectile.damage / 2, 0f, Projectile.owner, 0f, 0f);
+					int shard = Projectile.NewProjectile(Projectile.GetSource_FromThis(), Projectile.Center, velocity, ModContent.ProjectileType<AquashardSplit>(), Projectile.damage / 2, 0f, Projectile.owner, 0f, 0f);
 					Main.projectile[shard].Calamity().forceRogue = true;
 					Main.projectile[shard].penetrate = 1;
 				}

@@ -133,7 +133,7 @@ namespace CalRD.Projectiles.Ranged
                         value20 -= value21 * (float)num517;
                         num518 += Projectile.oldVelocity.X / 6f;
                         num519 += Projectile.oldVelocity.Y / 6f;
-                        int num520 = Projectile.NewProjectile(Entity.GetSource_FromThis(), value20.X, value20.Y, num518, num519, Main.player[Projectile.owner].beeType(), Main.player[Projectile.owner].beeDamage(Projectile.damage / 3), Main.player[Projectile.owner].beeKB(0f), Main.myPlayer, 0f, 0f);
+                        int num520 = Projectile.NewProjectile(Projectile.GetSource_FromThis(), value20.X, value20.Y, num518, num519, Main.player[Projectile.owner].beeType(), Main.player[Projectile.owner].beeDamage(Projectile.damage / 3), Main.player[Projectile.owner].beeKB(0f), Main.myPlayer, 0f, 0f);
                         Main.projectile[num520].penetrate = 2;
                         Main.projectile[num520].Calamity().forceRanged = true;
                     }

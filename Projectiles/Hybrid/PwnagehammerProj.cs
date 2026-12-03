@@ -198,7 +198,7 @@ namespace CalRD.Projectiles.Hybrid
 			if (Projectile.ai[0] == 1f && Main.myPlayer == Projectile.owner)
 			{
 				modifiers.SetCrit();
-				int hammer = Projectile.NewProjectile(Entity.GetSource_FromThis(), Projectile.Center, new Vector2(0, -15f), ModContent.ProjectileType<PwnagehammerProjStealthStrike>(), Projectile.damage * 2, Projectile.knockBack, Projectile.owner, 0f, Projectile.ai[1]);
+				int hammer = Projectile.NewProjectile(Projectile.GetSource_FromThis(), Projectile.Center, new Vector2(0, -15f), ModContent.ProjectileType<PwnagehammerProjStealthStrike>(), Projectile.damage * 2, Projectile.knockBack, Projectile.owner, 0f, Projectile.ai[1]);
 				Main.projectile[hammer].localAI[0] = Math.Sign(Projectile.velocity.X);
 				Main.projectile[hammer].Calamity().rogue = Projectile.Calamity().rogue;
 				Main.projectile[hammer].netUpdate = true;
@@ -209,7 +209,7 @@ namespace CalRD.Projectiles.Hybrid
 		{
 			if (Projectile.ai[0] == 1f && Main.myPlayer == Projectile.owner)
 			{
-				int hammer = Projectile.NewProjectile(Entity.GetSource_FromThis(), Projectile.Center, new Vector2(0, -15f), ModContent.ProjectileType<PwnagehammerProjStealthStrike>(), Projectile.damage * 2, Projectile.knockBack, Projectile.owner, 0f, Projectile.ai[1]);
+				int hammer = Projectile.NewProjectile(Projectile.GetSource_FromThis(), Projectile.Center, new Vector2(0, -15f), ModContent.ProjectileType<PwnagehammerProjStealthStrike>(), Projectile.damage * 2, Projectile.knockBack, Projectile.owner, 0f, Projectile.ai[1]);
 				Main.projectile[hammer].localAI[0] = Math.Sign(Projectile.velocity.X);
 				Main.projectile[hammer].Calamity().rogue = Projectile.Calamity().rogue;
 				Main.projectile[hammer].netUpdate = true;

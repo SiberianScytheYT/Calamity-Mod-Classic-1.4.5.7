@@ -51,7 +51,7 @@ namespace CalRD.Projectiles.Summon
                 Vector2 velocity = new Vector2(outerPosVec.X, outerPosVec.Y).RotatedBy(outerOffsetAngle);
                 velocity.Normalize();
                 velocity *= 8f;
-                int proj = Projectile.NewProjectile(Entity.GetSource_FromThis(), Projectile.Center + outerPosVec, velocity, ModContent.ProjectileType<ProfanedCrystalMageFireballSplit>(), damage, Projectile.knockBack, Projectile.owner, 0f, 0f);
+                int proj = Projectile.NewProjectile(Projectile.GetSource_FromThis(), Projectile.Center + outerPosVec, velocity, ModContent.ProjectileType<ProfanedCrystalMageFireballSplit>(), damage, Projectile.knockBack, Projectile.owner, 0f, 0f);
                 if (proj != -1)
                     Main.projectile[proj].Calamity().forceMinion = true;
                 if (innerSplits > 0) //only runs if there's still inner splits to create
@@ -60,7 +60,7 @@ namespace CalRD.Projectiles.Summon
                     velocity = new Vector2(innerPosVec.X, innerPosVec.Y).RotatedBy(innerOffsetAngle);
                     velocity.Normalize();
                     velocity *= 5f;
-                    proj = Projectile.NewProjectile(Entity.GetSource_FromThis(), Projectile.Center + innerPosVec, velocity, ModContent.ProjectileType<ProfanedCrystalMageFireballSplit>(), damage, Projectile.knockBack, Projectile.owner, 0f, 0f);
+                    proj = Projectile.NewProjectile(Projectile.GetSource_FromThis(), Projectile.Center + innerPosVec, velocity, ModContent.ProjectileType<ProfanedCrystalMageFireballSplit>(), damage, Projectile.knockBack, Projectile.owner, 0f, 0f);
                     if (proj != -1)
                         Main.projectile[proj].Calamity().forceMinion = true;
                 }
@@ -464,7 +464,7 @@ namespace CalRD.Projectiles.Summon
 
                     float speed = Main.rand.NextFloat(15f, 18f);
                     Vector2 velocity = startDir * (-speed);
-                    Projectile.NewProjectile(Entity.GetSource_FromThis(), startPoint, velocity, ModContent.ProjectileType<ProfanedCrystalMeleeSpear>(), (int)(0.25f * Projectile.damage), 0f, Projectile.owner, 2f, 0f);
+                    Projectile.NewProjectile(Projectile.GetSource_FromThis(), startPoint, velocity, ModContent.ProjectileType<ProfanedCrystalMeleeSpear>(), (int)(0.25f * Projectile.damage), 0f, Projectile.owner, 2f, 0f);
                 }
             }
         }
@@ -628,7 +628,7 @@ namespace CalRD.Projectiles.Summon
                     Vector2 correctedVelocity = Projectile.position - pos;
                     correctedVelocity.Normalize();
                     correctedVelocity *= 25f;
-                    int proj = Projectile.NewProjectile(Entity.GetSource_FromThis(), pos, correctedVelocity, ModContent.ProjectileType<ProfanedCrystalRangedHuges>(), (int)((double)Projectile.damage * 1.5f), Projectile.knockBack, Projectile.owner, 2);
+                    int proj = Projectile.NewProjectile(Projectile.GetSource_FromThis(), pos, correctedVelocity, ModContent.ProjectileType<ProfanedCrystalRangedHuges>(), (int)((double)Projectile.damage * 1.5f), Projectile.knockBack, Projectile.owner, 2);
                     Main.projectile[proj].Calamity().forceMinion = true;
                     ((ProfanedCrystalRangedHuges)Main.projectile[proj].ModProjectile).boomerSwarm = true;
                 }
@@ -777,7 +777,7 @@ namespace CalRD.Projectiles.Summon
                 }
                 for (int i = 0; i < 4; i++)
                 {
-                    int num626 = Gore.NewGore(Entity.GetSource_FromThis(), new Vector2(Projectile.position.X + (float)(Projectile.width / 2) - 24f, Projectile.position.Y + (float)(Projectile.height / 2) - 24f), default, Main.rand.Next(61, 64), 1f);
+                    int num626 = Gore.NewGore(Projectile.GetSource_FromThis(), new Vector2(Projectile.position.X + (float)(Projectile.width / 2) - 24f, Projectile.position.Y + (float)(Projectile.height / 2) - 24f), default, Main.rand.Next(61, 64), 1f);
                     Gore gore = Main.gore[num626];
                     gore.velocity *= scaleFactor10;
                     if (i == 0 || i == 2)

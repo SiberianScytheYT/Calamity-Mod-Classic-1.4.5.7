@@ -56,7 +56,7 @@ namespace CalRD.Projectiles.Magic
 
             for (float i = 0; i < MathHelper.TwoPi; i += MathHelper.PiOver4 / 2f)
             {
-                Projectile.NewProjectile(Entity.GetSource_FromThis(), Projectile.Center, i.ToRotationVector2() * 9f, ModContent.ProjectileType<AstralCrystalInvisibleExplosion>(), Projectile.damage, Projectile.knockBack, Projectile.owner);
+                Projectile.NewProjectile(Projectile.GetSource_FromThis(), Projectile.Center, i.ToRotationVector2() * 9f, ModContent.ProjectileType<AstralCrystalInvisibleExplosion>(), Projectile.damage, Projectile.knockBack, Projectile.owner);
             }
         }
 

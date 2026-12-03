@@ -62,7 +62,7 @@ namespace CalRD.Projectiles.Rogue
 					{
                         int stealthSoulDamage = (int)(Projectile.damage * 0.7f);
                         float stealthSoulKB = Projectile.knockBack;
-                        int stealthSoul = Projectile.NewProjectile(Entity.GetSource_FromThis(), Projectile.Center.X, Projectile.Center.Y, 0f, 0f, ModContent.ProjectileType<Phantom>(), stealthSoulDamage, stealthSoulKB, Projectile.owner, 0f, 0f);
+                        int stealthSoul = Projectile.NewProjectile(Projectile.GetSource_FromThis(), Projectile.Center.X, Projectile.Center.Y, 0f, 0f, ModContent.ProjectileType<Phantom>(), stealthSoulDamage, stealthSoulKB, Projectile.owner, 0f, 0f);
 						Main.projectile[stealthSoul].Calamity().forceRogue = true;
 						Main.projectile[stealthSoul].usesLocalNPCImmunity = true;
 						Main.projectile[stealthSoul].localNPCHitCooldown = -2;
@@ -72,7 +72,7 @@ namespace CalRD.Projectiles.Rogue
                         float damageMult = Projectile.timeLeft * 0.7f / 300f;
                         int soulDamage = (int)(Projectile.damage * damageMult);
                         float soulKB = Projectile.knockBack;
-						int soul = Projectile.NewProjectile(Entity.GetSource_FromThis(), Projectile.Center.X, Projectile.Center.Y, 0f, 0f, ModContent.ProjectileType<Phantom>(), soulDamage, soulKB, Projectile.owner, 0f, 0f);
+						int soul = Projectile.NewProjectile(Projectile.GetSource_FromThis(), Projectile.Center.X, Projectile.Center.Y, 0f, 0f, ModContent.ProjectileType<Phantom>(), soulDamage, soulKB, Projectile.owner, 0f, 0f);
 						Main.projectile[soul].Calamity().forceRogue = true;
 						Main.projectile[soul].usesLocalNPCImmunity = true;
 						Main.projectile[soul].localNPCHitCooldown = -2;

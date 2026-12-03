@@ -34,7 +34,7 @@ namespace CalRD.Projectiles.Ranged
             SoundEngine.PlaySound(SoundID.Item14, Projectile.position);
             if (Projectile.owner == Main.myPlayer)
             {
-                Projectile.NewProjectile(Entity.GetSource_FromThis(), Projectile.Center.X, Projectile.Center.Y, 0f, 0f, ModContent.ProjectileType<PlagueExplosionFriendly>(), Projectile.damage, Projectile.knockBack, Projectile.owner, 0f, 0f);
+                Projectile.NewProjectile(Projectile.GetSource_FromThis(), Projectile.Center.X, Projectile.Center.Y, 0f, 0f, ModContent.ProjectileType<PlagueExplosionFriendly>(), Projectile.damage, Projectile.knockBack, Projectile.owner, 0f, 0f);
                 int num516 = 6;
                 for (int num517 = 0; num517 < num516; num517++)
                 {
@@ -49,7 +49,7 @@ namespace CalRD.Projectiles.Ranged
                         value20 -= value21 * (float)num517;
                         num518 += Projectile.oldVelocity.X / 6f;
                         num519 += Projectile.oldVelocity.Y / 6f;
-                        int num520 = Projectile.NewProjectile(Entity.GetSource_FromThis(), value20.X, value20.Y, num518, num519, Main.player[Projectile.owner].beeType(), Main.player[Projectile.owner].beeDamage(Projectile.damage / 2), Main.player[Projectile.owner].beeKB(0f), Main.myPlayer, 0f, 0f);
+                        int num520 = Projectile.NewProjectile(Projectile.GetSource_FromThis(), value20.X, value20.Y, num518, num519, Main.player[Projectile.owner].beeType(), Main.player[Projectile.owner].beeDamage(Projectile.damage / 2), Main.player[Projectile.owner].beeKB(0f), Main.myPlayer, 0f, 0f);
                         Main.projectile[num520].Calamity().forceRanged = true;
                         Main.projectile[num520].penetrate = 2;
                     }

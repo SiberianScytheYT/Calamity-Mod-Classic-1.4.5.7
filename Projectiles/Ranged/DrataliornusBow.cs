@@ -129,7 +129,7 @@ namespace CalRD.Projectiles.Ranged
                         }
                     }
 
-                    Projectile.NewProjectile(Entity.GetSource_FromThis(), position, speed, type, damage, Projectile.knockBack, Projectile.owner, ai0, 0f);
+                    Projectile.NewProjectile(Projectile.GetSource_FromThis(), position, speed, type, damage, Projectile.knockBack, Projectile.owner, ai0, 0f);
 
                     Projectile.netUpdate = true;
                 }

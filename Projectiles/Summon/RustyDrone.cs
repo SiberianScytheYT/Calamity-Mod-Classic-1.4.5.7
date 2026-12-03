@@ -126,7 +126,7 @@ namespace CalRD.Projectiles.Summon
                     {
                         if (Projectile.owner == Main.myPlayer)
                         {
-                            Projectile.NewProjectile(Entity.GetSource_FromThis(), potentialTarget.Center, Vector2.Zero, ModContent.ProjectileType<RustyDroneTargetIndicator>(), 0, 0f, Projectile.owner, Projectile.whoAmI, potentialTarget.whoAmI);
+                            Projectile.NewProjectile(Projectile.GetSource_FromThis(), potentialTarget.Center, Vector2.Zero, ModContent.ProjectileType<RustyDroneTargetIndicator>(), 0, 0f, Projectile.owner, Projectile.whoAmI, potentialTarget.whoAmI);
                         }
                     }
                 }
@@ -139,7 +139,7 @@ namespace CalRD.Projectiles.Summon
                 Utils.PoofOfSmoke(Projectile.Center);
                 for (int i = 0; i < 4; i++)
                 {
-                    Projectile.NewProjectile(Entity.GetSource_FromThis(), Projectile.Center, Vector2.UnitY.RotatedByRandom(MathHelper.TwoPi) * 8f, ModContent.ProjectileType<RustShrapnel>(),
+                    Projectile.NewProjectile(Projectile.GetSource_FromThis(), Projectile.Center, Vector2.UnitY.RotatedByRandom(MathHelper.TwoPi) * 8f, ModContent.ProjectileType<RustShrapnel>(),
                         (int)(ExplosionShrapnelBaseDamage * player.MinionDamage()), 2f, Projectile.owner);
                 }
                 Projectile.Kill();

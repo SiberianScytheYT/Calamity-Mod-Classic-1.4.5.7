@@ -84,13 +84,13 @@ namespace CalRD.Projectiles.Summon
                 int timeNeeded = (int)MathHelper.Lerp(60f, 18f, MathHelper.Clamp(Projectile.localAI[1] / 320f, 0f, 1f));
                 if (Projectile.ai[0] >= timeNeeded && Main.myPlayer == Projectile.owner)
                 {
-                    Projectile.NewProjectile(Entity.GetSource_FromThis(), Projectile.Center,
+                    Projectile.NewProjectile(Projectile.GetSource_FromThis(), Projectile.Center,
                         Projectile.DirectionTo(potentialTarget.Center) * 14f,
                         ModContent.ProjectileType<MK2RocketNormal>(),
                         (int)(Projectile.damage * 0.9),
                         3f,
                         Projectile.owner);
-                    Projectile.NewProjectile(Entity.GetSource_FromThis(), Projectile.Center,
+                    Projectile.NewProjectile(Projectile.GetSource_FromThis(), Projectile.Center,
                         Projectile.DirectionTo(potentialTarget.Center) * 11.5f,
                         ModContent.ProjectileType<MK2RocketHoming>(),
                         (int)(Projectile.damage * 0.9),

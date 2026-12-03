@@ -48,7 +48,7 @@ namespace CalRD.Projectiles.Hybrid
                     float mult = Projectile.ai[0] / 80f; // Ranges from 0.25 to 0.5 to 0.75
                     velocity *= mult;
 
-                    Projectile.NewProjectile(Entity.GetSource_FromThis(), Projectile.Center.X, Projectile.Center.Y, velocity.X, velocity.Y, ModContent.ProjectileType<CorpusAvertorClone>(),
+                    Projectile.NewProjectile(Projectile.GetSource_FromThis(), Projectile.Center.X, Projectile.Center.Y, velocity.X, velocity.Y, ModContent.ProjectileType<CorpusAvertorClone>(),
                         (int)(Projectile.damage * mult), Projectile.knockBack * mult, Projectile.owner, Projectile.ai[0], Projectile.CountsAsClass(DamageClass.Melee) ? 0f : 1f);
                 }
             }

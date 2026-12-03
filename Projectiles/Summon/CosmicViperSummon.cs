@@ -268,7 +268,7 @@ namespace CalRD.Projectiles.Summon
 						velocity.Y += Main.rand.NextFloat(-30f, 30f) * 0.05f;
 						velocity.X += Main.rand.NextFloat(-30f, 30f) * 0.05f;
 
-                        Projectile.NewProjectile(Entity.GetSource_FromThis(), Projectile.Center, velocity, projType, (int)(Projectile.damage * dmgMult), Projectile.knockBack, Projectile.owner, targetIndex, 0f);
+                        Projectile.NewProjectile(Projectile.GetSource_FromThis(), Projectile.Center, velocity, projType, (int)(Projectile.damage * dmgMult), Projectile.knockBack, Projectile.owner, targetIndex, 0f);
                         Projectile.netUpdate = true;
                     }
                 }

@@ -921,7 +921,7 @@ namespace CalRD.NPCs.Providence
 
 									int dmgAmt = nightTime ? -300 : NPC.GetProjectileDamageNoScaling(projectileType);
 
-									Projectile.NewProjectile(Entity.GetSource_FromThis(), fireFrom, vector2, projectileType, 0, 0f, Main.myPlayer, 0f, dmgAmt);
+									Projectile.NewProjectile(NPC.GetSource_FromAI(), fireFrom, vector2, projectileType, 0, 0f, Main.myPlayer, 0f, dmgAmt);
 								}
 
 								// Radial offset
@@ -948,12 +948,12 @@ namespace CalRD.NPCs.Providence
 
 									int dmgAmt = nightTime ? -300 : NPC.GetProjectileDamageNoScaling(projectileType);
 
-									Projectile.NewProjectile(Entity.GetSource_FromThis(), fireFrom, vector2, projectileType, 0, 0f, Main.myPlayer, 0f, dmgAmt);
+									Projectile.NewProjectile(NPC.GetSource_FromAI(), fireFrom, vector2, projectileType, 0, 0f, Main.myPlayer, 0f, dmgAmt);
 								}
 
 								Vector2 velocity2 = Vector2.Normalize(player.Center - fireFrom) * cocoonProjVelocity;
 								int type = ModContent.ProjectileType<HolyBurnOrb>();
-								Projectile.NewProjectile(Entity.GetSource_FromThis(), fireFrom, velocity2, type, 0, 0f, Main.myPlayer, 0f, nightTime ? -300 : NPC.GetProjectileDamageNoScaling(type));
+								Projectile.NewProjectile(NPC.GetSource_FromAI(), fireFrom, velocity2, type, 0, 0f, Main.myPlayer, 0f, nightTime ? -300 : NPC.GetProjectileDamageNoScaling(type));
 							}
 						}
 					}
@@ -1151,7 +1151,7 @@ namespace CalRD.NPCs.Providence
 								for (int i = 0; i < totalSpearProjectiles; i++)
 								{
 									Vector2 vector2 = spinningPoint.RotatedBy(radians * i) * cocoonProjVelocity;
-									Projectile.NewProjectile(Entity.GetSource_FromThis(), fireFrom, vector2, projectileType, holySpearDamage, 0f, Main.myPlayer, 0f, 0f);
+									Projectile.NewProjectile(NPC.GetSource_FromAI(), fireFrom, vector2, projectileType, holySpearDamage, 0f, Main.myPlayer, 0f, 0f);
 								}
 
 								if (spearRateIncrease > 1f)
@@ -1165,7 +1165,7 @@ namespace CalRD.NPCs.Providence
 
 							cocoonProjVelocity = death ? 14f : revenge ? 13f : expertMode ? 12f : 10f;
 							Vector2 velocity2 = Vector2.Normalize(player.Center - fireFrom) * cocoonProjVelocity;
-							Projectile.NewProjectile(Entity.GetSource_FromThis(), fireFrom, velocity2, projectileType, holySpearDamage, 0f, Main.myPlayer, 1f, 0f);
+							Projectile.NewProjectile(NPC.GetSource_FromAI(), fireFrom, velocity2, projectileType, holySpearDamage, 0f, Main.myPlayer, 1f, 0f);
 						}
 					}
 
@@ -1190,7 +1190,7 @@ namespace CalRD.NPCs.Providence
 					{
 						if (NPC.ai[1] == crystalPhaseTime && Main.netMode != NetmodeID.MultiplayerClient)
 						{
-							int proj = Projectile.NewProjectile(Entity.GetSource_FromThis(), player.Center.X, player.Center.Y - 360f, 0f, 0f, ModContent.ProjectileType<ProvidenceCrystal>(), crystalDamage, 0f, player.whoAmI, lifeRatio, 0f);
+							int proj = Projectile.NewProjectile(NPC.GetSource_FromAI(), player.Center.X, player.Center.Y - 360f, 0f, 0f, ModContent.ProjectileType<ProvidenceCrystal>(), crystalDamage, 0f, player.whoAmI, lifeRatio, 0f);
 
 							if (nightTime)
 								Main.projectile[proj].timeLeft = nightCrystalTime;

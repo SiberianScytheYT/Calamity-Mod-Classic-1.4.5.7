@@ -66,25 +66,25 @@ namespace CalRD.Projectiles.Typeless
             {
                 switch (Main.rand.Next(1, 5))
                 {
-                    case 1: int idx1 = Gore.NewGore(Entity.GetSource_FromThis(), goreVec, default, Main.rand.Next(61, 64), 1f);
+                    case 1: int idx1 = Gore.NewGore(Projectile.GetSource_FromThis(), goreVec, default, Main.rand.Next(61, 64), 1f);
                             Main.gore[idx1].velocity *= smokeScale;
                             Main.gore[idx1].velocity.X += 1f;
                             Main.gore[idx1].velocity.Y += 1f;
                             break;
 
-                    case 2: int idx2 = Gore.NewGore(Entity.GetSource_FromThis(), goreVec, default, Main.rand.Next(61, 64), 1f);
+                    case 2: int idx2 = Gore.NewGore(Projectile.GetSource_FromThis(), goreVec, default, Main.rand.Next(61, 64), 1f);
                             Main.gore[idx2].velocity *= smokeScale;
                             Main.gore[idx2].velocity.X -= 1f;
                             Main.gore[idx2].velocity.Y += 1f;
                             break;
 
-                    case 3: int idx3 = Gore.NewGore(Entity.GetSource_FromThis(), goreVec, default, Main.rand.Next(61, 64), 1f);
+                    case 3: int idx3 = Gore.NewGore(Projectile.GetSource_FromThis(), goreVec, default, Main.rand.Next(61, 64), 1f);
                             Main.gore[idx3].velocity *= smokeScale;
                             Main.gore[idx3].velocity.X += 1f;
                             Main.gore[idx3].velocity.Y -= 1f;
                             break;
 
-                    case 4: int idx4 = Gore.NewGore(Entity.GetSource_FromThis(), goreVec, default, Main.rand.Next(61, 64), 1f);
+                    case 4: int idx4 = Gore.NewGore(Projectile.GetSource_FromThis(), goreVec, default, Main.rand.Next(61, 64), 1f);
                             Main.gore[idx4].velocity *= smokeScale;
                             Main.gore[idx4].velocity.X -= 1f;
                             Main.gore[idx4].velocity.Y -= 1f;

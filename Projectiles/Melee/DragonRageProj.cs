@@ -50,7 +50,7 @@ namespace CalRD.Projectiles.Melee
         {
             if (Projectile.owner == Main.myPlayer)
             {
-                Projectile explosion = Projectile.NewProjectileDirect(Entity.GetSource_FromThis(), Projectile.Center, Vector2.Zero, ModContent.ProjectileType<FuckYou>(), Projectile.damage, Projectile.knockBack, Projectile.owner, 0f, 0f);
+                Projectile explosion = Projectile.NewProjectileDirect(Projectile.GetSource_FromThis(), Projectile.Center, Vector2.Zero, ModContent.ProjectileType<FuckYou>(), Projectile.damage, Projectile.knockBack, Projectile.owner, 0f, 0f);
                 explosion.Calamity().forceMelee = true;
             }
         }

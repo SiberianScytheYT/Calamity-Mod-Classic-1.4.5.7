@@ -250,15 +250,18 @@ namespace CalRD.NPCs.SunkenSea
                                 NPC.noGravity = false;
                                 attack = -1;
                                 SoundEngine.PlaySound(new SoundStyle("CalRD/Sounds/Item/ClamImpact"), NPC.position);
-                                for (int stompDustArea = (int)NPC.position.X - 30; stompDustArea < (int)NPC.position.X + NPC.width + 60; stompDustArea += 30)
+                                if (Main.netMode != NetmodeID.MultiplayerClient)
                                 {
-                                    for (int stompDustAmount = 0; stompDustAmount < 5; stompDustAmount++)
+                                    for (int stompDustArea = (int)NPC.position.X - 30; stompDustArea < (int)NPC.position.X + NPC.width + 60; stompDustArea += 30)
                                     {
-                                        int stompDust = Dust.NewDust(new Vector2(NPC.position.X - 30f, NPC.position.Y + (float)NPC.height), NPC.width + 30, 4, 33, 0f, 0f, 100, default, 1.5f);
-                                        Main.dust[stompDust].velocity *= 0.2f;
+                                        for (int stompDustAmount = 0; stompDustAmount < 5; stompDustAmount++)
+                                        {
+                                            int stompDust = Dust.NewDust(new Vector2(NPC.position.X - 30f, NPC.position.Y + (float)NPC.height), NPC.width + 30, 4, 33, 0f, 0f, 100, default, 1.5f);
+                                            Main.dust[stompDust].velocity *= 0.2f;
+                                        }
+                                        int stompGore = Gore.NewGore(NPC.GetSource_FromAI(), new Vector2((float)(stompDustArea - 30), NPC.position.Y + (float)NPC.height - 12f), default, Main.rand.Next(61, 64), 1f);
+                                        Main.gore[stompGore].velocity *= 0.4f;
                                     }
-                                    int stompGore = Gore.NewGore(Entity.GetSource_FromThis(), new Vector2((float)(stompDustArea - 30), NPC.position.Y + (float)NPC.height - 12f), default, Main.rand.Next(61, 64), 1f);
-                                    Main.gore[stompGore].velocity *= 0.4f;
                                 }
                             }
                             NPC.velocity.Y += 0.8f;
@@ -313,7 +316,7 @@ namespace CalRD.NPCs.SunkenSea
                             float shotSpacing = 750f;
                             for (int i = 0; i < 11; i++)
                             {
-                                Projectile.NewProjectile(Entity.GetSource_FromThis(), player.Center.X + shotSpacing, player.Center.Y - 750f, 0f, 8f, ModContent.ProjectileType<PearlRain>(), damage, 0f, Main.myPlayer, 0f, 0f);
+                                Projectile.NewProjectile(NPC.GetSource_FromAI(), player.Center.X + shotSpacing, player.Center.Y - 750f, 0f, 8f, ModContent.ProjectileType<PearlRain>(), damage, 0f, Main.myPlayer, 0f, 0f);
                                 shotSpacing -= 150f;
                             }
                         }

@@ -53,7 +53,7 @@ namespace CalRD.Projectiles.Rogue
         {
             if (Main.rand.NextBool(2))
             {
-                Item.NewItem(Entity.GetSource_FromThis(), (int)Projectile.position.X, (int)Projectile.position.Y, Projectile.width, Projectile.height, ModContent.ItemType<TarragonThrowingDart>());
+                Item.NewItem(Projectile.GetSource_FromThis(), (int)Projectile.position.X, (int)Projectile.position.Y, Projectile.width, Projectile.height, ModContent.ItemType<TarragonThrowingDart>());
             }
         }
 
@@ -70,8 +70,8 @@ namespace CalRD.Projectiles.Rogue
 					for (int i = 0; i < 4; i++)
 					{
 						double offsetAngle = startAngle + deltaAngle * (i + i * i) / 2f + 32f * i;
-						int proj1 = Projectile.NewProjectile(Entity.GetSource_FromThis(), Projectile.Center.X, Projectile.Center.Y, (float)(Math.Sin(offsetAngle) * 5f) * 2f, (float)(Math.Cos(offsetAngle) * 5f) * 2f, ModContent.ProjectileType<TarraThornRight>(), Projectile.damage / 4, Projectile.knockBack / 4, Projectile.owner, 0f, 0f);
-						int proj2 = Projectile.NewProjectile(Entity.GetSource_FromThis(), Projectile.Center.X, Projectile.Center.Y, (float)(-Math.Sin(offsetAngle) * 5f) * 2f, (float)(-Math.Cos(offsetAngle) * 5f) * 2f, ModContent.ProjectileType<TarraThornRight>(), Projectile.damage / 4, Projectile.knockBack / 4, Projectile.owner, 0f, 0f);
+						int proj1 = Projectile.NewProjectile(Projectile.GetSource_FromThis(), Projectile.Center.X, Projectile.Center.Y, (float)(Math.Sin(offsetAngle) * 5f) * 2f, (float)(Math.Cos(offsetAngle) * 5f) * 2f, ModContent.ProjectileType<TarraThornRight>(), Projectile.damage / 4, Projectile.knockBack / 4, Projectile.owner, 0f, 0f);
+						int proj2 = Projectile.NewProjectile(Projectile.GetSource_FromThis(), Projectile.Center.X, Projectile.Center.Y, (float)(-Math.Sin(offsetAngle) * 5f) * 2f, (float)(-Math.Cos(offsetAngle) * 5f) * 2f, ModContent.ProjectileType<TarraThornRight>(), Projectile.damage / 4, Projectile.knockBack / 4, Projectile.owner, 0f, 0f);
 					}
 				}
 			}

@@ -90,7 +90,7 @@ namespace CalRD.Projectiles.Ranged
             num16 *= num18;
             if (Projectile.owner == Main.myPlayer)
             {
-                int num19 = Projectile.NewProjectile(Entity.GetSource_FromThis(), x, y, num15, num16, ModContent.ProjectileType<SkyFlareFriendly>(), Projectile.damage, 5f, Projectile.owner, 0f, 0f);
+                int num19 = Projectile.NewProjectile(Projectile.GetSource_FromThis(), x, y, num15, num16, ModContent.ProjectileType<SkyFlareFriendly>(), Projectile.damage, 5f, Projectile.owner, 0f, 0f);
                 Main.projectile[num19].ai[1] = Projectile.position.Y;
             }
         }

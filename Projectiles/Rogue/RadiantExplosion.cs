@@ -123,7 +123,7 @@ namespace CalRD.Projectiles.Rogue
                 num16 = (float)num15 / num16;
                 num13 *= num16;
                 num14 *= num16;
-                int num17 = Projectile.NewProjectile(Entity.GetSource_FromThis(), x, y, num13, num14, projectileType, (int)(Projectile.damage * 0.75), 5f, Projectile.owner, 2f, 0f);
+                int num17 = Projectile.NewProjectile(Projectile.GetSource_FromThis(), x, y, num13, num14, projectileType, (int)(Projectile.damage * 0.75), 5f, Projectile.owner, 2f, 0f);
                 Main.projectile[num17].Calamity().forceRogue = true;
             }
         }
@@ -157,7 +157,7 @@ namespace CalRD.Projectiles.Rogue
                 num16 = (float)num15 / num16;
                 num13 *= num16;
                 num14 *= num16;
-                int num17 = Projectile.NewProjectile(Entity.GetSource_FromThis(), x, y, num13, num14, projectileType, (int)(Projectile.damage * 0.75), 5f, Projectile.owner, 2f, 0f);
+                int num17 = Projectile.NewProjectile(Projectile.GetSource_FromThis(), x, y, num13, num14, projectileType, (int)(Projectile.damage * 0.75), 5f, Projectile.owner, 2f, 0f);
                 Main.projectile[num17].Calamity().forceRogue = true;
             }
         }

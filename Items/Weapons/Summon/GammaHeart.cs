@@ -42,7 +42,7 @@ namespace CalRD.Items.Weapons.Summon
         {
             if (player.altFunctionUse != 2)
             {
-                Projectile.NewProjectileDirect(Entity.GetSource_FromThis(), player.Center, Vector2.Zero, type, damage, Item.knockBack, player.whoAmI);
+                Projectile.NewProjectileDirect(source, player.Center, Vector2.Zero, type, damage, Item.knockBack, player.whoAmI);
             }
             return false;
         }

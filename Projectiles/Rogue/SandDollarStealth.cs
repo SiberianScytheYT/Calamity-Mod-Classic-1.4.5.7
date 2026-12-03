@@ -46,7 +46,7 @@ namespace CalRD.Projectiles.Rogue
 				for (int coralCount = 0; coralCount < coralAmt; coralCount++)
 				{
 					Vector2 velocity = CalamityUtils.RandomVelocity(100f, 70f, 100f);
-					int coral = Projectile.NewProjectile(Entity.GetSource_FromThis(), Projectile.Center, velocity, ModContent.ProjectileType<SmallCoral>(), Projectile.damage / 3, 0f, Projectile.owner, 0f, 0f);
+					int coral = Projectile.NewProjectile(Projectile.GetSource_FromThis(), Projectile.Center, velocity, ModContent.ProjectileType<SmallCoral>(), Projectile.damage / 3, 0f, Projectile.owner, 0f, 0f);
 					Main.projectile[coral].Calamity().forceRogue = true;
 				}
 			}

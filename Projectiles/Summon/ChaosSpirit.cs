@@ -164,7 +164,7 @@ namespace CalRD.Projectiles.Summon
 						targetDist = speed / targetDist;
 						velocity.X *= targetDist;
 						velocity.Y *= targetDist;
-						Projectile.NewProjectile(Entity.GetSource_FromThis(), source, velocity, projectileType, Projectile.damage, 5f, Projectile.owner, 0f, 0f);
+						Projectile.NewProjectile(Projectile.GetSource_FromThis(), source, velocity, projectileType, Projectile.damage, 5f, Projectile.owner, 0f, 0f);
 						SoundEngine.PlaySound(SoundID.Item20, Projectile.position);
 						Projectile.ai[0] = 10f;
 					}
@@ -178,7 +178,7 @@ namespace CalRD.Projectiles.Summon
 							float velocityY = Main.rand.NextFloat(-10f, -7f);
 							if (reversedGravity)
 								velocityY *= -1f;
-							int flame = Projectile.NewProjectile(Entity.GetSource_FromThis(), Projectile.oldPosition.X + (Projectile.width / 2), Projectile.oldPosition.Y + (Projectile.height / 2), velocityX, velocityY, projectileType, Projectile.damage, Projectile.knockBack, Projectile.owner, 0f, 0f);
+							int flame = Projectile.NewProjectile(Projectile.GetSource_FromThis(), Projectile.oldPosition.X + (Projectile.width / 2), Projectile.oldPosition.Y + (Projectile.height / 2), velocityX, velocityY, projectileType, Projectile.damage, Projectile.knockBack, Projectile.owner, 0f, 0f);
 							Main.projectile[flame].aiStyle = 1;
 						}
 						SoundEngine.PlaySound(SoundID.Item20, Projectile.position);
@@ -191,7 +191,7 @@ namespace CalRD.Projectiles.Summon
 				Vector2 goreVec = new Vector2(projectile.Center.X + projectile.velocity.X, projectile.Center.Y + projectile.velocity.Y);
 				if (Main.rand.NextBool(8))
 				{
-					int smoke = Gore.NewGore(Entity.GetSource_FromThis(), goreVec, default, Main.rand.Next(375, 378), 0.5f);
+					int smoke = Gore.NewGore(Projectile.GetSource_FromThis(), goreVec, default, Main.rand.Next(375, 378), 0.5f);
 					Main.gore[smoke].behindTiles = true;
 				}*/
             }

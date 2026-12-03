@@ -75,7 +75,7 @@ namespace CalRD.Projectiles.Rogue
 				float speedMult = 24f / pathToTravel.Length();
 				pathToTravel.X *= speedMult;
 				pathToTravel.Y *= speedMult;
-				int petal = Projectile.NewProjectile(Entity.GetSource_FromThis(), startPos, pathToTravel, ProjectileID.FlowerPetal, Projectile.damage, 0f, Projectile.owner, 0f, 0f);
+				int petal = Projectile.NewProjectile(Projectile.GetSource_FromThis(), startPos, pathToTravel, ProjectileID.FlowerPetal, Projectile.damage, 0f, Projectile.owner, 0f, 0f);
 				Main.projectile[petal].Calamity().forceRogue = true;
 			}
 		}
@@ -99,7 +99,7 @@ namespace CalRD.Projectiles.Rogue
 				float speedMult = 24f / pathToTravel.Length();
 				pathToTravel.X *= speedMult;
 				pathToTravel.Y *= speedMult;
-				int petal = Projectile.NewProjectile(Entity.GetSource_FromThis(), startPos, pathToTravel, ProjectileID.FlowerPetal, Projectile.damage, 0f, Projectile.owner, 0f, 0f);
+				int petal = Projectile.NewProjectile(Projectile.GetSource_FromThis(), startPos, pathToTravel, ProjectileID.FlowerPetal, Projectile.damage, 0f, Projectile.owner, 0f, 0f);
 				Main.projectile[petal].Calamity().forceRogue = true;
 			}
 		}
@@ -108,7 +108,7 @@ namespace CalRD.Projectiles.Rogue
         {
             if (Main.rand.NextBool(2))
             {
-                Item.NewItem(Entity.GetSource_FromThis(), (int)Projectile.position.X, (int)Projectile.position.Y, Projectile.width, Projectile.height, ModContent.ItemType<OrichalcumSpikedGemstone>());
+                Item.NewItem(Projectile.GetSource_FromThis(), (int)Projectile.position.X, (int)Projectile.position.Y, Projectile.width, Projectile.height, ModContent.ItemType<OrichalcumSpikedGemstone>());
             }
         }
     }

@@ -39,7 +39,7 @@ namespace CalRD.Projectiles.DraedonsArsenal
         public override Action<Projectile> EffectBeforeReelback => proj =>
         {
             Vector2 offset = Projectile.velocity.SafeNormalize(Vector2.UnitY) * Projectile.width;
-            Projectile.NewProjectile(Entity.GetSource_FromThis(), Projectile.Center + offset, Projectile.velocity.SafeNormalize(Vector2.UnitY) * 15f, ModContent.ProjectileType<GaussEnergy>(), (int)(Projectile.damage * 0.4), 0f, Projectile.owner);
+            Projectile.NewProjectile(Projectile.GetSource_FromThis(), Projectile.Center + offset, Projectile.velocity.SafeNormalize(Vector2.UnitY) * 15f, ModContent.ProjectileType<GaussEnergy>(), (int)(Projectile.damage * 0.4), 0f, Projectile.owner);
         };
 
 		public override void ModifyHitNPC(NPC target, ref NPC.HitModifiers modifiers)
@@ -90,7 +90,7 @@ namespace CalRD.Projectiles.DraedonsArsenal
         public override void OnHitNPC(NPC target, NPC.HitInfo hit, int damageDone)
         {
             if (Main.rand.NextBool(12))
-                Projectile.NewProjectile(Entity.GetSource_FromThis(), target.Center, Vector2.Zero, ModContent.ProjectileType<GaussFlux>(), Projectile.damage, 0f, Projectile.owner, 0f, target.whoAmI);
+                Projectile.NewProjectile(Projectile.GetSource_FromThis(), target.Center, Vector2.Zero, ModContent.ProjectileType<GaussFlux>(), Projectile.damage, 0f, Projectile.owner, 0f, target.whoAmI);
         }
     }
 }

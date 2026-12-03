@@ -3,6 +3,7 @@ using CalRD.World;
 using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.Audio;
+using Terraria.DataStructures;
 using Terraria.ID;
 using Terraria.ModLoader;
 
@@ -43,7 +44,7 @@ namespace CalRD.Items.SummonItems
 			SoundEngine.PlaySound(new SoundStyle("CalRD/Sounds/Custom/ProvidenceSpawn"), new Vector2((int)player.position.X, (int)player.position.Y));
 			if (Main.netMode != NetmodeID.MultiplayerClient)
 			{
-				int npc = NPC.NewNPC(Entity.GetSource_FromThis(), (int)(player.position.X + Main.rand.Next(-500, 501)), (int)(player.position.Y - 250f), ModContent.NPCType<Providence>(), 1);
+				int npc = NPC.NewNPC(new EntitySource_BossSpawn(player), (int)(player.position.X + Main.rand.Next(-500, 501)), (int)(player.position.Y - 250f), ModContent.NPCType<Providence>(), 1);
 				Main.npc[npc].timeLeft *= 20;
 				CalamityUtils.BossAwakenMessage(npc);
 			}

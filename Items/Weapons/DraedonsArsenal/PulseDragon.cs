@@ -54,9 +54,9 @@ namespace CalRD.Items.Weapons.DraedonsArsenal
             float offsetAngle = Main.rand.NextFloat(0.2f, 0.4f);
             velocity1 += player.velocity;
             float velocityAngle = velocity1.ToRotation();
-            Projectile projectile = Projectile.NewProjectileDirect(Entity.GetSource_FromThis(), position, velocity, type, damage, Item.knockBack, player.whoAmI, velocityAngle, Main.rand.NextFloat(30f, PulseDragonProjectile.MaximumPossibleOutwardness));
+            Projectile projectile = Projectile.NewProjectileDirect(source, position, velocity, type, damage, Item.knockBack, player.whoAmI, velocityAngle, Main.rand.NextFloat(30f, PulseDragonProjectile.MaximumPossibleOutwardness));
             projectile.localAI[0] = 1f;
-            projectile = Projectile.NewProjectileDirect(Entity.GetSource_FromThis(), position, velocity.RotatedBy(offsetAngle), type, damage, Item.knockBack, player.whoAmI, velocityAngle + offsetAngle, Main.rand.NextFloat(30f, PulseDragonProjectile.MaximumPossibleOutwardness));
+            projectile = Projectile.NewProjectileDirect(source, position, velocity.RotatedBy(offsetAngle), type, damage, Item.knockBack, player.whoAmI, velocityAngle + offsetAngle, Main.rand.NextFloat(30f, PulseDragonProjectile.MaximumPossibleOutwardness));
             projectile.localAI[0] = -1f;
             return false;
         }

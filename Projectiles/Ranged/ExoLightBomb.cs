@@ -161,7 +161,7 @@ namespace CalRD.Projectiles.Ranged
             {
                 for (int i = 0; i < 3; i++)
                 {
-                    Projectile.NewProjectileDirect(Entity.GetSource_FromThis(), Projectile.Center,
+                    Projectile.NewProjectileDirect(Projectile.GetSource_FromThis(), Projectile.Center,
                                                    Vector2.UnitY.RotatedByRandom(MathHelper.TwoPi) * 16f,
                                                    ModContent.ProjectileType<ExoSpark>(),
                                                    Projectile.damage,

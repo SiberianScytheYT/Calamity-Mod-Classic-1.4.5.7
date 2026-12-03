@@ -57,7 +57,7 @@ namespace CalRD.Projectiles.Melee
             target.AddBuff(ModContent.BuffType<AstralInfectionDebuff>(), 120);
             if (Projectile.localAI[1] <= 0f && Projectile.owner == Main.myPlayer)
             {
-                Projectile.NewProjectile(Entity.GetSource_FromThis(), target.Center.X, target.Center.Y, 0f, 0f, ModContent.ProjectileType<Nebudust>(), Projectile.damage / 2, Projectile.knockBack, Projectile.owner, 0f, 0.85f + Main.rand.NextFloat() * 1.15f);
+                Projectile.NewProjectile(Projectile.GetSource_FromThis(), target.Center.X, target.Center.Y, 0f, 0f, ModContent.ProjectileType<Nebudust>(), Projectile.damage / 2, Projectile.knockBack, Projectile.owner, 0f, 0.85f + Main.rand.NextFloat() * 1.15f);
             }
             Projectile.localAI[1] = 4f;
         }

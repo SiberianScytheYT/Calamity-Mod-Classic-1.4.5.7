@@ -34,7 +34,7 @@ namespace CalRD.Projectiles.Typeless
 			if (Projectile.owner == Main.myPlayer && Projectile.ai[1] == 0f)
 			{
 				Vector2 velocity = CalamityUtils.RandomVelocity(100f, 1f, 1f, 0.3f);
-				Projectile.NewProjectile(Entity.GetSource_FromThis(), Projectile.Center, velocity, ModContent.ProjectileType<NebulaDust>(), Projectile.damage, 0f, Projectile.owner, 0f, 0f);
+				Projectile.NewProjectile(Projectile.GetSource_FromThis(), Projectile.Center, velocity, ModContent.ProjectileType<NebulaDust>(), Projectile.damage, 0f, Projectile.owner, 0f, 0f);
 			}
 		}
 

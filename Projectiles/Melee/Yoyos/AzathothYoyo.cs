@@ -39,7 +39,7 @@ namespace CalRD.Projectiles.Melee.Yoyos
             if (Main.rand.NextBool(6))
             {
                 if (Projectile.owner == Main.myPlayer)
-                    Projectile.NewProjectile(Entity.GetSource_FromThis(), Projectile.Center, Projectile.velocity * 0.35f, ModContent.ProjectileType<CosmicOrb>(), Projectile.damage, Projectile.knockBack, Projectile.owner, 0f, 0f);
+                    Projectile.NewProjectile(Projectile.GetSource_FromAI(), Projectile.Center, Projectile.velocity * 0.35f, ModContent.ProjectileType<CosmicOrb>(), Projectile.damage, Projectile.knockBack, Projectile.owner, 0f, 0f);
             }
 			if ((Projectile.position - Main.player[Projectile.owner].position).Length() > 3200f) //200 blocks
 				Projectile.Kill();

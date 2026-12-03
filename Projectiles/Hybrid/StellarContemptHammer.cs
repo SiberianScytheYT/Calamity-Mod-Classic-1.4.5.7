@@ -183,7 +183,7 @@ namespace CalRD.Projectiles.Hybrid
                 float AI1 = (float)Main.rand.Next(3);
                 if (Projectile.owner == Main.myPlayer)
                 {
-                    int proj = Projectile.NewProjectile(Entity.GetSource_FromThis(), startPoint, velocity, ProjectileID.LunarFlare, flareDamage, flareKB, Main.myPlayer, 0f, AI1);
+                    int proj = Projectile.NewProjectile(Projectile.GetSource_FromThis(), startPoint, velocity, ProjectileID.LunarFlare, flareDamage, flareKB, Main.myPlayer, 0f, AI1);
                     CalamityGlobalProjectile cgp = Main.projectile[proj].Calamity();
                     if (Projectile.CountsAsClass(DamageClass.Melee))
                         cgp.forceMelee = true;
@@ -249,7 +249,7 @@ namespace CalRD.Projectiles.Hybrid
                 float AI1 = (float)Main.rand.Next(3);
                 if (Projectile.owner == Main.myPlayer)
                 {
-                    int proj = Projectile.NewProjectile(Entity.GetSource_FromThis(), startPoint, velocity, ProjectileID.LunarFlare, flareDamage, flareKB, Main.myPlayer, 0f, AI1);
+                    int proj = Projectile.NewProjectile(Projectile.GetSource_FromThis(), startPoint, velocity, ProjectileID.LunarFlare, flareDamage, flareKB, Main.myPlayer, 0f, AI1);
                     CalamityGlobalProjectile cgp = Main.projectile[proj].Calamity();
                     if (Projectile.CountsAsClass(DamageClass.Melee))
                         cgp.forceMelee = true;

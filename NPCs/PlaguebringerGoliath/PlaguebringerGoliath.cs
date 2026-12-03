@@ -853,7 +853,7 @@ namespace CalRD.NPCs.PlaguebringerGoliath
                                     Vector2 spawn = vectorCenter;
                                     spawn.X += i * 27 - (MissileProjectiles * 12); // -96 to 93
                                     Vector2 velocity = baseVelocity.RotatedBy(MathHelper.ToRadians(-MissileAngleSpread / 2 + (MissileAngleSpread * i / MissileProjectiles)));
-                                    Projectile.NewProjectile(Entity.GetSource_FromThis(), spawn.X, spawn.Y, velocity.X, velocity.Y, type, damage, 0f, Main.myPlayer, 0f, player.position.Y);
+                                    Projectile.NewProjectile(NPC.GetSource_FromAI(), spawn.X, spawn.Y, velocity.X, velocity.Y, type, damage, 0f, Main.myPlayer, 0f, player.position.Y);
                                 }
                             }
                         }

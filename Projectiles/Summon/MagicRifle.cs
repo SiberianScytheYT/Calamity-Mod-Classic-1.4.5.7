@@ -218,7 +218,7 @@ namespace CalRD.Projectiles.Summon
 					velocity.Normalize();
 					velocity *= projSpeed;
 					SoundEngine.PlaySound(SoundID.Item40, Projectile.position);
-					Projectile.NewProjectile(Entity.GetSource_FromThis(), Projectile.Center, velocity, projType, Projectile.damage, 0f, Projectile.owner);
+					Projectile.NewProjectile(Projectile.GetSource_FromThis(), Projectile.Center, velocity, projType, Projectile.damage, 0f, Projectile.owner);
 					Projectile.netUpdate = true;
 				}
 			}

@@ -78,7 +78,7 @@ namespace CalRD.Projectiles.Rogue
 			SoundEngine.PlaySound(SoundID.Item62, Projectile.position);
 			if (Main.myPlayer == Projectile.owner)
 			{
-                int flash = Projectile.NewProjectile(Entity.GetSource_FromThis(), Projectile.Center, Vector2.Zero, ModContent.ProjectileType<Flash>(), Projectile.damage, 0f, Projectile.owner, 0f, 1f);
+                int flash = Projectile.NewProjectile(Projectile.GetSource_FromThis(), Projectile.Center, Vector2.Zero, ModContent.ProjectileType<Flash>(), Projectile.damage, 0f, Projectile.owner, 0f, 1f);
 				Main.projectile[flash].Calamity().forceRogue = true;
 				Main.projectile[flash].usesLocalNPCImmunity = true;
 				Main.projectile[flash].localNPCHitCooldown = 10;
@@ -86,7 +86,7 @@ namespace CalRD.Projectiles.Rogue
 				Vector2 pos = new Vector2(Projectile.Center.X + Projectile.width * 0.5f + Main.rand.Next(-201, 201), Main.screenPosition.Y - 600f - Main.rand.Next(50));
 				Vector2 velocity = (Projectile.Center - pos) / 40f;
 				int dmg = Projectile.damage / 2;
-				int comet = Projectile.NewProjectile(Entity.GetSource_FromThis(), pos, velocity, ModContent.ProjectileType<LeonidCometBig>(), dmg, Projectile.knockBack, Projectile.owner, 0f, 0.5f + (float)Main.rand.NextDouble() * 0.3f);
+				int comet = Projectile.NewProjectile(Projectile.GetSource_FromThis(), pos, velocity, ModContent.ProjectileType<LeonidCometBig>(), dmg, Projectile.knockBack, Projectile.owner, 0f, 0.5f + (float)Main.rand.NextDouble() * 0.3f);
 			}
         }
 
@@ -102,7 +102,7 @@ namespace CalRD.Projectiles.Rogue
 			float num3 = -(num1 * 2f) / (cometAmt - 1f);
 			for (int projIndex = 0; projIndex < cometAmt; ++projIndex)
 			{
-				int index2 = Projectile.NewProjectile(Entity.GetSource_FromThis(), Projectile.Center, spinningpoint.RotatedBy((double)num1 + (double)num3 * (double)projIndex, new Vector2()), ModContent.ProjectileType<LeonidCometSmall>(), Projectile.damage, Projectile.knockBack, Projectile.owner, 0f, -1f);
+				int index2 = Projectile.NewProjectile(Projectile.GetSource_FromThis(), Projectile.Center, spinningpoint.RotatedBy((double)num1 + (double)num3 * (double)projIndex, new Vector2()), ModContent.ProjectileType<LeonidCometSmall>(), Projectile.damage, Projectile.knockBack, Projectile.owner, 0f, -1f);
 				Projectile proj = Main.projectile[index2];
 				for (int index3 = 0; index3 < Projectile.localNPCImmunity.Length; ++index3)
 				{
@@ -123,7 +123,7 @@ namespace CalRD.Projectiles.Rogue
 			float num3 = -(num1 * 2f) / (cometAmt - 1f);
 			for (int projIndex = 0; projIndex < cometAmt; ++projIndex)
 			{
-				int index2 = Projectile.NewProjectile(Entity.GetSource_FromThis(), Projectile.Center, spinningpoint.RotatedBy((double)num1 + (double)num3 * (double)projIndex, new Vector2()), ModContent.ProjectileType<LeonidCometSmall>(), Projectile.damage, Projectile.knockBack, Projectile.owner, 0f, -1f);
+				int index2 = Projectile.NewProjectile(Projectile.GetSource_FromThis(), Projectile.Center, spinningpoint.RotatedBy((double)num1 + (double)num3 * (double)projIndex, new Vector2()), ModContent.ProjectileType<LeonidCometSmall>(), Projectile.damage, Projectile.knockBack, Projectile.owner, 0f, -1f);
 				Projectile proj = Main.projectile[index2];
 				for (int index3 = 0; index3 < Projectile.localNPCImmunity.Length; ++index3)
 				{

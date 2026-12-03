@@ -41,7 +41,7 @@ namespace CalRD.Projectiles.Melee.Spears
             Vector2 goreVec = Projectile.Center + Projectile.velocity;
 			if (Main.rand.NextBool(8))
 			{
-				int smoke = Gore.NewGore(Entity.GetSource_FromThis(), goreVec, default, Main.rand.Next(375, 378), 1f);
+				int smoke = Gore.NewGore(Projectile.GetSource_FromThis(), goreVec, default, Main.rand.Next(375, 378), 1f);
 				Main.gore[smoke].behindTiles = true;
 			}
         }
@@ -63,7 +63,7 @@ namespace CalRD.Projectiles.Melee.Spears
 		{
             if (Projectile.owner == Main.myPlayer)
             {
-                int boom = Projectile.NewProjectile(Entity.GetSource_FromThis(), Projectile.Center.X, Projectile.Center.Y, 0f, 0f, ModContent.ProjectileType<FuckYou>(), Projectile.damage, Projectile.knockBack, Projectile.owner, 0f, 0.85f + Main.rand.NextFloat() * 1.15f);
+                int boom = Projectile.NewProjectile(Projectile.GetSource_FromThis(), Projectile.Center.X, Projectile.Center.Y, 0f, 0f, ModContent.ProjectileType<FuckYou>(), Projectile.damage, Projectile.knockBack, Projectile.owner, 0f, 0.85f + Main.rand.NextFloat() * 1.15f);
                 Main.projectile[boom].Calamity().forceMelee = true;
             }
             if (crit)

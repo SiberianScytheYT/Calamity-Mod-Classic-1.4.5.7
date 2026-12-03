@@ -51,7 +51,7 @@ namespace CalRD.Items.Weapons.DraedonsArsenal
 
         public override bool Shoot(Player player, EntitySource_ItemUse_WithAmmo source, Vector2 position, Vector2 velocity, int type, int damage, float knockback)
         {
-            Projectile grenade = Projectile.NewProjectileDirect(Entity.GetSource_FromThis(), position, new Vector2(velocity.X, velocity.Y), type, damage, Item.knockBack, player.whoAmI);
+            Projectile grenade = Projectile.NewProjectileDirect(source, position, new Vector2(velocity.X, velocity.Y), type, damage, Item.knockBack, player.whoAmI);
             grenade.Calamity().stealthStrike = player.Calamity().StealthStrikeAvailable();
             return false;
         }

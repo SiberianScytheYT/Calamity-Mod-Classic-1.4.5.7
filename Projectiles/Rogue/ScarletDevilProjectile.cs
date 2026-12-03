@@ -54,7 +54,7 @@ namespace CalRD.Projectiles.Rogue
                         Vector2 perturbedSpeed = new Vector2(-Projectile.velocity.X / 3, -Projectile.velocity.Y / 3).RotatedBy(MathHelper.Lerp(-rotation, rotation, i / (numProj - 1)));
                         for (int j = 0; j < 2; j++)
                         {
-                            Projectile.NewProjectile(Entity.GetSource_FromThis(), Projectile.Center.X, Projectile.Center.Y, perturbedSpeed.X, perturbedSpeed.Y, ModContent.ProjectileType<ScarletDevilBullet>(), (int)((double)Projectile.damage * 0.03), 0f, Projectile.owner, 0f, 0f);
+                            Projectile.NewProjectile(Projectile.GetSource_FromThis(), Projectile.Center.X, Projectile.Center.Y, perturbedSpeed.X, perturbedSpeed.Y, ModContent.ProjectileType<ScarletDevilBullet>(), (int)((double)Projectile.damage * 0.03), 0f, Projectile.owner, 0f, 0f);
                             perturbedSpeed *= 1.05f;
                         }
                     }
@@ -78,7 +78,7 @@ namespace CalRD.Projectiles.Rogue
             Projectile.width = Projectile.height = 150;
             Projectile.position.X = Projectile.position.X - (float)(Projectile.width / 2);
             Projectile.position.Y = Projectile.position.Y - (float)(Projectile.height / 2);
-            Projectile.NewProjectile(Entity.GetSource_FromThis(), Projectile.Center.X, Projectile.Center.Y, 0f, 0f, ModContent.ProjectileType<ScarletBlast>(), (int)((double)Projectile.damage * 0.0075), 0f, Projectile.owner, 0f, 0f);
+            Projectile.NewProjectile(Projectile.GetSource_FromThis(), Projectile.Center.X, Projectile.Center.Y, 0f, 0f, ModContent.ProjectileType<ScarletBlast>(), (int)((double)Projectile.damage * 0.0075), 0f, Projectile.owner, 0f, 0f);
             if (target.type == NPCID.TargetDummy || !Projectile.Calamity().stealthStrike || Main.player[Projectile.owner].moonLeech)
             {
                 return;
@@ -93,7 +93,7 @@ namespace CalRD.Projectiles.Rogue
             Projectile.width = Projectile.height = 150;
             Projectile.position.X = Projectile.position.X - (float)(Projectile.width / 2);
             Projectile.position.Y = Projectile.position.Y - (float)(Projectile.height / 2);
-            Projectile.NewProjectile(Entity.GetSource_FromThis(), Projectile.Center.X, Projectile.Center.Y, 0f, 0f, ModContent.ProjectileType<ScarletBlast>(), (int)((double)Projectile.damage * 0.0075), 0f, Projectile.owner, 0f, 0f);
+            Projectile.NewProjectile(Projectile.GetSource_FromThis(), Projectile.Center.X, Projectile.Center.Y, 0f, 0f, ModContent.ProjectileType<ScarletBlast>(), (int)((double)Projectile.damage * 0.0075), 0f, Projectile.owner, 0f, 0f);
             if (!Projectile.Calamity().stealthStrike)
             {
                 return;

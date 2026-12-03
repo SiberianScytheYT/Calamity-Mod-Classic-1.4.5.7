@@ -44,7 +44,7 @@ namespace CalRD.Projectiles.Rogue
 		{
 			if (Projectile.owner == Main.myPlayer)
 			{
-				int smash = Projectile.NewProjectile(Entity.GetSource_FromThis(), Projectile.Center, Vector2.Zero, ModContent.ProjectileType<CraniumSMASH>(), (int)(Projectile.damage * 0.5), Projectile.knockBack, Projectile.owner, 0f, 0f);
+				int smash = Projectile.NewProjectile(Projectile.GetSource_FromThis(), Projectile.Center, Vector2.Zero, ModContent.ProjectileType<CraniumSMASH>(), (int)(Projectile.damage * 0.5), Projectile.knockBack, Projectile.owner, 0f, 0f);
 				Main.projectile[smash].Center = Projectile.Center;
 			}
 		}
@@ -53,7 +53,7 @@ namespace CalRD.Projectiles.Rogue
 		{
 			if (Projectile.owner == Main.myPlayer)
 			{
-				int smash = Projectile.NewProjectile(Entity.GetSource_FromThis(), Projectile.Center, Vector2.Zero, ModContent.ProjectileType<CraniumSMASH>(), (int)(Projectile.damage * 0.5), Projectile.knockBack, Projectile.owner, 0f, 0f);
+				int smash = Projectile.NewProjectile(Projectile.GetSource_FromThis(), Projectile.Center, Vector2.Zero, ModContent.ProjectileType<CraniumSMASH>(), (int)(Projectile.damage * 0.5), Projectile.knockBack, Projectile.owner, 0f, 0f);
 				Main.projectile[smash].Center = Projectile.Center;
 			}
 		}

@@ -31,7 +31,7 @@ namespace CalRD.Projectiles.Magic
         public override void OnKill(int timeLeft)
         {
 			Player player = Main.player[Projectile.owner];
-			Projectile.NewProjectile(Entity.GetSource_FromThis(), Projectile.Center.X, Projectile.Center.Y, 0f, 0f, ModContent.ProjectileType<InfernadoMarkFriendly>(), (int)(TheWand.BaseDamage * (player.GetDamage(DamageClass.Generic).Additive + player.GetDamage(DamageClass.Magic).Additive - 1f)), Projectile.knockBack, Projectile.owner, 0f, 0f);
+			Projectile.NewProjectile(Projectile.GetSource_FromThis(), Projectile.Center.X, Projectile.Center.Y, 0f, 0f, ModContent.ProjectileType<InfernadoMarkFriendly>(), (int)(TheWand.BaseDamage * (player.GetDamage(DamageClass.Generic).Additive + player.GetDamage(DamageClass.Magic).Additive - 1f)), Projectile.knockBack, Projectile.owner, 0f, 0f);
         }
 
         public override void OnHitNPC(NPC target, NPC.HitInfo hit, int damageDone)

@@ -79,7 +79,7 @@ namespace CalRD.Projectiles.Ranged
 			}
 			for (int i = 0; i < goreAmt; i++)
 			{
-				Gore.NewGore(Entity.GetSource_FromThis(), Projectile.position, Projectile.velocity * 0.05f, Main.rand.Next(16, 18), 1f);
+				Gore.NewGore(Projectile.GetSource_FromThis(), Projectile.position, Projectile.velocity * 0.05f, Main.rand.Next(16, 18), 1f);
 			}
 		}
 

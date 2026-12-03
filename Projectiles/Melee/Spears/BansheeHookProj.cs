@@ -37,7 +37,7 @@ namespace CalRD.Projectiles.Melee.Spears
         public override float TravelSpeed => 22f;
         public override Action<Projectile> EffectBeforeReelback => (proj) =>
         {
-            Projectile.NewProjectile(Entity.GetSource_FromThis(), Projectile.Center + Projectile.velocity * 0.5f,
+            Projectile.NewProjectile(Projectile.GetSource_FromThis(), Projectile.Center + Projectile.velocity * 0.5f,
                                      Projectile.velocity * 0.8f, ModContent.ProjectileType<BansheeHookScythe>(),
                                      (int)(Projectile.damage * 1.75), 
                                      Projectile.knockBack * 0.85f, Projectile.owner, 0f, 0f);
@@ -127,7 +127,7 @@ namespace CalRD.Projectiles.Melee.Spears
         {
             if (Projectile.owner == Main.myPlayer)
             {
-                Projectile.NewProjectile(Entity.GetSource_FromThis(), target.Center, Vector2.Zero,
+                Projectile.NewProjectile(Projectile.GetSource_FromThis(), target.Center, Vector2.Zero,
                     ModContent.ProjectileType<BansheeHookBoom>(), (int)(Projectile.damage * 0.25),
                     10f, Projectile.owner, 0f, 0.85f + Main.rand.NextFloat() * 1.15f);
             }

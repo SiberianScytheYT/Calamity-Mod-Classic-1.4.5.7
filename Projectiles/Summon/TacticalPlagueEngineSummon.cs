@@ -148,7 +148,7 @@ namespace CalRD.Projectiles.Summon
                     int damage = Projectile.damage;
                     if (Main.rand.NextBool(20))
                     {
-                        int idx = Projectile.NewProjectile(Entity.GetSource_FromThis(), Projectile.Center, Projectile.DirectionTo(potentialTarget.Center) * 18f, ModContent.ProjectileType<MK2RocketHoming>(),
+                        int idx = Projectile.NewProjectile(Projectile.GetSource_FromThis(), Projectile.Center, Projectile.DirectionTo(potentialTarget.Center) * 18f, ModContent.ProjectileType<MK2RocketHoming>(),
                             (int)(damage * 1.5), 5f, Projectile.owner);
                         Main.projectile[idx].Calamity().forceMinion = true;
                     }
@@ -159,7 +159,7 @@ namespace CalRD.Projectiles.Summon
                         bool canShoot = true;
                         float knockBack = Projectile.knockBack * 0.5f;
                         player.PickAmmo(FalseGun, out shoot, out shootSpeed, out damage, out knockBack, out _);
-                        int idx = Projectile.NewProjectile(Entity.GetSource_FromThis(), Projectile.Center, Projectile.DirectionTo(potentialTarget.Center) * shootSpeed, shoot,
+                        int idx = Projectile.NewProjectile(Projectile.GetSource_FromThis(), Projectile.Center, Projectile.DirectionTo(potentialTarget.Center) * shootSpeed, shoot,
                             damage, Projectile.knockBack, Projectile.owner);
                         // There's airway for a small bug in here, but the potential alterative (that has indeed been appearing), where
                         // the projectile simply cannot exist, is far worse than this. If you have another solution, let me know.

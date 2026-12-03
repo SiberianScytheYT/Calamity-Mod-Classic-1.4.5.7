@@ -133,7 +133,7 @@ namespace CalRD.Projectiles.Melee
                 float sparkVariety = Main.rand.Next(3);
 
                 if (Projectile.owner == Main.myPlayer)
-                    Projectile.NewProjectile(Entity.GetSource_FromThis(), Projectile.Center, vel, type, damage, kb, Projectile.owner, sparkVariety, 0f);
+                    Projectile.NewProjectile(Projectile.GetSource_FromAI(), Projectile.Center, vel, type, damage, kb, Projectile.owner, sparkVariety, 0f);
             }
         }
 
@@ -208,7 +208,7 @@ namespace CalRD.Projectiles.Melee
 
                 if (Projectile.owner == Main.myPlayer)
                 {
-                    int idx = Projectile.NewProjectile(Entity.GetSource_FromThis(), startPos, fallVec, type, waterfallDamage, waterfallKB, Projectile.owner, 0f, 0f);
+                    int idx = Projectile.NewProjectile(Projectile.GetSource_FromAI(), startPos, fallVec, type, waterfallDamage, waterfallKB, Projectile.owner, 0f, 0f);
                     Main.projectile[idx].timeLeft = 100;
                     Main.projectile[idx].tileCollide = false;
                 }

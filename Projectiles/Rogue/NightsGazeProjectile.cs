@@ -45,7 +45,7 @@ namespace CalRD.Projectiles.Rogue
                     int projectileType = ModContent.ProjectileType<NightsGazeStar>();
                     Vector2 velocity = Projectile.velocity;
 
-                    int p = Projectile.NewProjectile(Entity.GetSource_FromThis(), Projectile.Center, velocity, projectileType, projectileDamage, 5f, Projectile.owner, 1f, 0f);
+                    int p = Projectile.NewProjectile(Projectile.GetSource_FromThis(), Projectile.Center, velocity, projectileType, projectileDamage, 5f, Projectile.owner, 1f, 0f);
                     Main.projectile[p].penetrate = 1;
                 }
             }
@@ -80,7 +80,7 @@ namespace CalRD.Projectiles.Rogue
                 float speed = Main.rand.NextFloat(1.5f, 2f);
                 float moveDuration = Main.rand.Next(5, 15);
 
-                Projectile.NewProjectile(Entity.GetSource_FromThis(), Projectile.Center, velocity * speed, projectileType, projectileDamage, 5f, Projectile.owner, 0f, moveDuration);
+                Projectile.NewProjectile(Projectile.GetSource_FromThis(), Projectile.Center, velocity * speed, projectileType, projectileDamage, 5f, Projectile.owner, 0f, moveDuration);
             }
 
             SoundEngine.PlaySound(SoundID.Item62.WithVolumeScale(0.6f), Projectile.position);

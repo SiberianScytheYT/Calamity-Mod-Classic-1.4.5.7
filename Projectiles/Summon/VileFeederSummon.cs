@@ -156,7 +156,7 @@ namespace CalRD.Projectiles.Summon
 							float yVector = (float)Main.rand.Next(-35, 36) * 0.02f;
 							xVector *= 10f;
 							yVector *= 10f;
-							Projectile.NewProjectile(Entity.GetSource_FromThis(), Projectile.Center.X, Projectile.Center.Y, xVector, yVector, ModContent.ProjectileType<VileFeederProjectile>(), (int)(Projectile.damage * 1.25f), Projectile.knockBack, Projectile.owner, 0f, 0f);
+							Projectile.NewProjectile(Projectile.GetSource_FromThis(), Projectile.Center.X, Projectile.Center.Y, xVector, yVector, ModContent.ProjectileType<VileFeederProjectile>(), (int)(Projectile.damage * 1.25f), Projectile.knockBack, Projectile.owner, 0f, 0f);
 						}
 						eaterCooldown = 80;
 					}

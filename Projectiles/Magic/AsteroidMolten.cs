@@ -86,7 +86,7 @@ namespace CalRD.Projectiles.Magic
             }
             for (int num339 = 0; num339 < 2; num339++)
             {
-                int num340 = Gore.NewGore(Entity.GetSource_FromThis(), Projectile.position + new Vector2((float)(Projectile.width * Main.rand.Next(100)) / 100f, (float)(Projectile.height * Main.rand.Next(100)) / 100f) - Vector2.One * 10f, default, Main.rand.Next(61, 64), 1f);
+                int num340 = Gore.NewGore(Projectile.GetSource_FromThis(), Projectile.position + new Vector2((float)(Projectile.width * Main.rand.Next(100)) / 100f, (float)(Projectile.height * Main.rand.Next(100)) / 100f) - Vector2.One * 10f, default, Main.rand.Next(61, 64), 1f);
                 Gore gore = Main.gore[num340];
                 gore.velocity *= 0.3f;
                 gore.velocity.X += (float)Main.rand.Next(-10, 11) * 0.05f;

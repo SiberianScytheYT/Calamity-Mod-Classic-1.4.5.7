@@ -51,7 +51,7 @@ namespace CalRD.Projectiles.Ranged
                 for (int f = 0; f < fungiAmt; f++)
                 {
 					Vector2 velocity = CalamityUtils.RandomVelocity(100f, 70f, 100f);
-                    Projectile.NewProjectile(Entity.GetSource_FromThis(), Projectile.Center, velocity, ModContent.ProjectileType<FungiOrb2>(), (int)(Projectile.damage * 0.25), 0f, Projectile.owner, 0f, 0f);
+                    Projectile.NewProjectile(Projectile.GetSource_FromThis(), Projectile.Center, velocity, ModContent.ProjectileType<FungiOrb2>(), (int)(Projectile.damage * 0.25), 0f, Projectile.owner, 0f, 0f);
                 }
             }
             SoundEngine.PlaySound(SoundID.NPCDeath1, Projectile.position);

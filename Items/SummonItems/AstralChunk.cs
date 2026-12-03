@@ -2,6 +2,7 @@ using CalRD.Items.Materials;
 using CalRD.NPCs.AstrumAureus;
 using Terraria;
 using Terraria.Audio;
+using Terraria.DataStructures;
 using Terraria.ID;
 using Terraria.ModLoader;
 
@@ -39,7 +40,7 @@ namespace CalRD.Items.SummonItems
 			SoundEngine.PlaySound(SoundID.Roar, player.position);
 			if (Main.netMode != NetmodeID.MultiplayerClient)
             {
-                int npc = NPC.NewNPC(Entity.GetSource_FromThis(), (int)(player.position.X + Main.rand.Next(-50, 50)), (int)(player.position.Y - 150f), ModContent.NPCType<AstrumAureus>(), 1);
+                int npc = NPC.NewNPC(new EntitySource_BossSpawn(player), (int)(player.position.X + Main.rand.Next(-50, 50)), (int)(player.position.Y - 150f), ModContent.NPCType<AstrumAureus>(), 1);
 				Main.npc[npc].timeLeft *= 20;
 				CalamityUtils.BossAwakenMessage(npc);
             }

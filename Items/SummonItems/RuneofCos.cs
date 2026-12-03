@@ -5,6 +5,7 @@ using CalRD.NPCs.StormWeaver;
 using CalRD.World;
 using Terraria;
 using Terraria.Audio;
+using Terraria.DataStructures;
 using Terraria.ID;
 using Terraria.ModLoader;
 
@@ -53,9 +54,9 @@ namespace CalRD.Items.SummonItems
 					NPC.SpawnOnPlayer(player.whoAmI, ModContent.NPCType<CeaselessVoid>());
 					for (int num662 = 0; num662 < 2; num662++)
 					{
-						NPC.NewNPC(Entity.GetSource_FromThis(),(int)player.Center.X - 200, (int)player.Center.Y - 200, ModContent.NPCType<DarkEnergy>());
-						NPC.NewNPC(Entity.GetSource_FromThis(),(int)player.Center.X + 200, (int)player.Center.Y - 200, ModContent.NPCType<DarkEnergy2>());
-						NPC.NewNPC(Entity.GetSource_FromThis(),(int)player.Center.X, (int)player.Center.Y + 200, ModContent.NPCType<DarkEnergy3>());
+						NPC.NewNPC(new EntitySource_BossSpawn(player),(int)player.Center.X - 200, (int)player.Center.Y - 200, ModContent.NPCType<DarkEnergy>());
+						NPC.NewNPC(new EntitySource_BossSpawn(player),(int)player.Center.X + 200, (int)player.Center.Y - 200, ModContent.NPCType<DarkEnergy2>());
+						NPC.NewNPC(new EntitySource_BossSpawn(player),(int)player.Center.X, (int)player.Center.Y + 200, ModContent.NPCType<DarkEnergy3>());
 					}
 				}
 				else

@@ -120,7 +120,7 @@ namespace CalRD.Projectiles.Ranged
                         {
                             spinningpoint = -Vector2.UnitY;
                         }
-                        Projectile.NewProjectile(Entity.GetSource_FromThis(), value2.X, value2.Y, spinningpoint.X, spinningpoint.Y, num6, Projectile.damage, Projectile.knockBack, Projectile.owner, 0f, 0f);
+                        Projectile.NewProjectile(Projectile.GetSource_FromThis(), value2.X, value2.Y, spinningpoint.X, spinningpoint.Y, num6, Projectile.damage, Projectile.knockBack, Projectile.owner, 0f, 0f);
                     }
                     else
                     {

@@ -59,7 +59,7 @@ namespace CalRD.Projectiles.Rogue
             if (Projectile.Calamity().stealthStrike && Projectile.penetrate != 1)
             {
                 SoundEngine.PlaySound(SoundID.Item103, Projectile.Center);
-                int proj = Projectile.NewProjectile(Entity.GetSource_FromThis(), Projectile.Center, Vector2.Zero, ModContent.ProjectileType<ShadowflameExplosionBig>(), (int)(Projectile.damage * 0.25), Projectile.knockBack, Projectile.owner);
+                int proj = Projectile.NewProjectile(Projectile.GetSource_FromThis(), Projectile.Center, Vector2.Zero, ModContent.ProjectileType<ShadowflameExplosionBig>(), (int)(Projectile.damage * 0.25), Projectile.knockBack, Projectile.owner);
                 Main.projectile[proj].Center = Projectile.Center;
                 Main.projectile[proj].Calamity().rogue = true;
             }
@@ -71,7 +71,7 @@ namespace CalRD.Projectiles.Rogue
             if (Projectile.Calamity().stealthStrike && Projectile.penetrate != 1)
             {
                 SoundEngine.PlaySound(SoundID.Item103, Projectile.Center);
-                int proj = Projectile.NewProjectile(Entity.GetSource_FromThis(), Projectile.Center, Vector2.Zero, ModContent.ProjectileType<ShadowflameExplosionBig>(), (int)(Projectile.damage * 0.25), Projectile.knockBack, Projectile.owner);
+                int proj = Projectile.NewProjectile(Projectile.GetSource_FromThis(), Projectile.Center, Vector2.Zero, ModContent.ProjectileType<ShadowflameExplosionBig>(), (int)(Projectile.damage * 0.25), Projectile.knockBack, Projectile.owner);
                 Main.projectile[proj].Center = Projectile.Center;
                 Main.projectile[proj].Calamity().rogue = true;
             }
@@ -82,9 +82,9 @@ namespace CalRD.Projectiles.Rogue
             int proj;
             SoundEngine.PlaySound(SoundID.Item103, Projectile.Center);
             if(Projectile.Calamity().stealthStrike)
-                proj = Projectile.NewProjectile(Entity.GetSource_FromThis(), Projectile.Center, Vector2.Zero, ModContent.ProjectileType<ShadowflameExplosionBig>(), (int)(Projectile.damage * 0.25), Projectile.knockBack, Projectile.owner);
+                proj = Projectile.NewProjectile(Projectile.GetSource_FromThis(), Projectile.Center, Vector2.Zero, ModContent.ProjectileType<ShadowflameExplosionBig>(), (int)(Projectile.damage * 0.25), Projectile.knockBack, Projectile.owner);
             else
-                proj = Projectile.NewProjectile(Entity.GetSource_FromThis(), Projectile.Center, Vector2.Zero, ModContent.ProjectileType<ShadowflameExplosion>(), (int)(Projectile.damage * 0.25), Projectile.knockBack, Projectile.owner);
+                proj = Projectile.NewProjectile(Projectile.GetSource_FromThis(), Projectile.Center, Vector2.Zero, ModContent.ProjectileType<ShadowflameExplosion>(), (int)(Projectile.damage * 0.25), Projectile.knockBack, Projectile.owner);
             Main.projectile[proj].Center = Projectile.Center;
             Main.projectile[proj].Calamity().rogue = true;
         }

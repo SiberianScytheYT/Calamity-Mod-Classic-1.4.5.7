@@ -143,8 +143,8 @@ namespace CalRD.Projectiles.Rogue
 					float randomSpeed = (float)Main.rand.Next(1, 7);
 					float randomSpeed2 = (float)Main.rand.Next(1, 7);
 					offsetAngle = startAngle + deltaAngle * (i + i * i) / 2f + 32f * i;
-					int num23 = Projectile.NewProjectile(Entity.GetSource_FromThis(), Projectile.Center.X, Projectile.Center.Y, (float)(Math.Sin(offsetAngle) * 5f), (float)(Math.Cos(offsetAngle) * 5f) + randomSpeed, ModContent.ProjectileType<PhantasmalSoul>(), (int)((double)Projectile.damage * 0.2), 0f, Projectile.owner, 1f, ai1);
-					int num24 = Projectile.NewProjectile(Entity.GetSource_FromThis(), Projectile.Center.X, Projectile.Center.Y, (float)(-Math.Sin(offsetAngle) * 5f), (float)(-Math.Cos(offsetAngle) * 5f) + randomSpeed2, ModContent.ProjectileType<PhantasmalSoul>(), (int)((double)Projectile.damage * 0.2), 0f, Projectile.owner, 1f, ai1);
+					int num23 = Projectile.NewProjectile(Projectile.GetSource_FromThis(), Projectile.Center.X, Projectile.Center.Y, (float)(Math.Sin(offsetAngle) * 5f), (float)(Math.Cos(offsetAngle) * 5f) + randomSpeed, ModContent.ProjectileType<PhantasmalSoul>(), (int)((double)Projectile.damage * 0.2), 0f, Projectile.owner, 1f, ai1);
+					int num24 = Projectile.NewProjectile(Projectile.GetSource_FromThis(), Projectile.Center.X, Projectile.Center.Y, (float)(-Math.Sin(offsetAngle) * 5f), (float)(-Math.Cos(offsetAngle) * 5f) + randomSpeed2, ModContent.ProjectileType<PhantasmalSoul>(), (int)((double)Projectile.damage * 0.2), 0f, Projectile.owner, 1f, ai1);
 				}
 			}
 		}

@@ -32,11 +32,11 @@ namespace CalRD.Projectiles.Ranged
 			  Dust dust = Main.dust[idx];
 			  dust.velocity /= 2f;
 			}
-			int tail = Gore.NewGore(Entity.GetSource_FromThis(), Projectile.Center, Projectile.velocity * 0.8f, 584, 1f);
+			int tail = Gore.NewGore(Projectile.GetSource_FromThis(), Projectile.Center, Projectile.velocity * 0.8f, 584, 1f);
 			Main.gore[tail].timeLeft /= 10;
-			int body = Gore.NewGore(Entity.GetSource_FromThis(), Projectile.Center, Projectile.velocity * 0.9f, 585, 1f);
+			int body = Gore.NewGore(Projectile.GetSource_FromThis(), Projectile.Center, Projectile.velocity * 0.9f, 585, 1f);
 			Main.gore[body].timeLeft /= 10;
-			int head = Gore.NewGore(Entity.GetSource_FromThis(), Projectile.Center, Projectile.velocity * 1f, 586, 1f);
+			int head = Gore.NewGore(Projectile.GetSource_FromThis(), Projectile.Center, Projectile.velocity * 1f, 586, 1f);
 			Main.gore[head].timeLeft /= 10;
 		}
 	}

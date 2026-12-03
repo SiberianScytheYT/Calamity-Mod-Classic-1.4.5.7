@@ -53,8 +53,8 @@ namespace CalRD.Projectiles.Rogue
 					Dust.NewDust(Projectile.Center - vector2 / 2f, (int) vector2.X, (int) vector2.Y, 144, 0f, 0f, 0, default, 1f);
 				}
 
-				int javelin = Projectile.NewProjectile(Entity.GetSource_FromThis(), Projectile.Center, Projectile.velocity.RotatedBy(MathHelper.ToRadians(5f)), Projectile.type, Projectile.damage, Projectile.knockBack, Projectile.owner, 0f, 0f);
-				int javelin2 = Projectile.NewProjectile(Entity.GetSource_FromThis(), Projectile.Center, Projectile.velocity.RotatedBy(MathHelper.ToRadians(-5f)), Projectile.type, Projectile.damage, Projectile.knockBack, Projectile.owner, 0f, 0f);
+				int javelin = Projectile.NewProjectile(Projectile.GetSource_FromThis(), Projectile.Center, Projectile.velocity.RotatedBy(MathHelper.ToRadians(5f)), Projectile.type, Projectile.damage, Projectile.knockBack, Projectile.owner, 0f, 0f);
+				int javelin2 = Projectile.NewProjectile(Projectile.GetSource_FromThis(), Projectile.Center, Projectile.velocity.RotatedBy(MathHelper.ToRadians(-5f)), Projectile.type, Projectile.damage, Projectile.knockBack, Projectile.owner, 0f, 0f);
 				Main.projectile[javelin].Calamity().lineColor = Projectile.Calamity().lineColor + 1;
 				Main.projectile[javelin2].Calamity().lineColor = Projectile.Calamity().lineColor + 1;
 				Main.projectile[javelin].Calamity().stealthStrike = true;
@@ -74,7 +74,7 @@ namespace CalRD.Projectiles.Rogue
         {
             if (Main.rand.NextBool(2) && !Projectile.Calamity().stealthStrike)
             {
-                Item.NewItem(Entity.GetSource_FromThis(), (int)Projectile.position.X, (int)Projectile.position.Y, Projectile.width, Projectile.height, ModContent.ItemType<PalladiumJavelin>());
+                Item.NewItem(Projectile.GetSource_FromThis(), (int)Projectile.position.X, (int)Projectile.position.Y, Projectile.width, Projectile.height, ModContent.ItemType<PalladiumJavelin>());
             }
         }
     }

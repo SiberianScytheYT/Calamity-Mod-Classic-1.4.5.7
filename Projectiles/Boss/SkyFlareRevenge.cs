@@ -72,7 +72,7 @@ namespace CalRD.Projectiles.Boss
             if (Projectile.owner == Main.myPlayer)
             {
                 int num235 = 100;
-                int num236 = Projectile.NewProjectile(Entity.GetSource_FromThis(), Projectile.Center.X, Projectile.Center.Y, 0f, 0f, ModContent.ProjectileType<InfernadoRevenge>(), num235, 4f, Main.myPlayer, 16f, 50f);
+                int num236 = Projectile.NewProjectile(Projectile.GetSource_FromThis(), Projectile.Center.X, Projectile.Center.Y, 0f, 0f, ModContent.ProjectileType<InfernadoRevenge>(), num235, 4f, Main.myPlayer, 16f, 50f);
                 Main.projectile[num236].netUpdate = true;
             }
         }

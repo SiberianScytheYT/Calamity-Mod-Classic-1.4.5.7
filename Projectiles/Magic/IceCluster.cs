@@ -63,7 +63,7 @@ namespace CalRD.Projectiles.Magic
                 if (Projectile.ai[0] % 30f == 0f && Main.netMode != NetmodeID.MultiplayerClient)
                 {
                     Vector2 vector80 = Projectile.rotation.ToRotationVector2();
-                    Projectile.NewProjectile(Entity.GetSource_FromThis(), Projectile.Center.X, Projectile.Center.Y, vector80.X, vector80.Y, ModContent.ProjectileType<IceCluster>(), Projectile.damage, Projectile.knockBack, Projectile.owner, 0f, 0f);
+                    Projectile.NewProjectile(Projectile.GetSource_FromAI(), Projectile.Center.X, Projectile.Center.Y, vector80.X, vector80.Y, ModContent.ProjectileType<IceCluster>(), Projectile.damage, Projectile.knockBack, Projectile.owner, 0f, 0f);
                 }
                 Lighting.AddLight(Projectile.Center, 0.3f, 0.75f, 0.9f);
             }
@@ -120,7 +120,7 @@ namespace CalRD.Projectiles.Magic
             Vector2 vector80 = Projectile.rotation.ToRotationVector2();
             if (Projectile.owner == Main.myPlayer)
             {
-                Projectile.NewProjectile(Entity.GetSource_FromThis(), Projectile.Center.X, Projectile.Center.Y, vector80.X, vector80.Y, ModContent.ProjectileType<IceCluster>(), Projectile.damage, Projectile.knockBack, Projectile.owner, 0f, 0f);
+                Projectile.NewProjectile(Projectile.GetSource_FromThis(), Projectile.Center.X, Projectile.Center.Y, vector80.X, vector80.Y, ModContent.ProjectileType<IceCluster>(), Projectile.damage, Projectile.knockBack, Projectile.owner, 0f, 0f);
             }
         }
     }

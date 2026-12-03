@@ -53,7 +53,7 @@ namespace CalRD.Projectiles.Rogue
 				{
 					if (Projectile.Calamity().stealthStrike)
 					{
-						Projectile.NewProjectile(Entity.GetSource_FromThis(), Projectile.Center, Projectile.velocity, ModContent.ProjectileType<InfernalFireball>(), (int)(Projectile.damage * 0.75), Projectile.knockBack, Projectile.owner);
+						Projectile.NewProjectile(Projectile.GetSource_FromThis(), Projectile.Center, Projectile.velocity, ModContent.ProjectileType<InfernalFireball>(), (int)(Projectile.damage * 0.75), Projectile.knockBack, Projectile.owner);
 					}
 				}
 			}
@@ -80,12 +80,12 @@ namespace CalRD.Projectiles.Rogue
 				{
 					for (int x = 0; x < 3; x++)
 					{
-						Projectile.NewProjectile(Entity.GetSource_FromThis(), (int)Projectile.Center.X, (int)Projectile.Center.Y, speedX, -50f, ModContent.ProjectileType<InfernalFireballEruption>(), Projectile.damage, 0f, Projectile.owner, 0f, 0f);
+						Projectile.NewProjectile(Projectile.GetSource_FromThis(), (int)Projectile.Center.X, (int)Projectile.Center.Y, speedX, -50f, ModContent.ProjectileType<InfernalFireballEruption>(), Projectile.damage, 0f, Projectile.owner, 0f, 0f);
 						speedX += 3f;
 					}
 					for (int x = 0; x < 2; x++)
 					{
-						Projectile.NewProjectile(Entity.GetSource_FromThis(), (int)Projectile.Center.X, (int)Projectile.Center.Y, speedX2, -75f, ModContent.ProjectileType<InfernalFireballEruption>(), Projectile.damage, 0f, Projectile.owner, 0f, 0f);
+						Projectile.NewProjectile(Projectile.GetSource_FromThis(), (int)Projectile.Center.X, (int)Projectile.Center.Y, speedX2, -75f, ModContent.ProjectileType<InfernalFireballEruption>(), Projectile.damage, 0f, Projectile.owner, 0f, 0f);
 						speedX2 += 10f;
 					}
 				}

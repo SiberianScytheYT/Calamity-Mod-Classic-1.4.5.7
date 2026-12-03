@@ -49,7 +49,7 @@ namespace CalRD.Projectiles.Summon
             }
             if (Projectile.ai[0] >= 180f)
             {
-                Projectile.NewProjectile(Entity.GetSource_FromThis(), Projectile.Center, Vector2.UnitY * 7f, ModContent.ProjectileType<DormantBrimseekerBab>(), Projectile.damage, Projectile.knockBack,
+                Projectile.NewProjectile(Projectile.GetSource_FromThis(), Projectile.Center, Vector2.UnitY * 7f, ModContent.ProjectileType<DormantBrimseekerBab>(), Projectile.damage, Projectile.knockBack,
                     Projectile.owner);
                 Projectile.Kill();
             }

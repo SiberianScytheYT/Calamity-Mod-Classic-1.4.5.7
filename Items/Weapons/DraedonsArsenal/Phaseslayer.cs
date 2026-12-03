@@ -67,7 +67,7 @@ namespace CalRD.Items.Weapons.DraedonsArsenal
 
 		public override bool Shoot(Player player, EntitySource_ItemUse_WithAmmo source, Vector2 position, Vector2 velocity, int type, int damage, float knockback)
 		{
-			Projectile blade = Projectile.NewProjectileDirect(Entity.GetSource_FromThis(), position, Vector2.Zero, type, damage, Item.knockBack, player.whoAmI);
+			Projectile blade = Projectile.NewProjectileDirect(source, position, Vector2.Zero, type, damage, Item.knockBack, player.whoAmI);
 			blade.rotation = blade.AngleTo(Main.MouseWorld);
 			return false;
 		}

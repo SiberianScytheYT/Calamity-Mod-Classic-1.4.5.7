@@ -39,7 +39,7 @@ namespace CalRD.Projectiles.Melee.Spears
                 Projectile.localAI[0] = 0f;
                 if (Main.myPlayer == Projectile.owner)
                 {
-                    Projectile.NewProjectile(Entity.GetSource_FromThis(), Projectile.Center.X + Projectile.velocity.X, Projectile.Center.Y + Projectile.velocity.Y,
+                    Projectile.NewProjectile(Projectile.GetSource_FromThis(), Projectile.Center.X + Projectile.velocity.X, Projectile.Center.Y + Projectile.velocity.Y,
                         Projectile.velocity.X, Projectile.velocity.Y, ModContent.ProjectileType<Feather>(), (int)(Projectile.damage * 0.4), 0f, Projectile.owner, 0f, 0f);
                 }
             }

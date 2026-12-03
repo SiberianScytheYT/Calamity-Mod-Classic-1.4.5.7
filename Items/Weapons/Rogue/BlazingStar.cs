@@ -51,9 +51,9 @@ namespace CalRD.Items.Weapons.Rogue
                     for (int i = 0; i < Item.stack; i++)
                     {
                         Vector2 perturbedSpeed = new Vector2(velocity.X, velocity.Y).RotatedBy(MathHelper.Lerp(-MathHelper.ToRadians(8f), MathHelper.ToRadians(8f), i / (float)(Item.stack - 1)));
-                        Projectile.NewProjectileDirect(Entity.GetSource_FromThis(), position, perturbedSpeed, type, damage, Item.knockBack, player.whoAmI, 0f, 0f).Calamity().stealthStrike = true;
+                        Projectile.NewProjectileDirect(source, position, perturbedSpeed, type, damage, Item.knockBack, player.whoAmI, 0f, 0f).Calamity().stealthStrike = true;
 
-                        Projectile projectile = Projectile.NewProjectileDirect(Entity.GetSource_FromThis(), position, perturbedSpeed, type, damage, Item.knockBack, player.whoAmI, 0f);
+                        Projectile projectile = Projectile.NewProjectileDirect(source, position, perturbedSpeed, type, damage, Item.knockBack, player.whoAmI, 0f);
                         projectile.penetrate = -1;
                         projectile.Calamity().stealthStrike = true;
 

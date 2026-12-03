@@ -53,7 +53,7 @@ namespace CalRD.Projectiles.Rogue
             Point result;
             if (WorldUtils.Find(Projectile.Top.ToTileCoordinates(), Searches.Chain((GenSearch)new Searches.Down(80), (GenCondition)new Conditions.IsSolid()), out result))
             {
-                int proj = Projectile.NewProjectile(Entity.GetSource_FromThis(), result.ToVector2() * 16f, Vector2.Zero, ModContent.ProjectileType<SulphuricNukesplosion>(), Projectile.damage, 2f, Projectile.owner);
+                int proj = Projectile.NewProjectile(Projectile.GetSource_FromThis(), result.ToVector2() * 16f, Vector2.Zero, ModContent.ProjectileType<SulphuricNukesplosion>(), Projectile.damage, 2f, Projectile.owner);
                 Main.projectile[proj].Calamity().stealthStrike = Projectile.Calamity().stealthStrike;
             }
         }

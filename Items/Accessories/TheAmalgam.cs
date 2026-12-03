@@ -162,7 +162,7 @@ namespace CalRD.Items.Accessories
 						{
 							if (player.whoAmI == Main.myPlayer)
 							{
-								Projectile p = Projectile.NewProjectileDirect(Entity.GetSource_FromThis(), npc.Center, Vector2.Zero, ProjectileType<DirectStrike>(), auraDmg, 0f, player.whoAmI, l);
+								Projectile p = Projectile.NewProjectileDirect(player.GetSource_Accessory(Item), npc.Center, Vector2.Zero, ProjectileType<DirectStrike>(), auraDmg, 0f, player.whoAmI, l);
 							}
 						}
 					}

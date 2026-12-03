@@ -120,7 +120,7 @@ namespace CalRD.Projectiles.Summon
                                     }
                                     if (flag && Main.myPlayer == Projectile.owner)
                                     {
-                                        Projectile.NewProjectile(Entity.GetSource_FromThis(), center.X, center.Y, 0f, 0f, ModContent.ProjectileType<Dreadmine>(), Projectile.damage, Projectile.knockBack, Projectile.owner, 0f, 0f);
+                                        Projectile.NewProjectile(Projectile.GetSource_FromThis(), center.X, center.Y, 0f, 0f, ModContent.ProjectileType<Dreadmine>(), Projectile.damage, Projectile.knockBack, Projectile.owner, 0f, 0f);
                                     }
                                 }
                             }

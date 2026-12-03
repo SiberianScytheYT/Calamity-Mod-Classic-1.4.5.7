@@ -132,7 +132,7 @@ namespace CalRD.Projectiles.Summon
 					Vector2 velocity = targetPos - source;
 					velocity.Normalize();
 					velocity *= shootSpeed;
-                    int beam = Projectile.NewProjectile(Entity.GetSource_FromThis(), source, velocity, ProjectileID.HeatRay, Projectile.damage, Projectile.knockBack, Projectile.owner);
+                    int beam = Projectile.NewProjectile(Projectile.GetSource_FromThis(), source, velocity, ProjectileID.HeatRay, Projectile.damage, Projectile.knockBack, Projectile.owner);
                     Main.projectile[beam].Calamity().forceMinion = true;
                     Projectile.ai[0] = 50f;
                 }

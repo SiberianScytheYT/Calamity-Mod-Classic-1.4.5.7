@@ -131,7 +131,7 @@ namespace CalRD.Projectiles.Magic
                 if (Projectile.ai[0] % 30f == 0f && Projectile.ai[0] < 241f && Main.myPlayer == Projectile.owner)
                 {
                     Vector2 vector144 = Vector2.UnitY.RotatedByRandom(6.2831854820251465) * 12f;
-                    Projectile.NewProjectile(Entity.GetSource_FromThis(), Projectile.Center.X, Projectile.Center.Y, vector144.X, vector144.Y, ModContent.ProjectileType<GhastlySubBlast>(), Projectile.damage, 0f, Projectile.owner, 0f, (float)Projectile.whoAmI);
+                    Projectile.NewProjectile(Projectile.GetSource_FromAI(), Projectile.Center.X, Projectile.Center.Y, vector144.X, vector144.Y, ModContent.ProjectileType<GhastlySubBlast>(), Projectile.damage, 0f, Projectile.owner, 0f, (float)Projectile.whoAmI);
                 }
                 Vector2 vector145 = Projectile.Center;
                 float num1015 = 800f;
@@ -293,7 +293,7 @@ namespace CalRD.Projectiles.Magic
                         vector5.Y *= -1f;
                     }
                     vector5 *= (float)Main.rand.Next(70, 101) * 0.1f;
-                    Projectile.NewProjectile(Entity.GetSource_FromThis(), vector4.X, vector4.Y, vector5.X, vector5.Y, ModContent.ProjectileType<GhastlyExplosionShard>(), (int)((double)Projectile.damage * 0.8), Projectile.knockBack * 0.8f, Projectile.owner, (float)num108, 0f);
+                    Projectile.NewProjectile(Projectile.GetSource_FromThis(), vector4.X, vector4.Y, vector5.X, vector5.Y, ModContent.ProjectileType<GhastlyExplosionShard>(), (int)((double)Projectile.damage * 0.8), Projectile.knockBack * 0.8f, Projectile.owner, (float)num108, 0f);
                 }
                 for (int num111 = 0; num111 < num107; num111++)
                 {
@@ -309,7 +309,7 @@ namespace CalRD.Projectiles.Magic
                         vector7.Y *= -1f;
                     }
                     vector7 *= (float)Main.rand.Next(40, 81) * 0.1f;
-                    Projectile.NewProjectile(Entity.GetSource_FromThis(), vector6.X, vector6.Y, vector7.X, vector7.Y, ModContent.ProjectileType<GhastlyExplosion>(), (int)((double)Projectile.damage * 0.8), Projectile.knockBack * 0.8f, Projectile.owner, (float)num109, 0f);
+                    Projectile.NewProjectile(Projectile.GetSource_FromThis(), vector6.X, vector6.Y, vector7.X, vector7.Y, ModContent.ProjectileType<GhastlyExplosion>(), (int)((double)Projectile.damage * 0.8), Projectile.knockBack * 0.8f, Projectile.owner, (float)num109, 0f);
                 }
             }
         }

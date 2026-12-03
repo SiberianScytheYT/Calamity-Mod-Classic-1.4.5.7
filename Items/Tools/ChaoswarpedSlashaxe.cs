@@ -45,9 +45,9 @@ namespace CalRD.Items.Tools
             {
                 int dust = Dust.NewDust(new Vector2(hitbox.X, hitbox.Y), hitbox.Width, hitbox.Height, Main.rand.NextBool(3) ? 16 : 127);
             }
-            if (Main.rand.NextBool(5))
+            if (Main.rand.NextBool(5) && Main.netMode != NetmodeID.Server)
             {
-				int smoke = Gore.NewGore(Entity.GetSource_FromThis(),new Vector2(hitbox.X, hitbox.Y), default, Main.rand.Next(375, 378), 0.75f);
+				int smoke = Gore.NewGore(player.GetSource_ItemUse(Item),new Vector2(hitbox.X, hitbox.Y), default, Main.rand.Next(375, 378), 0.75f);
 				Main.gore[smoke].behindTiles = true;
             }
         }

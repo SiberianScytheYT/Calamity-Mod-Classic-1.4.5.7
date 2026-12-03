@@ -50,7 +50,7 @@ namespace CalRD.Projectiles.Rogue
 							vector2_2 *= 2f;
 						Vector2 vector2_3 = velocity * 0.25f + vector2_2;
 						Vector2 vector2_5 = vector2_3 * 0.8f;
-						Projectile.NewProjectile(Entity.GetSource_FromThis(), Projectile.Center.X - vector2_5.X, Projectile.Center.Y - vector2_5.Y, vector2_5.X, vector2_5.Y, ModContent.ProjectileType<ExplosiveSun>(), Projectile.damage, Projectile.knockBack, Projectile.owner, Main.rand.Next(3), 0.0f);
+						Projectile.NewProjectile(Projectile.GetSource_FromThis(), Projectile.Center.X - vector2_5.X, Projectile.Center.Y - vector2_5.Y, vector2_5.X, vector2_5.Y, ModContent.ProjectileType<ExplosiveSun>(), Projectile.damage, Projectile.knockBack, Projectile.owner, Main.rand.Next(3), 0.0f);
 						Projectile.localAI[1] = 0.0f;
 					}
 				}
@@ -66,7 +66,7 @@ namespace CalRD.Projectiles.Rogue
 							vector2_2 *= 2f;
 						Vector2 vector2_3 = velocity * 0.25f + vector2_2;
 						Vector2 vector2_5 = vector2_3 * 0.8f;
-						Projectile.NewProjectile(Entity.GetSource_FromThis(), Projectile.Center.X - vector2_5.X, Projectile.Center.Y - vector2_5.Y, vector2_5.X, vector2_5.Y, ModContent.ProjectileType<ExplosiveSun>(), Projectile.damage, Projectile.knockBack, Projectile.owner, Main.rand.Next(3), 0.0f);
+						Projectile.NewProjectile(Projectile.GetSource_FromThis(), Projectile.Center.X - vector2_5.X, Projectile.Center.Y - vector2_5.Y, vector2_5.X, vector2_5.Y, ModContent.ProjectileType<ExplosiveSun>(), Projectile.damage, Projectile.knockBack, Projectile.owner, Main.rand.Next(3), 0.0f);
 						Projectile.localAI[1] = 0.0f;
 					}
 				}

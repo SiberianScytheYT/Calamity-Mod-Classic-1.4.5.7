@@ -120,7 +120,7 @@ namespace CalRD.Projectiles.Hybrid
             target.AddBuff(ModContent.BuffType<BrimstoneFlames>(), 300);
             if (Projectile.owner == Main.myPlayer)
             {
-                int proj = Projectile.NewProjectile(Entity.GetSource_FromThis(), Projectile.Center.X, Projectile.Center.Y, 0f, 0f, ModContent.ProjectileType<FuckYou>(), Projectile.damage, Projectile.knockBack, Projectile.owner, 0f, 0.85f + Main.rand.NextFloat() * 1.15f);
+                int proj = Projectile.NewProjectile(Projectile.GetSource_FromThis(), Projectile.Center.X, Projectile.Center.Y, 0f, 0f, ModContent.ProjectileType<FuckYou>(), Projectile.damage, Projectile.knockBack, Projectile.owner, 0f, 0.85f + Main.rand.NextFloat() * 1.15f);
 				if (Projectile.CountsAsClass(DamageClass.Melee))
 					Main.projectile[proj].Calamity().forceMelee = true;
 				else
@@ -133,7 +133,7 @@ namespace CalRD.Projectiles.Hybrid
             target.AddBuff(ModContent.BuffType<BrimstoneFlames>(), 300);
             if (Projectile.owner == Main.myPlayer)
             {
-                int proj = Projectile.NewProjectile(Entity.GetSource_FromThis(), Projectile.Center.X, Projectile.Center.Y, 0f, 0f, ModContent.ProjectileType<FuckYou>(), Projectile.damage, Projectile.knockBack, Projectile.owner, 0f, 0.85f + Main.rand.NextFloat() * 1.15f);
+                int proj = Projectile.NewProjectile(Projectile.GetSource_FromThis(), Projectile.Center.X, Projectile.Center.Y, 0f, 0f, ModContent.ProjectileType<FuckYou>(), Projectile.damage, Projectile.knockBack, Projectile.owner, 0f, 0.85f + Main.rand.NextFloat() * 1.15f);
 				if (Projectile.CountsAsClass(DamageClass.Melee))
 					Main.projectile[proj].Calamity().forceMelee = true;
 				else

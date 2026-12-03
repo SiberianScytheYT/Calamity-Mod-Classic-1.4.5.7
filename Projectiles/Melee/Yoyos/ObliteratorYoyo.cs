@@ -104,7 +104,7 @@ namespace CalRD.Projectiles.Melee.Yoyos
                 velocity = velocity.SafeNormalize(Vector2.Zero) * laserSpeed;
                 if (Projectile.owner == Main.myPlayer)
                 {
-                    int proj = Projectile.NewProjectile(Entity.GetSource_FromThis(), laserSpawnPosition, velocity, ModContent.ProjectileType<NebulaShot>(), laserDamage, laserKB, Projectile.owner);
+                    int proj = Projectile.NewProjectile(Projectile.GetSource_FromThis(), laserSpawnPosition, velocity, ModContent.ProjectileType<NebulaShot>(), laserDamage, laserKB, Projectile.owner);
                     Main.projectile[proj].Calamity().forceMelee = true;
                 }
             }

@@ -326,7 +326,7 @@ namespace CalRD.Projectiles.Summon
                             Vector2 vector7 = vector - Projectile.Center;
                             vector7.Normalize();
                             vector7 *= scaleFactor4;
-                            Projectile.NewProjectile(Entity.GetSource_FromThis(), Projectile.Center.X, Projectile.Center.Y + 20, vector7.X, vector7.Y, num28, Projectile.damage, 0f, Main.myPlayer, targetIndex, 0f);
+                            Projectile.NewProjectile(Projectile.GetSource_FromThis(), Projectile.Center.X, Projectile.Center.Y + 20, vector7.X, vector7.Y, num28, Projectile.damage, 0f, Main.myPlayer, targetIndex, 0f);
                             Projectile.netUpdate = true;
                         }
                     }

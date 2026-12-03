@@ -58,7 +58,7 @@ namespace CalRD.Projectiles.Rogue
         		{
 					float velocityX = Main.rand.NextFloat(-0.8f, 0.8f);
 					float velocityY = Main.rand.NextFloat(-0.8f, -0.8f);
-					Projectile.NewProjectile(Entity.GetSource_FromThis(), Projectile.Center.X, Projectile.Center.Y, velocityX, velocityY, ModContent.ProjectileType<DukesDecapitatorBubble>(), (int)((double)Projectile.damage * 0.8), Projectile.knockBack, Projectile.owner, 0f, 0f);
+					Projectile.NewProjectile(Projectile.GetSource_FromThis(), Projectile.Center.X, Projectile.Center.Y, velocityX, velocityY, ModContent.ProjectileType<DukesDecapitatorBubble>(), (int)((double)Projectile.damage * 0.8), Projectile.knockBack, Projectile.owner, 0f, 0f);
 				}
 			}
 			if(rotationAmount <= 0f)

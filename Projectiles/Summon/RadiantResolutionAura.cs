@@ -100,18 +100,18 @@ namespace CalRD.Projectiles.Summon
                     for (int i = 0; i < 2; i++)
                     {
                         float angle = MathHelper.Lerp(-MathHelper.ToRadians(20f), MathHelper.ToRadians(20f), i / 2f);
-                        Projectile.NewProjectile(Entity.GetSource_FromThis(), Projectile.Center, Projectile.DirectionTo(potentialTarget.Center).RotatedBy(angle) * 15f,
+                        Projectile.NewProjectile(Projectile.GetSource_FromThis(), Projectile.Center, Projectile.DirectionTo(potentialTarget.Center).RotatedBy(angle) * 15f,
                             ModContent.ProjectileType<RadiantResolutionFire>(), radiantOrbDamage / 2, Projectile.knockBack, Projectile.owner);
                     }
                 }
                 if (Projectile.ai[1] % radiantOrbAppearRate == radiantOrbAppearRate - 1)
                 {
-                    Projectile.NewProjectile(Entity.GetSource_FromThis(), Projectile.Center + Utils.NextVector2Unit(Main.rand) * Main.rand.NextFloat(100f, 360f),
+                    Projectile.NewProjectile(Projectile.GetSource_FromThis(), Projectile.Center + Utils.NextVector2Unit(Main.rand) * Main.rand.NextFloat(100f, 360f),
                         Projectile.DirectionTo(potentialTarget.Center) * 2f, ModContent.ProjectileType<RadiantResolutionOrb>(), radiantOrbDamage, Projectile.knockBack * 4f, Projectile.owner);
                     for (int i = 0; i < 3; i++)
                     {
                         float angle = MathHelper.Lerp(-MathHelper.ToRadians(30f), MathHelper.ToRadians(30f), i / 3f);
-                        Projectile.NewProjectile(Entity.GetSource_FromThis(), Projectile.Center, Projectile.DirectionTo(potentialTarget.Center).RotatedBy(angle) * 19f,
+                        Projectile.NewProjectile(Projectile.GetSource_FromThis(), Projectile.Center, Projectile.DirectionTo(potentialTarget.Center).RotatedBy(angle) * 19f,
                             ModContent.ProjectileType<RadiantResolutionFire>(), radiantOrbDamage / 2, Projectile.knockBack, Projectile.owner);
                     }
                 }

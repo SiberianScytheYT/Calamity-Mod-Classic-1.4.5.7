@@ -36,7 +36,7 @@ namespace CalRD.Projectiles.Typeless
 			if (Projectile.owner == Main.myPlayer)
 			{
 				Vector2 velocity = CalamityUtils.RandomVelocity(100f, 1f, 1f, 0.3f);
-				int gas = Projectile.NewProjectile(Entity.GetSource_FromThis(), Projectile.Center, velocity, ProjectileID.SporeGas + Main.rand.Next(3), Projectile.damage, 0f, Projectile.owner);
+				int gas = Projectile.NewProjectile(Projectile.GetSource_FromThis(), Projectile.Center, velocity, ProjectileID.SporeGas + Main.rand.Next(3), Projectile.damage, 0f, Projectile.owner);
 				Main.projectile[gas].usesLocalNPCImmunity = true;
 				Main.projectile[gas].localNPCHitCooldown = 30;
 			}

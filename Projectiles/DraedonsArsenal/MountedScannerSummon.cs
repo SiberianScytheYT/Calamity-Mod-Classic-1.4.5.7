@@ -116,7 +116,7 @@ namespace CalRD.Projectiles.DraedonsArsenal
             {
                 if (Projectile.owner == Main.myPlayer)
                 {
-                    Projectile.NewProjectile(Entity.GetSource_FromThis(), Projectile.Center,
+                    Projectile.NewProjectile(Projectile.GetSource_FromThis(), Projectile.Center,
                                          Projectile.DirectionTo(target.Center),
                                          ModContent.ProjectileType<MountedScannerLaser>(),
                                          Projectile.damage,

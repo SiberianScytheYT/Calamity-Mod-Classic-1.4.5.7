@@ -61,7 +61,7 @@ namespace CalRD.Projectiles.Melee.Spears
                     speedY = MathHelper.Clamp(speedY, -15f, 15f);
                     if (Projectile.owner == Main.myPlayer)
                     {
-                        int proj = Projectile.NewProjectile(Entity.GetSource_FromThis(), spawnPosition.X, spawnPosition.Y, speedX, speedY, ModContent.ProjectileType<AstralStar>(), (int)(Projectile.damage * 0.4), 1f, Projectile.owner, 3f, 0f);
+                        int proj = Projectile.NewProjectile(Projectile.GetSource_FromThis(), spawnPosition.X, spawnPosition.Y, speedX, speedY, ModContent.ProjectileType<AstralStar>(), (int)(Projectile.damage * 0.4), 1f, Projectile.owner, 3f, 0f);
                         Main.projectile[proj].Calamity().forceMelee = true;
                     }
                 }

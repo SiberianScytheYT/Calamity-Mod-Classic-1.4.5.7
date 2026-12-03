@@ -58,7 +58,7 @@ namespace CalRD.Items.Weapons.Summon
                 }
                 if (bodyExists)
                 {
-                    Projectile.NewProjectileDirect(Entity.GetSource_FromThis(), player.Center, Vector2.One.RotatedByRandom(MathHelper.TwoPi), ModContent.ProjectileType<EndoHydraHead>(), damage, Item.knockBack, player.whoAmI, bodyIndex);
+                    Projectile.NewProjectileDirect(source, player.Center, Vector2.One.RotatedByRandom(MathHelper.TwoPi), ModContent.ProjectileType<EndoHydraHead>(), damage, Item.knockBack, player.whoAmI, bodyIndex);
                 }
                 else
                 {

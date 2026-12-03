@@ -56,7 +56,7 @@ namespace CalRD.Projectiles.Boss
                 Projectile.position.Y = Projectile.position.Y - (Projectile.height / 2);
                 if (Projectile.owner == Main.myPlayer)
                 {
-                    Projectile.NewProjectile(Entity.GetSource_FromThis(), Projectile.Center.X, Projectile.Center.Y, 0f, -2f, ModContent.ProjectileType<HolyFlare>(), Projectile.damage, Projectile.knockBack, Projectile.owner, 0f, 0f);
+                    Projectile.NewProjectile(Projectile.GetSource_FromAI(), Projectile.Center.X, Projectile.Center.Y, 0f, -2f, ModContent.ProjectileType<HolyFlare>(), Projectile.damage, Projectile.knockBack, Projectile.owner, 0f, 0f);
                 }
                 flareShootTimer = 60;
             }

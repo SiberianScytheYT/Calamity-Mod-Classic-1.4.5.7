@@ -40,11 +40,11 @@ namespace CalRD.Projectiles.Rogue
             {
                 if (Projectile.Calamity().stealthStrike == true)
                 {
-                    Projectile.NewProjectile(Entity.GetSource_FromThis(), Projectile.Center.X, Projectile.Center.Y, Projectile.velocity.X * 0f, Projectile.velocity.Y * 0f, ModContent.ProjectileType<GacruxianHome>(), (int)((double)Projectile.damage * 0.3), Projectile.knockBack, Projectile.owner, 0f, 0f);
+                    Projectile.NewProjectile(Projectile.GetSource_FromThis(), Projectile.Center.X, Projectile.Center.Y, Projectile.velocity.X * 0f, Projectile.velocity.Y * 0f, ModContent.ProjectileType<GacruxianHome>(), (int)((double)Projectile.damage * 0.3), Projectile.knockBack, Projectile.owner, 0f, 0f);
                 }
                 else
                 {
-                    int proj = Projectile.NewProjectile(Entity.GetSource_FromThis(), Projectile.Center.X, Projectile.Center.Y, Projectile.velocity.X * 0f, Projectile.velocity.Y * 0f, ModContent.ProjectileType<UltimusCleaverDust>(), (int)((double)Projectile.damage * 0.75), Projectile.knockBack, Projectile.owner, 0f, 0f);
+                    int proj = Projectile.NewProjectile(Projectile.GetSource_FromThis(), Projectile.Center.X, Projectile.Center.Y, Projectile.velocity.X * 0f, Projectile.velocity.Y * 0f, ModContent.ProjectileType<UltimusCleaverDust>(), (int)((double)Projectile.damage * 0.75), Projectile.knockBack, Projectile.owner, 0f, 0f);
                     Main.projectile[proj].Calamity().forceRogue = true;
                     Main.projectile[proj].localNPCHitCooldown = 10;
                     Main.projectile[proj].penetrate = 3;

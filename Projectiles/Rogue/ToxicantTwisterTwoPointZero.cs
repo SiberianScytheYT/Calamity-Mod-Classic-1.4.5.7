@@ -42,7 +42,7 @@ namespace CalRD.Projectiles.Rogue
                 {
                     for (int i = 0; i < 2; i++)
                     {
-                        Projectile.NewProjectile(Entity.GetSource_FromThis(), Projectile.Center,
+                        Projectile.NewProjectile(Projectile.GetSource_FromThis(), Projectile.Center,
                             (-1f * Projectile.velocity).RotatedByRandom(0.1f) * 0.6f,
                             ModContent.ProjectileType<ToxicantTwisterDust>(), Projectile.damage, 0f, Projectile.owner);
                     }

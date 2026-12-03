@@ -79,7 +79,7 @@ namespace CalRD.Items.Weapons.Magic
                 float randSpeed = Main.rand.NextFloat(1f - SpeedRandomness, 1f + SpeedRandomness);
                 float randAngle = Main.rand.NextFloat(-Inaccuracy, Inaccuracy);
                 Vector2 velocity1 = randSpeed * new Vector2(velocity.X, velocity.Y).RotatedBy(randAngle);
-                Projectile p = Projectile.NewProjectileDirect(Entity.GetSource_FromThis(), spawnPos, velocity1, type, damage, Item.knockBack, player.whoAmI);
+                Projectile p = Projectile.NewProjectileDirect(source, spawnPos, velocity1, type, damage, Item.knockBack, player.whoAmI);
                 pair[i] = p;
             }
 

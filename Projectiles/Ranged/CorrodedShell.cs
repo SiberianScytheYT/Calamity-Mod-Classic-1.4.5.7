@@ -40,7 +40,7 @@ namespace CalRD.Projectiles.Ranged
             {
                 if (Projectile.owner == Main.myPlayer)
                 {
-                    int aura = Projectile.NewProjectile(Entity.GetSource_FromThis(), Projectile.Center.X, Projectile.Center.Y, 0f, 0f, ModContent.ProjectileType<IrradiatedAura>(), (int)(Projectile.damage * 0.15), Projectile.knockBack, Projectile.owner, 0f, 0f);
+                    int aura = Projectile.NewProjectile(Projectile.GetSource_FromThis(), Projectile.Center.X, Projectile.Center.Y, 0f, 0f, ModContent.ProjectileType<IrradiatedAura>(), (int)(Projectile.damage * 0.15), Projectile.knockBack, Projectile.owner, 0f, 0f);
 					Main.projectile[aura].Calamity().forceRanged = true;
 					Main.projectile[aura].timeLeft = 40;
                 }

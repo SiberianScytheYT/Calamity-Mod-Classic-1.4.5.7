@@ -44,7 +44,7 @@ namespace CalRD.Projectiles.Rogue
 					if (Projectile.owner == Main.myPlayer)
 					{
 						Vector2 velocity = new Vector2(Main.rand.NextFloat(-14f, 14f), Main.rand.NextFloat(-14f, 14f));
-						int flame = Projectile.NewProjectile(Entity.GetSource_FromThis(), Projectile.Center, velocity, Main.rand.NextBool(2) ? ProjectileID.CursedFlameFriendly : ProjectileID.CursedDartFlame, (int)(Projectile.damage * 0.5), Projectile.knockBack * 0.5f, Projectile.owner, 0f, 0f);
+						int flame = Projectile.NewProjectile(Projectile.GetSource_FromThis(), Projectile.Center, velocity, Main.rand.NextBool(2) ? ProjectileID.CursedFlameFriendly : ProjectileID.CursedDartFlame, (int)(Projectile.damage * 0.5), Projectile.knockBack * 0.5f, Projectile.owner, 0f, 0f);
             			Main.projectile[flame].Calamity().forceRogue = true;
             			Main.projectile[flame].usesLocalNPCImmunity = true;
 						Main.projectile[flame].localNPCHitCooldown = 10;

@@ -39,7 +39,7 @@ namespace CalRD.Projectiles.Melee.Yoyos
 
 			if (Main.rand.NextBool(8))
 			{
-				int smoke = Gore.NewGore(Entity.GetSource_FromThis(), Projectile.position, default, Main.rand.Next(375, 378), 0.5f);
+				int smoke = Gore.NewGore(Projectile.GetSource_FromAI(), Projectile.position, default, Main.rand.Next(375, 378), 0.5f);
 				Main.gore[smoke].behindTiles = true;
 			}
 			if ((Projectile.position - Main.player[Projectile.owner].position).Length() > 3200f) //200 blocks
@@ -51,7 +51,7 @@ namespace CalRD.Projectiles.Melee.Yoyos
             target.AddBuff(BuffID.OnFire, 300);
             if (Projectile.owner == Main.myPlayer)
             {
-                int boom = Projectile.NewProjectile(Entity.GetSource_FromThis(), Projectile.Center, Vector2.Zero, ModContent.ProjectileType<FuckYou>(), Projectile.damage, Projectile.knockBack, Projectile.owner, 0f, 0.85f + Main.rand.NextFloat() * 1.15f);
+                int boom = Projectile.NewProjectile(Projectile.GetSource_FromThis(), Projectile.Center, Vector2.Zero, ModContent.ProjectileType<FuckYou>(), Projectile.damage, Projectile.knockBack, Projectile.owner, 0f, 0.85f + Main.rand.NextFloat() * 1.15f);
                 Main.projectile[boom].Calamity().forceMelee = true;
             }
         }

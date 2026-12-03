@@ -139,7 +139,7 @@ namespace CalRD.Projectiles.Rogue
 				for (int i = 0; i < icicleAmt; i++)
 				{
 					Vector2 velocity = CalamityUtils.RandomVelocity(100f, 70f, 100f);
-					int shard = Projectile.NewProjectile(Entity.GetSource_FromThis(), Projectile.Center, velocity, (Main.rand.NextBool(2) ? ModContent.ProjectileType<Valaricicle>() : ModContent.ProjectileType<Valaricicle2>()), Projectile.damage / 3, 0f, Projectile.owner, 0f, 0f);
+					int shard = Projectile.NewProjectile(Projectile.GetSource_FromThis(), Projectile.Center, velocity, (Main.rand.NextBool(2) ? ModContent.ProjectileType<Valaricicle>() : ModContent.ProjectileType<Valaricicle2>()), Projectile.damage / 3, 0f, Projectile.owner, 0f, 0f);
 				}
 			}
 		}

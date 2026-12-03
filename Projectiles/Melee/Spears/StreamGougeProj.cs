@@ -51,7 +51,7 @@ namespace CalRD.Projectiles.Melee.Spears
         }
         public override Action<Projectile> EffectBeforeReelback => (proj) =>
         {
-            Projectile.NewProjectile(Entity.GetSource_FromThis(), Projectile.Center.X, Projectile.Center.Y, Projectile.velocity.X, Projectile.velocity.Y,
+            Projectile.NewProjectile(Projectile.GetSource_FromThis(), Projectile.Center.X, Projectile.Center.Y, Projectile.velocity.X, Projectile.velocity.Y,
                 ModContent.ProjectileType<EssenceBeam>(), Projectile.damage * 4, Projectile.knockBack, Projectile.owner, 0f, 0f);
         };
 

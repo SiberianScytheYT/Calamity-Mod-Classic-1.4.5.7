@@ -142,7 +142,7 @@ namespace CalRD.Projectiles.Summon
 					velocity.X *= targetDist;
 					velocity.Y *= targetDist;
 					float damageMult = ((float)Math.Log(Projectile.ai[0], MathHelper.E)) + 1f;
-					int beam = Projectile.NewProjectile(Entity.GetSource_FromThis(), source, velocity, ModContent.ProjectileType<SiriusBeam>(), (int)(Projectile.damage * damageMult), Projectile.knockBack, Projectile.owner);
+					int beam = Projectile.NewProjectile(Projectile.GetSource_FromThis(), source, velocity, ModContent.ProjectileType<SiriusBeam>(), (int)(Projectile.damage * damageMult), Projectile.knockBack, Projectile.owner);
 					Main.projectile[beam].penetrate = (int)Projectile.ai[0];
 					Projectile.ai[1] = 30f;
 				}

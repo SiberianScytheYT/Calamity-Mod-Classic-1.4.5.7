@@ -137,7 +137,7 @@ namespace CalRD.Projectiles.DraedonsArsenal
         {
             if (Main.myPlayer != Projectile.owner)
                 return;
-            Projectile field = Projectile.NewProjectileDirect(Entity.GetSource_FromThis(), Projectile.Center, Vector2.Zero, ProjectileID.Electrosphere, Projectile.damage, Projectile.knockBack, Projectile.owner);
+            Projectile field = Projectile.NewProjectileDirect(Projectile.GetSource_FromThis(), Projectile.Center, Vector2.Zero, ProjectileID.Electrosphere, Projectile.damage, Projectile.knockBack, Projectile.owner);
             field.Calamity().forceMelee = true;
             field.usesLocalNPCImmunity = true;
             field.localNPCHitCooldown = 3;

@@ -221,7 +221,7 @@ namespace CalRD.Projectiles.Melee.Yoyos
                     int finalDamage = (int)(baseDamage * owner.MeleeDamage());
                     if (Projectile.owner == Main.myPlayer)
                     {
-                        Projectile p = Projectile.NewProjectileDirect(Entity.GetSource_FromThis(), target.Center, Vector2.Zero, ModContent.ProjectileType<DirectStrike>(), finalDamage, 0f, Projectile.owner, i);
+                        Projectile p = Projectile.NewProjectileDirect(Projectile.GetSource_FromThis(), target.Center, Vector2.Zero, ModContent.ProjectileType<DirectStrike>(), finalDamage, 0f, Projectile.owner, i);
                         p.DamageType = DamageClass.Melee;
                         p.Calamity().forceMelee = true;
                     }
@@ -249,7 +249,7 @@ namespace CalRD.Projectiles.Melee.Yoyos
                 velocity.Normalize();
                 velocity *= 18f;
                 if (Projectile.owner == Main.myPlayer)
-                    Projectile.NewProjectile(Entity.GetSource_FromThis(), Projectile.Center + posVec, velocity, orbID, orbDamage, orbKB, Main.myPlayer, 0.0f, 0.0f);
+                    Projectile.NewProjectile(Projectile.GetSource_FromThis(), Projectile.Center + posVec, velocity, orbID, orbDamage, orbKB, Main.myPlayer, 0.0f, 0.0f);
             }
         }
     }

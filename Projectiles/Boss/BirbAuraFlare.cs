@@ -133,7 +133,7 @@ namespace CalRD.Projectiles.Boss
 					}
 					laserVelocity = new Vector2(x, 160f) - new Vector2(x, y);
 					laserVelocity.Normalize();
-					int num237 = Projectile.NewProjectile(Entity.GetSource_FromThis(), x, y, 0f, laserVelocity.Y, type, damage, 0f, Main.myPlayer, x, y);
+					int num237 = Projectile.NewProjectile(Projectile.GetSource_FromThis(), x, y, 0f, laserVelocity.Y, type, damage, 0f, Main.myPlayer, x, y);
 					Main.projectile[num237].timeLeft = 900;
 					Main.projectile[num237].netUpdate = true;
 
@@ -144,14 +144,14 @@ namespace CalRD.Projectiles.Boss
 					}
 					laserVelocity = new Vector2(x, 160f) - new Vector2(x, y);
 					laserVelocity.Normalize();
-					int num238 = Projectile.NewProjectile(Entity.GetSource_FromThis(), x, y, 0f, laserVelocity.Y, type, damage, 0f, Main.myPlayer, x, y);
+					int num238 = Projectile.NewProjectile(Projectile.GetSource_FromThis(), x, y, 0f, laserVelocity.Y, type, damage, 0f, Main.myPlayer, x, y);
 					Main.projectile[num238].timeLeft = 900;
 					Main.projectile[num238].netUpdate = true;
 				}
 				else
 				{
 					laserVelocity.Normalize();
-					int num236 = Projectile.NewProjectile(Entity.GetSource_FromThis(), x, y, 0f, laserVelocity.Y, type, damage, 0f, Main.myPlayer, x, y);
+					int num236 = Projectile.NewProjectile(Projectile.GetSource_FromThis(), x, y, 0f, laserVelocity.Y, type, damage, 0f, Main.myPlayer, x, y);
 					Main.projectile[num236].netUpdate = true;
 				}
             }

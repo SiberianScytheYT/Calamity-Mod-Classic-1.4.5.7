@@ -1,6 +1,7 @@
 using CalRD.NPCs.Ravager;
 using Terraria;
 using Terraria.Audio;
+using Terraria.DataStructures;
 using Terraria.ID;
 using Terraria.ModLoader;
 namespace CalRD.Items.SummonItems
@@ -38,7 +39,7 @@ namespace CalRD.Items.SummonItems
 			SoundEngine.PlaySound(SoundID.ScaryScream, player.position);
             if (Main.netMode != NetmodeID.MultiplayerClient)
             {
-                int npc = NPC.NewNPC(Entity.GetSource_FromThis(),(int)(player.position.X + Main.rand.Next(-100, 101)), (int)(player.position.Y - 350f), ModContent.NPCType<RavagerBody>(), 1);
+                int npc = NPC.NewNPC(new EntitySource_BossSpawn(player),(int)(player.position.X + Main.rand.Next(-100, 101)), (int)(player.position.Y - 350f), ModContent.NPCType<RavagerBody>(), 1);
 				Main.npc[npc].timeLeft *= 20;
 				CalamityUtils.BossAwakenMessage(npc);
             }

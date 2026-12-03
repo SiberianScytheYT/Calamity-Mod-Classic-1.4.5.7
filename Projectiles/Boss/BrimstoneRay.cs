@@ -124,7 +124,7 @@ namespace CalRD.Projectiles.Boss
 					for (int j = 0; j < totalProjectiles; j++)
 					{
 						Vector2 projVelocity = Projectile.velocity.RotatedBy(radians * j + MathHelper.PiOver2);
-						int proj = Projectile.NewProjectile(Entity.GetSource_FromThis(), fireFrom, projVelocity, type, damage, 0f, Main.myPlayer, 1f, 0f);
+						int proj = Projectile.NewProjectile(Projectile.GetSource_FromAI(), fireFrom, projVelocity, type, damage, 0f, Main.myPlayer, 1f, 0f);
 						Main.projectile[proj].tileCollide = true;
 					}
 					fireFrom += velocity * distanceBetweenProjectiles;

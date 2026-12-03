@@ -91,7 +91,7 @@ namespace CalRD.Items.Weapons.Ranged
                         position += velocity1.ToRotation().ToRotationVector2() * 64f;
                         int yDirection = (i == 0).ToDirectionInt();
                         velocity1 = velocity1.RotatedBy(0.2f * yDirection);
-                        Projectile lightBomb = Projectile.NewProjectileDirect(Entity.GetSource_FromThis(), position, velocity1, ModContent.ProjectileType<ExoLightBomb>(), damage, Item.knockBack, player.whoAmI);
+                        Projectile lightBomb = Projectile.NewProjectileDirect(source, position, velocity1, ModContent.ProjectileType<ExoLightBomb>(), damage, Item.knockBack, player.whoAmI);
 
                         lightBomb.localAI[1] = yDirection;
                         lightBomb.netUpdate = true;

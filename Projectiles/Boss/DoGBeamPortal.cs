@@ -78,7 +78,7 @@ namespace CalRD.Projectiles.Boss
 					for (int i = 0; i < totalProjectiles; i++)
 					{
 						Vector2 vector255 = new Vector2(0f, -speed).RotatedBy(radians * i);
-						Projectile.NewProjectile(Entity.GetSource_FromThis(), Projectile.Center, vector255, ModContent.ProjectileType<DoGBeam>(), 0, 0f, Projectile.owner, Projectile.damage, 0f);
+						Projectile.NewProjectile(Projectile.GetSource_FromAI(), Projectile.Center, vector255, ModContent.ProjectileType<DoGBeam>(), 0, 0f, Projectile.owner, Projectile.damage, 0f);
 					}
 				}
                 beamTimer = 180;

@@ -100,7 +100,7 @@ namespace CalRD.Projectiles.Summon
                     Projectile.velocity = Vector2.Lerp(Projectile.velocity, Projectile.DirectionTo(destination) * 24f, 0.03f);
                     if (Projectile.ai[0] % 3f == 2f && potentialTarget.Top.Y > Projectile.Bottom.Y)
                     {
-                        Projectile.NewProjectile(Entity.GetSource_FromThis(), Projectile.Bottom, Projectile.DirectionTo(potentialTarget.Center).RotatedByRandom(0.15f) * 25f, 
+                        Projectile.NewProjectile(Projectile.GetSource_FromThis(), Projectile.Bottom, Projectile.DirectionTo(potentialTarget.Center).RotatedByRandom(0.15f) * 25f, 
                             ModContent.ProjectileType<MidnightSunLaser>(),
                             Projectile.damage, Projectile.knockBack, Projectile.owner);
                     }
@@ -128,7 +128,7 @@ namespace CalRD.Projectiles.Summon
                         if (Projectile.ai[1] == 0f)
                         {
                             SoundEngine.PlaySound(SoundID.Item122, Projectile.Center);
-                            Projectile.NewProjectile(Entity.GetSource_FromThis(), Projectile.Center, (Projectile.velocity.ToRotation() + MathHelper.PiOver2).ToRotationVector2(),
+                            Projectile.NewProjectile(Projectile.GetSource_FromThis(), Projectile.Center, (Projectile.velocity.ToRotation() + MathHelper.PiOver2).ToRotationVector2(),
                                 ModContent.ProjectileType<MidnightSunBeam>(), Projectile.damage * 2, Projectile.knockBack, Projectile.owner,
                                 radiansToSpinPerFrame, Projectile.whoAmI);
                             Projectile.ai[1] = 1f;

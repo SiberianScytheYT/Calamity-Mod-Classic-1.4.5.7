@@ -41,7 +41,7 @@ namespace CalRD.Projectiles.Rogue
             }
             if (stealthTrailTimer == 0 && Projectile.owner == Main.myPlayer)
             {
-                int proj = Projectile.NewProjectile(Entity.GetSource_FromThis(), Projectile.Center.X, Projectile.Center.Y, Projectile.velocity.X * 0f, Projectile.velocity.Y * 0f, ModContent.ProjectileType<UltimusCleaverDust>(), (int)((double)Projectile.damage * 0.5), Projectile.knockBack, Projectile.owner, 0f, 0f);
+                int proj = Projectile.NewProjectile(Projectile.GetSource_FromThis(), Projectile.Center.X, Projectile.Center.Y, Projectile.velocity.X * 0f, Projectile.velocity.Y * 0f, ModContent.ProjectileType<UltimusCleaverDust>(), (int)((double)Projectile.damage * 0.5), Projectile.knockBack, Projectile.owner, 0f, 0f);
                 Main.projectile[proj].Calamity().forceRogue = true;
                 Main.projectile[proj].localNPCHitCooldown = 10;
                 Main.projectile[proj].penetrate = 3;

@@ -164,7 +164,7 @@ namespace CalRD.NPCs.Crags
                         dmg = 22;
                     }
                     int projType = ModContent.ProjectileType<BrimstoneLaser>();
-                    Projectile.NewProjectile(Entity.GetSource_FromThis(), source.X, source.Y, num4, num5, projType, dmg + (provy ? 30 : 0), 0f, Main.myPlayer);
+                    Projectile.NewProjectile(NPC.GetSource_FromAI(), source.X, source.Y, num4, num5, projType, dmg + (provy ? 30 : 0), 0f, Main.myPlayer);
                 }
             }
             int num10 = (int)NPC.Center.X;

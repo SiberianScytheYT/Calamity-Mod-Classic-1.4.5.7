@@ -129,7 +129,7 @@ namespace CalRD.Projectiles.Magic
                 for (int k = 0; k < 45; k++)
                 {
                     Vector2 projspeed = new Vector2(Main.rand.NextFloat(-8f, 8f), Main.rand.NextFloat(-8f, 8f));
-                    int ice = Projectile.NewProjectile(Entity.GetSource_FromThis(), Projectile.Center, projspeed, ProjectileID.NorthPoleSnowflake, (int)(Projectile.damage * 0.05f), 2f, Projectile.owner, 0f, (float)Main.rand.Next(3));
+                    int ice = Projectile.NewProjectile(Projectile.GetSource_FromAI(), Projectile.Center, projspeed, ProjectileID.NorthPoleSnowflake, (int)(Projectile.damage * 0.05f), 2f, Projectile.owner, 0f, (float)Main.rand.Next(3));
                     Main.projectile[ice].timeLeft = 600;
                     Main.projectile[ice].Calamity().forceMagic = true;
                 }
@@ -137,16 +137,16 @@ namespace CalRD.Projectiles.Magic
                 Projectile.height = pheight;
                 Projectile.Center = projcenter;
                 Vector2 pos1 = new Vector2(Projectile.Center.X, Projectile.Center.Y - (Projectile.height * 0.5f) - 44f);
-                int block1 = Projectile.NewProjectile(Entity.GetSource_FromThis(), pos1, Vector2.Zero, ModContent.ProjectileType<IceBlock>(), (int)(Projectile.damage * 0.3f), 5f, Projectile.owner, 0f, 0f);
+                int block1 = Projectile.NewProjectile(Projectile.GetSource_FromAI(), pos1, Vector2.Zero, ModContent.ProjectileType<IceBlock>(), (int)(Projectile.damage * 0.3f), 5f, Projectile.owner, 0f, 0f);
                 Main.projectile[block1].Center = pos1;
                 Vector2 pos2 = new Vector2(Projectile.Center.X + (Projectile.width * 0.5f) + 48f, Projectile.Center.Y);
-                int block2 = Projectile.NewProjectile(Entity.GetSource_FromThis(), pos2, Vector2.Zero, ModContent.ProjectileType<IceBlock>(), (int)(Projectile.damage * 0.3f), 5f, Projectile.owner, 1f, 0f);
+                int block2 = Projectile.NewProjectile(Projectile.GetSource_FromAI(), pos2, Vector2.Zero, ModContent.ProjectileType<IceBlock>(), (int)(Projectile.damage * 0.3f), 5f, Projectile.owner, 1f, 0f);
                 Main.projectile[block2].Center = pos2;
                 Vector2 pos3 = new Vector2(Projectile.Center.X, Projectile.Center.Y + (Projectile.height * 0.5f) + 44f);
-                int block3 = Projectile.NewProjectile(Entity.GetSource_FromThis(), pos3, Vector2.Zero, ModContent.ProjectileType<IceBlock>(), (int)(Projectile.damage * 0.3f), 5f, Projectile.owner, 2f, 0f);
+                int block3 = Projectile.NewProjectile(Projectile.GetSource_FromAI(), pos3, Vector2.Zero, ModContent.ProjectileType<IceBlock>(), (int)(Projectile.damage * 0.3f), 5f, Projectile.owner, 2f, 0f);
                 Main.projectile[block3].Center = pos3;
                 Vector2 pos4 = new Vector2(Projectile.Center.X - (Projectile.width * 0.5f) - 49f, Projectile.Center.Y);
-                int block4 = Projectile.NewProjectile(Entity.GetSource_FromThis(), pos4, Vector2.Zero, ModContent.ProjectileType<IceBlock>(), (int)(Projectile.damage * 0.3f), 5f, Projectile.owner, 3f, 0f);
+                int block4 = Projectile.NewProjectile(Projectile.GetSource_FromAI(), pos4, Vector2.Zero, ModContent.ProjectileType<IceBlock>(), (int)(Projectile.damage * 0.3f), 5f, Projectile.owner, 3f, 0f);
                 Main.projectile[block4].Center = pos4;
             }
             if (Projectile.ai[0] > 90)
@@ -154,7 +154,7 @@ namespace CalRD.Projectiles.Magic
                 if (Projectile.ai[1] >= 5f)
                 {
                     Vector2 projspeed = new Vector2(Main.rand.NextFloat(-5f, 5f), Main.rand.NextFloat(-5f, 5f));
-                    int ice = Projectile.NewProjectile(Entity.GetSource_FromThis(), Projectile.Center, projspeed, ProjectileID.NorthPoleSnowflake, (int)(Projectile.damage * 0.05f), 2f, Projectile.owner, 0f, (float)Main.rand.Next(3));
+                    int ice = Projectile.NewProjectile(Projectile.GetSource_FromAI(), Projectile.Center, projspeed, ProjectileID.NorthPoleSnowflake, (int)(Projectile.damage * 0.05f), 2f, Projectile.owner, 0f, (float)Main.rand.Next(3));
                     Main.projectile[ice].timeLeft = 600;
                     Main.projectile[ice].Calamity().forceMagic = true;
                     Projectile.ai[1] = 0f;

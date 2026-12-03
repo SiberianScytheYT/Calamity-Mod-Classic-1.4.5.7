@@ -50,7 +50,7 @@ namespace CalRD.Projectiles.Environment
 
 					int damage = NPC.downedMoonlord ? 80 : NPC.downedPlantBoss ? 40 : Main.hardMode ? 20 : 10;
 
-					int proj = Projectile.NewProjectile(Entity.GetSource_FromThis(), fireFrom.X, fireFrom.Y, velocity.X, velocity.Y, ProjectileID.CultistBossLightningOrbArc, damage, 0f, Projectile.owner, ai0.ToRotation(), ai);
+					int proj = Projectile.NewProjectile(Projectile.GetSource_FromThis(), fireFrom.X, fireFrom.Y, velocity.X, velocity.Y, ProjectileID.CultistBossLightningOrbArc, damage, 0f, Projectile.owner, ai0.ToRotation(), ai);
 					Main.projectile[proj].extraUpdates += 11;
 					Main.projectile[proj].friendly = true;
 					Main.projectile[proj].Calamity().lineColor = 1;

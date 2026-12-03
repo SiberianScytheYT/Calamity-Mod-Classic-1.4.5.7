@@ -263,7 +263,7 @@ namespace CalRD.Projectiles.Summon
                         for (int i = 0; i < Main.rand.Next(1,4); i++)
                         {
 							Vector2 sparkS = new Vector2(Main.rand.NextFloat(-5f, 5f), Main.rand.NextFloat(-5f, 5f));
-							int spark = Projectile.NewProjectile(Entity.GetSource_FromThis(), Projectile.Center, sparkS, ModContent.ProjectileType<Spark>(), Projectile.damage, Projectile.knockBack, Projectile.owner);
+							int spark = Projectile.NewProjectile(Projectile.GetSource_FromThis(), Projectile.Center, sparkS, ModContent.ProjectileType<Spark>(), Projectile.damage, Projectile.knockBack, Projectile.owner);
 							Main.projectile[spark].Calamity().forceMinion = true;
 							Main.projectile[spark].timeLeft = 120;
 							Main.projectile[spark].penetrate = 3;
@@ -507,7 +507,7 @@ namespace CalRD.Projectiles.Summon
 									for (int j = 0; j < Main.rand.Next(1,4); j++)
 									{
 										Vector2 sparkS = new Vector2(Main.rand.NextFloat(-5f, 5f), Main.rand.NextFloat(-5f, 5f));
-										int spark = Projectile.NewProjectile(Entity.GetSource_FromThis(), Projectile.Center, sparkS, ModContent.ProjectileType<Spark>(), Projectile.damage, Projectile.knockBack, Projectile.owner);
+										int spark = Projectile.NewProjectile(Projectile.GetSource_FromThis(), Projectile.Center, sparkS, ModContent.ProjectileType<Spark>(), Projectile.damage, Projectile.knockBack, Projectile.owner);
 										Main.projectile[spark].Calamity().forceMinion = true;
 										Main.projectile[spark].timeLeft = 120;
 										Main.projectile[spark].penetrate = 3;
@@ -534,7 +534,7 @@ namespace CalRD.Projectiles.Summon
 
         public override void OnKill(int timeLeft)
         {
-			int index = Gore.NewGore(Entity.GetSource_FromThis(), Projectile.Center, new Vector2(0f, 0f), Main.rand.Next(61, 64), Projectile.scale);
+			int index = Gore.NewGore(Projectile.GetSource_FromThis(), Projectile.Center, new Vector2(0f, 0f), Main.rand.Next(61, 64), Projectile.scale);
 			Main.gore[index].velocity *= 0.1f;
         }
 

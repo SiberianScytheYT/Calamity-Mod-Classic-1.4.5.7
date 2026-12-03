@@ -61,7 +61,7 @@ namespace CalRD.Projectiles.Rogue
 				for (int i = 0; i < Main.rand.Next(1,4); i++)
 				{
 					Vector2 velocity = CalamityUtils.RandomVelocity(100f, 70f, 100f);
-					int shard = Projectile.NewProjectile(Entity.GetSource_FromThis(), Projectile.Center, velocity, ModContent.ProjectileType<HypothermiaShard>(), (int)(Projectile.damage * 0.33f), Projectile.knockBack * 0.75f, Main.myPlayer, Main.rand.Next(4), 1f);
+					int shard = Projectile.NewProjectile(Projectile.GetSource_FromThis(), Projectile.Center, velocity, ModContent.ProjectileType<HypothermiaShard>(), (int)(Projectile.damage * 0.33f), Projectile.knockBack * 0.75f, Main.myPlayer, Main.rand.Next(4), 1f);
 				}
 			}
         }

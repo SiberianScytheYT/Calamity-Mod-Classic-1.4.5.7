@@ -140,7 +140,7 @@ namespace CalRD.Projectiles.Summon
                 for (int i = 0; i < 3; i++)
                 {
                     float angle = MathHelper.Lerp(-0.3f, 0.3f, i / 3f);
-                    Projectile.NewProjectile(Entity.GetSource_FromThis(), Projectile.Center, Projectile.velocity.RotatedBy(angle), ModContent.ProjectileType<DazzlingStabberKnife>(), (int)(Projectile.damage * 0.25), 1f, Projectile.owner);
+                    Projectile.NewProjectile(Projectile.GetSource_FromThis(), Projectile.Center, Projectile.velocity.RotatedBy(angle), ModContent.ProjectileType<DazzlingStabberKnife>(), (int)(Projectile.damage * 0.25), 1f, Projectile.owner);
                 }
             }
             else Projectile.velocity *= 0.99f;

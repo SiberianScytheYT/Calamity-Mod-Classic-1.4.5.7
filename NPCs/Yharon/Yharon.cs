@@ -417,8 +417,8 @@ namespace CalRD.NPCs.Yharon
                     safeBox.Y = (int)(player.Center.Y - (revenge ? 9000f : 10500f));
                     safeBox.Width = revenge ? 6000 : 7000;
                     safeBox.Height = revenge ? 18000 : 21000;
-                    Projectile.NewProjectile(Entity.GetSource_FromThis(), player.Center.X + (revenge ? 3000f : 3500f), player.Center.Y + 100f, 0f, 0f, ModContent.ProjectileType<SkyFlareRevenge>(), 0, 0f, Main.myPlayer, 0f, 0f);
-                    Projectile.NewProjectile(Entity.GetSource_FromThis(), player.Center.X - (revenge ? 3000f : 3500f), player.Center.Y + 100f, 0f, 0f, ModContent.ProjectileType<SkyFlareRevenge>(), 0, 0f, Main.myPlayer, 0f, 0f);
+                    Projectile.NewProjectile(NPC.GetSource_FromAI(), player.Center.X + (revenge ? 3000f : 3500f), player.Center.Y + 100f, 0f, 0f, ModContent.ProjectileType<SkyFlareRevenge>(), 0, 0f, Main.myPlayer, 0f, 0f);
+                    Projectile.NewProjectile(NPC.GetSource_FromAI(), player.Center.X - (revenge ? 3000f : 3500f), player.Center.Y + 100f, 0f, 0f, ModContent.ProjectileType<SkyFlareRevenge>(), 0, 0f, Main.myPlayer, 0f, 0f);
                 }
 
                 // Force Yharon to send a sync packet so that the arena gets sent immediately
@@ -2066,7 +2066,7 @@ namespace CalRD.NPCs.Yharon
 						projectileVelocity *= 0.1f;
 						int type = ModContent.ProjectileType<FlareDust2>();
 						int damage = NPC.GetProjectileDamage(type);
-						Projectile.NewProjectile(Entity.GetSource_FromThis(), position, projectileVelocity, type, damage, 0f, Main.myPlayer, 1f, 0f);
+						Projectile.NewProjectile(NPC.GetSource_FromAI(), position, projectileVelocity, type, damage, 0f, Main.myPlayer, 1f, 0f);
                     }
 
                     if (Math.Abs(targetData.Center.X - NPC.Center.X) > 700f && Math.Abs(NPC.velocity.X) < chargeSpeed)
@@ -2126,7 +2126,7 @@ namespace CalRD.NPCs.Yharon
 					int type = ModContent.ProjectileType<YharonFireball>();
 					int damage = NPC.GetProjectileDamage(type);
 					if (num34 <= splittingFireballBreathTimer2 && num34 % splittingFireballBreathDivisor == 0 && Main.netMode != NetmodeID.MultiplayerClient)
-                        Projectile.NewProjectile(Entity.GetSource_FromThis(), position, NPC.velocity, type, damage, 0f, Main.myPlayer, 0f, 0f);
+                        Projectile.NewProjectile(NPC.GetSource_FromAI(), position, NPC.velocity, type, damage, 0f, Main.myPlayer, 0f, 0f);
                 }
 
                 if (NPC.ai[1] > splittingFireballBreathPhaseTimer - splittingFireballBreathYVelocityTimer)

@@ -208,7 +208,7 @@ namespace CalRD.Projectiles.Summon
 			Vector2 velocity = targetVector - Projectile.Center;
 			velocity.Normalize();
 			velocity *= 10f;
-			int bolt = Projectile.NewProjectile(Entity.GetSource_FromThis(), Projectile.Center, velocity, ModContent.ProjectileType<WulfrumBoltMinion>(), Projectile.damage, Projectile.knockBack, Projectile.owner);
+			int bolt = Projectile.NewProjectile(Projectile.GetSource_FromThis(), Projectile.Center, velocity, ModContent.ProjectileType<WulfrumBoltMinion>(), Projectile.damage, Projectile.knockBack, Projectile.owner);
 			Main.projectile[bolt].netUpdate = true;
 			Projectile.netUpdate = true;
         }

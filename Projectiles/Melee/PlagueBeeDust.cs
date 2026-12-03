@@ -60,7 +60,7 @@ namespace CalRD.Projectiles.Melee
 					{
 						int spawnX = (int)(Projectile.width / 2);
 						int spawnY = (int)(Projectile.width / 2);
-						int bee = Projectile.NewProjectile(Entity.GetSource_FromThis(), Projectile.Center.X + (float)Main.rand.Next(-spawnX, spawnX), Projectile.Center.Y + (float)Main.rand.Next(-spawnY, spawnY), Projectile.velocity.X, Projectile.velocity.Y, player.beeType(), player.beeDamage(Projectile.damage / 3), player.beeKB(0f), Projectile.owner, 0f, 0f);
+						int bee = Projectile.NewProjectile(Projectile.GetSource_FromThis(), Projectile.Center.X + (float)Main.rand.Next(-spawnX, spawnX), Projectile.Center.Y + (float)Main.rand.Next(-spawnY, spawnY), Projectile.velocity.X, Projectile.velocity.Y, player.beeType(), player.beeDamage(Projectile.damage / 3), player.beeKB(0f), Projectile.owner, 0f, 0f);
 						Main.projectile[bee].penetrate = 1;
 						Main.projectile[bee].Calamity().forceMelee = true;
 					}

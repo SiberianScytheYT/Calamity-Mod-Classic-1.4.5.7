@@ -146,7 +146,7 @@ namespace CalRD.Projectiles.Rogue
 					}
 					velocity.Normalize();
 					velocity *= (float)Main.rand.Next(70, 101) * 0.1f;
-					Projectile typhoon = Projectile.NewProjectileDirect(Entity.GetSource_FromThis(), Projectile.Center, velocity, ModContent.ProjectileType<NuclearFuryProjectile>(), Projectile.damage / 2, 0f, Projectile.owner);
+					Projectile typhoon = Projectile.NewProjectileDirect(Projectile.GetSource_FromThis(), Projectile.Center, velocity, ModContent.ProjectileType<NuclearFuryProjectile>(), Projectile.damage / 2, 0f, Projectile.owner);
 					typhoon.Calamity().forceRogue = true;
 					typhoon.usesLocalNPCImmunity = true;
 					typhoon.localNPCHitCooldown = 10;

@@ -132,7 +132,7 @@ namespace CalRD.Projectiles.Summon
 					Vector2 velocity = targetPos - source;
 					velocity.Normalize();
 					velocity *= shootSpeed;
-                    Projectile.NewProjectile(Entity.GetSource_FromThis(), source, velocity, ModContent.ProjectileType<SolarBeam>(), Projectile.damage, Projectile.knockBack, Projectile.owner);
+                    Projectile.NewProjectile(Projectile.GetSource_FromThis(), source, velocity, ModContent.ProjectileType<SolarBeam>(), Projectile.damage, Projectile.knockBack, Projectile.owner);
                     Projectile.ai[0] = 30f;
                 }
             }

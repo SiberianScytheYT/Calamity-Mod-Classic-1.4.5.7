@@ -159,7 +159,7 @@ namespace CalRD.Projectiles.DraedonsArsenal
                     return false;
                 }
             }
-            Projectile.NewProjectile(Entity.GetSource_FromThis(), npc.Center,
+            Projectile.NewProjectile(Projectile.GetSource_FromThis(), npc.Center,
                                            Vector2.Zero,
                                            ModContent.ProjectileType<VoltageStream>(),
                                            (int)(Projectile.damage * 0.8),

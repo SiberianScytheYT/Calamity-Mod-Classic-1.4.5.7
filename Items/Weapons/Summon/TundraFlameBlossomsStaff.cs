@@ -44,7 +44,7 @@ namespace CalRD.Items.Weapons.Summon
 			CalamityUtils.KillShootProjectiles(false, type, player);
             for (int i = 0; i < 3; i++)
             {
-                Projectile blossom = Projectile.NewProjectileDirect(Entity.GetSource_FromThis(), player.Center, Vector2.Zero, type, damage, Item.knockBack, player.whoAmI, 0f, 0f);
+                Projectile blossom = Projectile.NewProjectileDirect(source, player.Center, Vector2.Zero, type, damage, Item.knockBack, player.whoAmI, 0f, 0f);
                 blossom.ai[1] = (int)(MathHelper.TwoPi / 3f * i * 32f);
                 blossom.rotation = blossom.ai[1] / 32f;
             }

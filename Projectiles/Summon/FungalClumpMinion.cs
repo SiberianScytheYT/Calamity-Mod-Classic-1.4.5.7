@@ -103,7 +103,7 @@ namespace CalRD.Projectiles.Summon
             {
                 if (Projectile.owner == Main.myPlayer && amalgam)
                 {
-                    int water = Projectile.NewProjectile(Entity.GetSource_FromThis(), Projectile.Center.X, Projectile.Center.Y, 0f, 0f, ModContent.ProjectileType<PoisonousSeawater>(), Projectile.damage, 0f, Projectile.owner, 1f, 0f);
+                    int water = Projectile.NewProjectile(Projectile.GetSource_FromThis(), Projectile.Center.X, Projectile.Center.Y, 0f, 0f, ModContent.ProjectileType<PoisonousSeawater>(), Projectile.damage, 0f, Projectile.owner, 1f, 0f);
 					Main.projectile[water].usesIDStaticNPCImmunity = true;
 					Main.projectile[water].usesLocalNPCImmunity = false;
                 }

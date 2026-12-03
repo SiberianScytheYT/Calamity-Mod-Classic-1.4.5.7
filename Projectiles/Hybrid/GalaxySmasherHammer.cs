@@ -188,7 +188,7 @@ namespace CalRD.Projectiles.Hybrid
 
                 if (Projectile.owner == Main.myPlayer)
                 {
-                    int proj = Projectile.NewProjectile(Entity.GetSource_FromThis(), startPoint, velocity, laserID, laserDamage, laserKB, Projectile.owner);
+                    int proj = Projectile.NewProjectile(Projectile.GetSource_FromThis(), startPoint, velocity, laserID, laserDamage, laserKB, Projectile.owner);
 					if (Projectile.CountsAsClass(DamageClass.Melee))
 						Main.projectile[proj].Calamity().forceMelee = true;
 					else
@@ -250,7 +250,7 @@ namespace CalRD.Projectiles.Hybrid
                 if (Projectile.owner == Main.myPlayer)
                 {
                     float damageType = Projectile.CountsAsClass(DamageClass.Melee) ? 1f : 2f;
-                    int proj = Projectile.NewProjectile(Entity.GetSource_FromThis(), startPoint, velocity, laserID, laserDamage, laserKB, Projectile.owner, damageType, 0f);
+                    int proj = Projectile.NewProjectile(Projectile.GetSource_FromThis(), startPoint, velocity, laserID, laserDamage, laserKB, Projectile.owner, damageType, 0f);
                     Main.projectile[proj].tileCollide = false;
                     Main.projectile[proj].timeLeft = 30;
                 }

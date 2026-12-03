@@ -191,7 +191,7 @@ namespace CalRD.Projectiles.Summon
                             Main.dust[green].noLight = true;
                             Main.dust[green].velocity = dustVel;
                         }
-                        Projectile.NewProjectile(Entity.GetSource_FromThis(), Projectile.Center.X, Projectile.Center.Y, 0f, -6f, healProj, 0, 0f, Main.myPlayer, 0f, 0f);
+                        Projectile.NewProjectile(Projectile.GetSource_FromThis(), Projectile.Center.X, Projectile.Center.Y, 0f, -6f, healProj, 0, 0f, Main.myPlayer, 0f, 0f);
                     }
                 }
             }

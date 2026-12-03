@@ -80,7 +80,7 @@ namespace CalRD.Projectiles.Melee
             {
                 projVec = projVec.RotatedBy(angleVariance);
                 if (Projectile.owner == Main.myPlayer)
-                    Projectile.NewProjectile(Entity.GetSource_FromThis(), Projectile.Center, projVec, splitID, damage, 1.5f, Main.myPlayer, 0.0f, 0.0f);
+                    Projectile.NewProjectile(Projectile.GetSource_FromThis(), Projectile.Center, projVec, splitID, damage, 1.5f, Main.myPlayer, 0.0f, 0.0f);
             }
         }
     }

@@ -106,7 +106,7 @@ namespace CalRD.Projectiles.Boss
                 float num618 = (scaleBase - Projectile.ai[1] + 1f) * scaleMult / scaleBase;
                 center.Y -= baseHeight * num618 / 2f;
                 center.Y += 2f;
-                Projectile.NewProjectile(Entity.GetSource_FromThis(), center, Projectile.velocity, Projectile.type, Projectile.damage, Projectile.knockBack, Projectile.owner, 11f, Projectile.ai[1] - 1f);
+                Projectile.NewProjectile(Projectile.GetSource_FromAI(), center, Projectile.velocity, Projectile.type, Projectile.damage, Projectile.knockBack, Projectile.owner, 11f, Projectile.ai[1] - 1f);
             }
             if (Projectile.ai[0] <= 0f)
             {

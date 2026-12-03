@@ -39,7 +39,7 @@ namespace CalRD.Projectiles.Magic
                 float offsetY = Projectile.position.Y + (float)Main.rand.Next((int)Projectile.height);
                 if (Projectile.owner == Main.myPlayer)
                 {
-                    Projectile.NewProjectile(Entity.GetSource_FromThis(), offsetX, offsetY, 14 * (float)Math.Cos(angle), 14 * (float)Math.Sin(angle), ModContent.ProjectileType<ApothChloro>(), Projectile.damage, Projectile.knockBack / 2, Projectile.owner);
+                    Projectile.NewProjectile(Projectile.GetSource_FromAI(), offsetX, offsetY, 14 * (float)Math.Cos(angle), 14 * (float)Math.Sin(angle), ModContent.ProjectileType<ApothChloro>(), Projectile.damage, Projectile.knockBack / 2, Projectile.owner);
                 }
             }
             if (Projectile.timeLeft < 30)

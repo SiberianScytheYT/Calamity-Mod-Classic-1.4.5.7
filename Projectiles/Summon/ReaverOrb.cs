@@ -118,7 +118,7 @@ namespace CalRD.Projectiles.Summon
                     {
 						Vector2 source = new Vector2(Projectile.Center.X - 4f, Projectile.Center.Y);
 						Vector2 velocity = CalamityUtils.RandomVelocity(100f, 90f, 120f);
-                        int spore = Projectile.NewProjectile(Entity.GetSource_FromThis(), source, velocity, ProjectileID.SporeGas + Main.rand.Next(3), Projectile.damage, 1.5f, Projectile.owner, 0f, 0f);
+                        int spore = Projectile.NewProjectile(Projectile.GetSource_FromThis(), source, velocity, ProjectileID.SporeGas + Main.rand.Next(3), Projectile.damage, 1.5f, Projectile.owner, 0f, 0f);
                         Main.projectile[spore].minionSlots = 0f;
 						Main.projectile[spore].Calamity().forceMinion = true;
 						Main.projectile[spore].usesLocalNPCImmunity = true;

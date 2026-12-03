@@ -106,7 +106,7 @@ namespace CalRD.Projectiles.DraedonsArsenal
                 {
                     if (targetCount >= MaxLaserCountPerShot)
                         break;
-                    Projectile laser = Projectile.NewProjectileDirect(Entity.GetSource_FromThis(), Projectile.Center, 
+                    Projectile laser = Projectile.NewProjectileDirect(Projectile.GetSource_FromThis(), Projectile.Center, 
                                                                       Projectile.DirectionTo(target.Center) * 4f, 
                                                                       ModContent.ProjectileType<TrackingDiskLaser>(),
                                                                       damage,
@@ -123,7 +123,7 @@ namespace CalRD.Projectiles.DraedonsArsenal
                 NPC potentialTarget = Projectile.Center.ClosestNPCAt(MaxTargetSearchDistance);
                 if (potentialTarget != null)
                 {
-                    Projectile.NewProjectile(Entity.GetSource_FromThis(), Projectile.Center, Projectile.DirectionTo(potentialTarget.Center) * 3f, ModContent.ProjectileType<TrackingDiskLaser>(), damage, Projectile.knockBack, Projectile.owner);
+                    Projectile.NewProjectile(Projectile.GetSource_FromThis(), Projectile.Center, Projectile.DirectionTo(potentialTarget.Center) * 3f, ModContent.ProjectileType<TrackingDiskLaser>(), damage, Projectile.knockBack, Projectile.owner);
                 }
             }
         }

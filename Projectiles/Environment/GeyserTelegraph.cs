@@ -30,7 +30,7 @@ namespace CalRD.Projectiles.Environment
 			{
 				int projectileType = ModContent.ProjectileType<SmokeTelegraph>();
 				float randomVelocity = Main.rand.NextFloat() + 0.5f;
-				int proj = Projectile.NewProjectile(Entity.GetSource_FromThis(), Projectile.Center.X, Projectile.Center.Y, 0f, -8f * randomVelocity, projectileType, 0, 0f, Projectile.owner, 0f, 0f);
+				int proj = Projectile.NewProjectile(Projectile.GetSource_FromThis(), Projectile.Center.X, Projectile.Center.Y, 0f, -8f * randomVelocity, projectileType, 0, 0f, Projectile.owner, 0f, 0f);
 				Main.projectile[proj].netUpdate = true;
 				initialized = true;
 			}
@@ -44,7 +44,7 @@ namespace CalRD.Projectiles.Environment
 				projectileType = ModContent.ProjectileType<BrimstoneGeyser>();
 			}
 			float randomVelocity = Main.rand.NextFloat() + 0.5f;
-			int proj = Projectile.NewProjectile(Entity.GetSource_FromThis(), Projectile.Center.X, Projectile.Center.Y, 0f, -8f * randomVelocity, projectileType, 20, 2f, Projectile.owner, 0f, 0f);
+			int proj = Projectile.NewProjectile(Projectile.GetSource_FromThis(), Projectile.Center.X, Projectile.Center.Y, 0f, -8f * randomVelocity, projectileType, 20, 2f, Projectile.owner, 0f, 0f);
 			Main.projectile[proj].friendly = false;
 			Main.projectile[proj].netUpdate = true;
 		}

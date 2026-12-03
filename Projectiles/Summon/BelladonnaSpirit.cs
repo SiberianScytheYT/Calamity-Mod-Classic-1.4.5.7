@@ -145,7 +145,7 @@ namespace CalRD.Projectiles.Summon
                 for (int i = -1; i <= 1; i++)
                 {
                     float angle = Main.rand.NextFloat(-0.1f, 0.1f) + i * 0.05f;
-                    Projectile.NewProjectile(Entity.GetSource_FromThis(), Projectile.Center + new Vector2(0f, -6f),
+                    Projectile.NewProjectile(Projectile.GetSource_FromThis(), Projectile.Center + new Vector2(0f, -6f),
                                              Projectile.DirectionTo(target.Center).RotatedBy(angle) * 7.5f,
                                              ModContent.ProjectileType<BelladonnaPetal>(),
                                              Projectile.damage,
@@ -159,7 +159,7 @@ namespace CalRD.Projectiles.Summon
                 for (int i = 0; i < 5; i++)
                 {
                     float angle = MathHelper.Lerp(MathHelper.ToRadians(-Main.rand.NextFloat(30f, 36f)), MathHelper.ToRadians(Main.rand.NextFloat(30f, 36f)), i / 4f);
-                    Projectile.NewProjectile(Entity.GetSource_FromThis(), Projectile.Center + Vector2.UnitY * -6f,
+                    Projectile.NewProjectile(Projectile.GetSource_FromThis(), Projectile.Center + Vector2.UnitY * -6f,
                                              Vector2.UnitY.RotatedBy(angle) * -9f,
                                              ModContent.ProjectileType<BelladonnaPetal>(),
                                              Projectile.damage,

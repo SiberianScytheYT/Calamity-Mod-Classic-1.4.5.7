@@ -66,7 +66,7 @@ namespace CalRD.Projectiles.Ranged
             {
                 int blastDamage = (int)(Projectile.damage * 0.85f);
                 float scale = 0.85f + Main.rand.NextFloat() * 1.15f;
-                int boom = Projectile.NewProjectile(Entity.GetSource_FromThis(), Projectile.Center, Vector2.Zero, ModContent.ProjectileType<FuckYou>(), blastDamage, Projectile.knockBack, Projectile.owner, 0f, scale);
+                int boom = Projectile.NewProjectile(Projectile.GetSource_FromThis(), Projectile.Center, Vector2.Zero, ModContent.ProjectileType<FuckYou>(), blastDamage, Projectile.knockBack, Projectile.owner, 0f, scale);
                 Main.projectile[boom].Calamity().forceRanged = true;
             }
             for (int k = 0; k < 4; k++)

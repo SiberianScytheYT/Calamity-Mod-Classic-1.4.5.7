@@ -46,7 +46,7 @@ namespace CalRD.Projectiles.Magic
                 double offsetY = offsetHyp * Math.Sin(offsetRotation);
                 if (Projectile.owner == Main.myPlayer)
                 {
-                    Projectile.NewProjectile(Entity.GetSource_FromThis(), Projectile.Center.X + (float)offsetX, Projectile.Center.Y + (float)offsetY, Projectile.velocity.X, Projectile.velocity.Y, ModContent.ProjectileType<ApothJaws>(), Projectile.damage, Projectile.knockBack, Projectile.owner, Projectile.rotation, 0f);
+                    Projectile.NewProjectile(Projectile.GetSource_FromAI(), Projectile.Center.X + (float)offsetX, Projectile.Center.Y + (float)offsetY, Projectile.velocity.X, Projectile.velocity.Y, ModContent.ProjectileType<ApothJaws>(), Projectile.damage, Projectile.knockBack, Projectile.owner, Projectile.rotation, 0f);
                 }
                 offsetRotation = Math.Atan2(38, 48) + (double)Projectile.rotation;
                 offsetX = offsetHyp * Math.Cos(offsetRotation);
@@ -54,7 +54,7 @@ namespace CalRD.Projectiles.Magic
 
                 if (Projectile.owner == Main.myPlayer)
                 {
-                    Projectile.NewProjectile(Entity.GetSource_FromThis(), Projectile.position.X + Projectile.width / 2 + (float)offsetX, Projectile.position.Y + Projectile.height / 2 + (float)offsetY, Projectile.velocity.X, Projectile.velocity.Y, ModContent.ProjectileType<ApothJaws>(), Projectile.damage, Projectile.knockBack, Projectile.owner, Projectile.rotation, 1f);
+                    Projectile.NewProjectile(Projectile.GetSource_FromAI(), Projectile.position.X + Projectile.width / 2 + (float)offsetX, Projectile.position.Y + Projectile.height / 2 + (float)offsetY, Projectile.velocity.X, Projectile.velocity.Y, ModContent.ProjectileType<ApothJaws>(), Projectile.damage, Projectile.knockBack, Projectile.owner, Projectile.rotation, 1f);
                 }
             }
         }

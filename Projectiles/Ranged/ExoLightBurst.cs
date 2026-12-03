@@ -38,7 +38,7 @@ namespace CalRD.Projectiles.Ranged
                 {
                     for (int i = 0; i < 5; i++)
                     {
-                        Projectile.NewProjectileDirect(Entity.GetSource_FromThis(), Projectile.Center,
+                        Projectile.NewProjectileDirect(Projectile.GetSource_FromThis(), Projectile.Center,
                                                        Vector2.Zero,
                                                        ModContent.ProjectileType<ExoLight>(),
                                                        Projectile.damage,

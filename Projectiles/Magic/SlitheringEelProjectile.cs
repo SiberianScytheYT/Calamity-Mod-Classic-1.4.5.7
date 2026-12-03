@@ -59,7 +59,7 @@ namespace CalRD.Projectiles.Magic
             }
             if (Projectile.timeLeft % 65f == 64f)
             {
-                Projectile.NewProjectile(Entity.GetSource_FromThis(), Projectile.Center, Vector2.UnitY * 7f, ModContent.ProjectileType<EelDrop>(), Projectile.damage / 2, 2f, Projectile.owner);
+                Projectile.NewProjectile(Projectile.GetSource_FromAI(), Projectile.Center, Vector2.UnitY * 7f, ModContent.ProjectileType<EelDrop>(), Projectile.damage / 2, 2f, Projectile.owner);
             }
         }
         public override bool PreDraw(ref Color lightColor)

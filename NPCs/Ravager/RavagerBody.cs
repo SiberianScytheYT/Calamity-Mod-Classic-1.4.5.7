@@ -302,7 +302,7 @@ namespace CalRD.NPCs.Ravager
 							int type = ProjectileID.Fireball;
 							int damage = NPC.GetProjectileDamage(type);
 							float velocity = BossRushEvent.BossRushActive ? 18f : 12f;
-							Projectile.NewProjectile(Entity.GetSource_FromThis(), shootFromVector.X, shootFromVector.Y, velocity, 0f, type, damage + (provy ? 30 : 0), 0f, Main.myPlayer, 0f, 0f);
+							Projectile.NewProjectile(NPC.GetSource_FromAI(), shootFromVector.X, shootFromVector.Y, velocity, 0f, type, damage + (provy ? 30 : 0), 0f, Main.myPlayer, 0f, 0f);
 						}
 					}
 				}
@@ -342,7 +342,7 @@ namespace CalRD.NPCs.Ravager
 							int type = ProjectileID.Fireball;
 							int damage = NPC.GetProjectileDamage(type);
 							float velocity = BossRushEvent.BossRushActive ? -18f : -12f;
-							Projectile.NewProjectile(Entity.GetSource_FromThis(), shootFromVector.X, shootFromVector.Y, velocity, 0f, type, damage + (provy ? 30 : 0), 0f, Main.myPlayer, 0f, 0f);
+							Projectile.NewProjectile(NPC.GetSource_FromAI(), shootFromVector.X, shootFromVector.Y, velocity, 0f, type, damage + (provy ? 30 : 0), 0f, Main.myPlayer, 0f, 0f);
 						}
 					}
 				}
@@ -380,7 +380,7 @@ namespace CalRD.NPCs.Ravager
 							Vector2 shootFromVector = new Vector2(NPC.Center.X + 60f, NPC.Center.Y + 60f);
 							int type = ProjectileID.GreekFire1;
 							int damage = NPC.GetProjectileDamage(type);
-							int fire = Projectile.NewProjectile(Entity.GetSource_FromThis(), shootFromVector.X, shootFromVector.Y, 0f, 2f, type + Main.rand.Next(3), damage + (provy ? 30 : 0), 0f, Main.myPlayer, 0f, 0f);
+							int fire = Projectile.NewProjectile(NPC.GetSource_FromAI(), shootFromVector.X, shootFromVector.Y, 0f, 2f, type + Main.rand.Next(3), damage + (provy ? 30 : 0), 0f, Main.myPlayer, 0f, 0f);
 							Main.projectile[fire].timeLeft = 180;
 						}
 					}
@@ -420,7 +420,7 @@ namespace CalRD.NPCs.Ravager
 							Vector2 shootFromVector = new Vector2(NPC.Center.X - 60f, NPC.Center.Y + 60f);
 							int type = ProjectileID.GreekFire1;
 							int damage = NPC.GetProjectileDamage(type);
-							int fire = Projectile.NewProjectile(Entity.GetSource_FromThis(), shootFromVector.X, shootFromVector.Y, 0f, 2f, type + Main.rand.Next(3), damage + (provy ? 30 : 0), 0f, Main.myPlayer, 0f, 0f);
+							int fire = Projectile.NewProjectile(NPC.GetSource_FromAI(), shootFromVector.X, shootFromVector.Y, 0f, 2f, type + Main.rand.Next(3), damage + (provy ? 30 : 0), 0f, Main.myPlayer, 0f, 0f);
 							Main.projectile[fire].timeLeft = 180;
 						}
 					}
@@ -568,8 +568,11 @@ namespace CalRD.NPCs.Ravager
                             Main.dust[stompDust].velocity *= 0.2f;
                         }
 
-                        int stompGore = Gore.NewGore(Entity.GetSource_FromThis(), new Vector2(stompDustArea - 30, NPC.position.Y + NPC.height - 12f), default, Main.rand.Next(61, 64), 1f);
-                        Main.gore[stompGore].velocity *= 0.4f;
+                        if (Main.netMode != NetmodeID.MultiplayerClient)
+                        {
+	                        int stompGore = Gore.NewGore(NPC.GetSource_FromAI(), new Vector2(stompDustArea - 30, NPC.position.Y + NPC.height - 12f), default, Main.rand.Next(61, 64), 1f);
+	                        Main.gore[stompGore].velocity *= 0.4f;
+						}
                     }
                 }
                 else

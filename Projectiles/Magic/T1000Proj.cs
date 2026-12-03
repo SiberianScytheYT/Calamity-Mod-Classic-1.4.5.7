@@ -113,7 +113,7 @@ namespace CalRD.Projectiles.Magic
                             {
                                 spinningpoint = -Vector2.UnitY;
                             }
-                            Projectile.NewProjectile(Entity.GetSource_FromThis(), value2.X, value2.Y, spinningpoint.X, spinningpoint.Y, num6, weaponDamage2, Projectile.knockBack, Projectile.owner, 0f, 0f);
+                            Projectile.NewProjectile(Projectile.GetSource_FromAI(), value2.X, value2.Y, spinningpoint.X, spinningpoint.Y, num6, weaponDamage2, Projectile.knockBack, Projectile.owner, 0f, 0f);
                         }
                     }
                     else

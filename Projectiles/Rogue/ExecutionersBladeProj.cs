@@ -22,7 +22,7 @@ namespace CalRD.Projectiles.Rogue
                     SoundEngine.PlaySound(SoundID.Item73, Projectile.position);
                     for (int i = 0; i < 20; i++)
                     {
-                        Projectile.NewProjectile(Entity.GetSource_FromThis(), new Vector2(position.X + (-600 + i * 60), position.Y - 800), new Vector2(0f, 5f), ModContent.ProjectileType<ExecutionersBladeStealthProj>(), (int)(Projectile.damage * 1.2f), Projectile.knockBack, player.whoAmI);
+                        Projectile.NewProjectile(Projectile.GetSource_FromThis(), new Vector2(position.X + (-600 + i * 60), position.Y - 800), new Vector2(0f, 5f), ModContent.ProjectileType<ExecutionersBladeStealthProj>(), (int)(Projectile.damage * 1.2f), Projectile.knockBack, player.whoAmI);
                     }
                 }
             }

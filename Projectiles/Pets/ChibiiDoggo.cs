@@ -124,7 +124,7 @@ namespace CalRD.Projectiles.Pets
 
             int type = Mod.Find<ModNPC>(doggoType).Type;
 
-            int n = NPC.NewNPC(Entity.GetSource_FromThis(), (int)Projectile.position.X, (int)Projectile.position.Y, type);
+            int n = NPC.NewNPC(Projectile.GetSource_FromThis(), (int)Projectile.position.X, (int)Projectile.position.Y, type);
             NetMessage.SendData(MessageID.SyncNPC, -1, -1, (NetworkText)null, n, 0.0f, 0.0f, 0.0f, 0, 0, 0);
             Main.npc[n].netUpdate = true;
         }
@@ -193,7 +193,7 @@ namespace CalRD.Projectiles.Pets
                 //projectile.extraUpdates = 1;
 
                 if (player.ownedProjectileCounts[ModContent.ProjectileType<ChibiiDoggoFly>()] <= 0)
-                    Projectile.NewProjectile(Entity.GetSource_FromThis(), Projectile.position.X, Projectile.position.Y, 0f, 0f, ModContent.ProjectileType<ChibiiDoggoFly>(), 0, 0f, Projectile.owner, (float)Projectile.identity);
+                    Projectile.NewProjectile(Projectile.GetSource_FromThis(), Projectile.position.X, Projectile.position.Y, 0f, 0f, ModContent.ProjectileType<ChibiiDoggoFly>(), 0, 0f, Projectile.owner, (float)Projectile.identity);
             }
 
             //companion cube lighting check and stab

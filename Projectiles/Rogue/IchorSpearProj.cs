@@ -49,7 +49,7 @@ namespace CalRD.Projectiles.Rogue
 					if (Projectile.owner == Main.myPlayer)
 					{
 						Vector2 velocity = new Vector2(Main.rand.NextFloat(-14f, 14f), Main.rand.NextFloat(-14f, 14f));
-						int ichor = Projectile.NewProjectile(Entity.GetSource_FromThis(), Projectile.Center, velocity, Main.rand.NextBool(2) ? ProjectileID.GoldenShowerFriendly : ProjectileID.IchorSplash, (int)(Projectile.damage * 0.5), Projectile.knockBack * 0.5f, Projectile.owner, 0f, 0f);
+						int ichor = Projectile.NewProjectile(Projectile.GetSource_FromThis(), Projectile.Center, velocity, Main.rand.NextBool(2) ? ProjectileID.GoldenShowerFriendly : ProjectileID.IchorSplash, (int)(Projectile.damage * 0.5), Projectile.knockBack * 0.5f, Projectile.owner, 0f, 0f);
             			Main.projectile[ichor].Calamity().forceRogue = true;
             			Main.projectile[ichor].usesLocalNPCImmunity = true;
 						Main.projectile[ichor].localNPCHitCooldown = 10;

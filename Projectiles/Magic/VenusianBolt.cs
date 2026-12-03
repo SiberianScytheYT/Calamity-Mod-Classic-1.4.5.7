@@ -61,7 +61,7 @@ namespace CalRD.Projectiles.Magic
             {
                 int explosionDamage = Projectile.damage;
                 float explosionKB = 6f;
-                Projectile.NewProjectile(Entity.GetSource_FromThis(), Projectile.Center.X, Projectile.Center.Y, 0f, 0f, ModContent.ProjectileType<VenusianExplosion>(), explosionDamage, explosionKB, Projectile.owner, 0f, 0f);
+                Projectile.NewProjectile(Projectile.GetSource_FromThis(), Projectile.Center.X, Projectile.Center.Y, 0f, 0f, ModContent.ProjectileType<VenusianExplosion>(), explosionDamage, explosionKB, Projectile.owner, 0f, 0f);
 
                 int cinderDamage = (int)(Projectile.damage * 0.75f);
                 float cinderKB = 0f;
@@ -76,7 +76,7 @@ namespace CalRD.Projectiles.Magic
                     }
                     cinderVel.Normalize();
                     cinderVel *= (float)Main.rand.Next(70, 101) * 0.1f;
-                    Projectile.NewProjectile(Entity.GetSource_FromThis(), cinderPos, cinderVel, ModContent.ProjectileType<VenusianFlame>(), cinderDamage, cinderKB, Projectile.owner, 0f, 0f);
+                    Projectile.NewProjectile(Projectile.GetSource_FromThis(), cinderPos, cinderVel, ModContent.ProjectileType<VenusianFlame>(), cinderDamage, cinderKB, Projectile.owner, 0f, 0f);
                 }
             }
         }

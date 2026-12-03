@@ -119,7 +119,7 @@ namespace CalRD.Projectiles.Hybrid
         {
             if (Projectile.owner == Main.myPlayer)
             {
-                Projectile.NewProjectile(Entity.GetSource_FromThis(), Projectile.Center.X, Projectile.Center.Y, 0f, 0f, ModContent.ProjectileType<MageHammerBoom>(), (int)((double)Projectile.damage * 0.25), Projectile.knockBack, Projectile.owner, 0f, 0f);
+                Projectile.NewProjectile(Projectile.GetSource_FromThis(), Projectile.Center.X, Projectile.Center.Y, 0f, 0f, ModContent.ProjectileType<MageHammerBoom>(), (int)((double)Projectile.damage * 0.25), Projectile.knockBack, Projectile.owner, 0f, 0f);
             }
             SoundEngine.PlaySound(SoundID.Item14, Projectile.position);
             for (int num621 = 0; num621 < 40; num621++)
@@ -146,7 +146,7 @@ namespace CalRD.Projectiles.Hybrid
         {
             if (Projectile.owner == Main.myPlayer)
             {
-                Projectile.NewProjectile(Entity.GetSource_FromThis(), Projectile.Center.X, Projectile.Center.Y, 0f, 0f, ModContent.ProjectileType<MageHammerBoom>(), (int)((double)Projectile.damage * 0.25), Projectile.knockBack, Projectile.owner, 0f, 0f);
+                Projectile.NewProjectile(Projectile.GetSource_FromThis(), Projectile.Center.X, Projectile.Center.Y, 0f, 0f, ModContent.ProjectileType<MageHammerBoom>(), (int)((double)Projectile.damage * 0.25), Projectile.knockBack, Projectile.owner, 0f, 0f);
             }
             SoundEngine.PlaySound(SoundID.Item14, Projectile.position);
             for (int num621 = 0; num621 < 40; num621++)

@@ -2433,7 +2433,7 @@ namespace CalRD.CalPlayer
             {
                 Player.AddBuff(ModContent.BuffType<SandCloakCooldown>(), 1800, false); //30 seconds
                 rogueStealth -= rogueStealthMax * 0.25f;
-                Projectile.NewProjectile(Entity.GetSource_FromThis(), Player.Center, Vector2.Zero, ModContent.ProjectileType<SandCloakVeil>(), 7, 8, Player.whoAmI, 0, 0);
+                Projectile.NewProjectile(Player.GetSource_FromThis(), Player.Center, Vector2.Zero, ModContent.ProjectileType<SandCloakVeil>(), 7, 8, Player.whoAmI, 0, 0);
                 SoundEngine.PlaySound(SoundID.Item45, Player.position);
             }
             if (CalRD.SpectralVeilHotKey.JustPressed && spectralVeil && Main.myPlayer == Player.whoAmI && rogueStealth >= rogueStealthMax * 0.25f &&
@@ -2603,8 +2603,8 @@ namespace CalRD.CalPlayer
                             float randomSpeed = (float)Main.rand.Next(1, 7);
                             float randomSpeed2 = (float)Main.rand.Next(1, 7);
                             offsetAngle = startAngle + deltaAngle * (i + i * i) / 2f + 32f * i;
-                            Projectile.NewProjectile(Entity.GetSource_FromThis(), Player.Center.X, Player.Center.Y, (float)(Math.Sin(offsetAngle) * 5f), (float)(Math.Cos(offsetAngle) * 5f) + randomSpeed, ModContent.ProjectileType<BloodflareSoul>(), damage, 0f, Player.whoAmI, 0f, ai1);
-                            Projectile.NewProjectile(Entity.GetSource_FromThis(), Player.Center.X, Player.Center.Y, (float)(-Math.Sin(offsetAngle) * 5f), (float)(-Math.Cos(offsetAngle) * 5f) + randomSpeed2, ModContent.ProjectileType<BloodflareSoul>(), damage, 0f, Player.whoAmI, 0f, ai1);
+                            Projectile.NewProjectile(Player.GetSource_FromThis(), Player.Center.X, Player.Center.Y, (float)(Math.Sin(offsetAngle) * 5f), (float)(Math.Cos(offsetAngle) * 5f) + randomSpeed, ModContent.ProjectileType<BloodflareSoul>(), damage, 0f, Player.whoAmI, 0f, ai1);
+                            Projectile.NewProjectile(Player.GetSource_FromThis(), Player.Center.X, Player.Center.Y, (float)(-Math.Sin(offsetAngle) * 5f), (float)(-Math.Cos(offsetAngle) * 5f) + randomSpeed2, ModContent.ProjectileType<BloodflareSoul>(), damage, 0f, Player.whoAmI, 0f, ai1);
                         }
                     }
                 }
@@ -2691,7 +2691,7 @@ namespace CalRD.CalPlayer
 						float kBack = ForbiddenCirclet.tornadoBaseKB + Player.GetKnockback(DamageClass.Summon).Base;
 						if (Player.whoAmI == Main.myPlayer)
 						{
-							Projectile.NewProjectile(Entity.GetSource_FromThis(), Main.MouseWorld, Vector2.Zero, ModContent.ProjectileType<CircletMark>(), damage, kBack, Player.whoAmI, 0f, 0f);
+							Projectile.NewProjectile(Player.GetSource_FromThis(), Main.MouseWorld, Vector2.Zero, ModContent.ProjectileType<CircletMark>(), damage, kBack, Player.whoAmI, 0f, 0f);
 						}
 					}
 				}
@@ -2770,7 +2770,7 @@ namespace CalRD.CalPlayer
                         float angle = MathHelper.TwoPi * i / skullCount;
                         Vector2 initialVelocity = angle.ToRotationVector2().RotatedByRandom(MathHelper.ToRadians(12f)) * skullSpeed * new Vector2(0.82f, 1.5f) *
                             Main.rand.NextFloat(0.8f, 1.2f) * (i < skullCount / 2  ? 0.25f : 1f);
-                        int projectileIndex = Projectile.NewProjectile(Entity.GetSource_FromThis(), Player.Center + initialVelocity * 3f, initialVelocity, ModContent.ProjectileType<GaelSkull2>(), damage, 2f, Player.whoAmI);
+                        int projectileIndex = Projectile.NewProjectile(Player.GetSource_FromThis(), Player.Center + initialVelocity * 3f, initialVelocity, ModContent.ProjectileType<GaelSkull2>(), damage, 2f, Player.whoAmI);
                         Main.projectile[projectileIndex].tileCollide = false;
                         Main.projectile[projectileIndex].localAI[1] = (Main.projectile[projectileIndex].velocity.Y < 0f).ToInt();
                     }
@@ -3720,7 +3720,7 @@ namespace CalRD.CalPlayer
 
                 for (int i = 0; i < 10; i++)
                 {
-                    int lumenyl = Projectile.NewProjectile(Entity.GetSource_FromThis(), Player.Center.X, Player.Center.Y, Main.rand.NextFloat(-2f, 2f), Main.rand.NextFloat(-2f, 2f), ModContent.ProjectileType<AbyssalMirrorProjectile>(), (int)(55 * Player.RogueDamage()), 0, Player.whoAmI);
+                    int lumenyl = Projectile.NewProjectile(Player.GetSource_FromThis(), Player.Center.X, Player.Center.Y, Main.rand.NextFloat(-2f, 2f), Main.rand.NextFloat(-2f, 2f), ModContent.ProjectileType<AbyssalMirrorProjectile>(), (int)(55 * Player.RogueDamage()), 0, Player.whoAmI);
                     Main.projectile[lumenyl].rotation = Main.rand.NextFloat(0, 360);
                     Main.projectile[lumenyl].frame = Main.rand.Next(0, 4);
                 }
@@ -3748,7 +3748,7 @@ namespace CalRD.CalPlayer
                 }
 
                 SoundEngine.PlaySound(SoundID.Item68, Player.Center);
-                Projectile.NewProjectile(Entity.GetSource_FromThis(), Player.Center, Vector2.Zero, ModContent.ProjectileType<EclipseMirrorBurst>(), (int)(7000 * Player.RogueDamage()), 0, Player.whoAmI);
+                Projectile.NewProjectile(Player.GetSource_FromThis(), Player.Center, Vector2.Zero, ModContent.ProjectileType<EclipseMirrorBurst>(), (int)(7000 * Player.RogueDamage()), 0, Player.whoAmI);
 
                 if (Player.whoAmI == Main.myPlayer)
                 {
@@ -4216,7 +4216,7 @@ namespace CalRD.CalPlayer
                     if (Main.rand.NextBool(40))
                     {
                         int confettiGore = Main.rand.Next(276, 283);
-                        int confetti = Gore.NewGore(Entity.GetSource_FromThis(), new Vector2(hitbox.X, hitbox.Y), Player.velocity, confettiGore, 1f);
+                        int confetti = Gore.NewGore(Player.GetSource_FromThis(), new Vector2(hitbox.X, hitbox.Y), Player.velocity, confettiGore, 1f);
                         Main.gore[confetti].velocity.X *= (float)(1.0 + Main.rand.Next(-50, 51) * 0.01);
                         Main.gore[confetti].velocity.Y *= (float)(1.0 + Main.rand.Next(-50, 51) * 0.01);
                         Main.gore[confetti].scale *= (float)(1.0 + Main.rand.Next(-20, 21) * 0.01);
@@ -4291,7 +4291,7 @@ namespace CalRD.CalPlayer
                         xVel *= 1.5f;
                         xOffset *= (float)Player.direction;
                         yOffset *= Player.gravDir;
-                        Projectile.NewProjectile(Entity.GetSource_FromThis(), (float)(hitbox.X + hitbox.Width / 2) + xOffset, (float)(hitbox.Y + hitbox.Height / 2) + yOffset, (float)Player.direction * xVel, yVel * Player.gravDir, ProjectileID.Mushroom, CalamityUtils.DamageSoftCap(item.damage * 0.25 * Player.MeleeDamage(), 100), 0f, Player.whoAmI, 0f, 0f);
+                        Projectile.NewProjectile(Player.GetSource_FromThis(), (float)(hitbox.X + hitbox.Width / 2) + xOffset, (float)(hitbox.Y + hitbox.Height / 2) + yOffset, (float)Player.direction * xVel, yVel * Player.gravDir, ProjectileID.Mushroom, CalamityUtils.DamageSoftCap(item.damage * 0.25 * Player.MeleeDamage(), 100), 0f, Player.whoAmI, 0f, 0f);
                     }
                 }
                 if (aWeapon)
@@ -4370,7 +4370,7 @@ namespace CalRD.CalPlayer
 		        for (int s = 0; s < 3; s++)
 		        {
 			        Vector2 velocity = CalamityUtils.RandomVelocity(50f, 30f, 60f);
-			        Projectile.NewProjectile(Entity.GetSource_FromThis(), target.Center, velocity, ModContent.ProjectileType<UnstableSpark>(), CalamityUtils.DamageSoftCap(item.damage * 0.15, 30), 0f, Player.whoAmI);
+			        Projectile.NewProjectile(Player.GetSource_FromThis(), target.Center, velocity, ModContent.ProjectileType<UnstableSpark>(), CalamityUtils.DamageSoftCap(item.damage * 0.15, 30), 0f, Player.whoAmI);
 		        }
 	        }
 	        if (astralStarRain && hit.Crit && astralStarRainCooldown <= 0)
@@ -4395,13 +4395,13 @@ namespace CalRD.CalPlayer
 					{
 						if (Player.whoAmI == Main.myPlayer)
 						{
-							Projectile.NewProjectile(Entity.GetSource_FromThis(), target.Center, Vector2.Zero, ModContent.ProjectileType<DesertMark>(), CalamityUtils.DamageSoftCap(item.damage * Player.RangedDamage(), 50), item.knockBack, Player.whoAmI, 0f, 0f);
+							Projectile.NewProjectile(Player.GetSource_FromThis(), target.Center, Vector2.Zero, ModContent.ProjectileType<DesertMark>(), CalamityUtils.DamageSoftCap(item.damage * Player.RangedDamage(), 50), item.knockBack, Player.whoAmI, 0f, 0f);
 						}
 					}
 				}
 			}
             if (!item.CountsAsClass(DamageClass.Melee) && Player.meleeEnchant == 7)
-                Projectile.NewProjectile(Entity.GetSource_FromThis(), target.Center, target.velocity, ProjectileID.ConfettiMelee, 0, 0f, Player.whoAmI, 0f, 0f);
+                Projectile.NewProjectile(Player.GetSource_FromThis(), target.Center, target.velocity, ProjectileID.ConfettiMelee, 0, 0f, Player.whoAmI, 0f, 0f);
 
             if (omegaBlueChestplate)
                 target.AddBuff(ModContent.BuffType<CrushDepth>(), 240);
@@ -4596,7 +4596,7 @@ namespace CalRD.CalPlayer
 	            for (int s = 0; s < 3; s++)
 	            {
 		            Vector2 velocity = CalamityUtils.RandomVelocity(50f, 30f, 60f);
-		            Projectile.NewProjectile(Entity.GetSource_FromThis(), target.Center, velocity, ModContent.ProjectileType<UnstableSpark>(), CalamityUtils.DamageSoftCap(proj.damage * 0.15, 30), 0f, Player.whoAmI);
+		            Projectile.NewProjectile(Player.GetSource_FromThis(), target.Center, velocity, ModContent.ProjectileType<UnstableSpark>(), CalamityUtils.DamageSoftCap(proj.damage * 0.15, 30), 0f, Player.whoAmI);
 	            }
             }
             if (astralStarRain && hit.Crit && astralStarRainCooldown <= 0)
@@ -4619,7 +4619,7 @@ namespace CalRD.CalPlayer
 	            for (int l = 0; l < leafAmt; l++)
 	            {
 		            Vector2 velocity = CalamityUtils.RandomVelocity(100f, 70f, 100f);
-		            int FUCKYOU = Projectile.NewProjectile(Entity.GetSource_FromThis(), target.Center, velocity, ProjectileID.Leaf, CalamityUtils.DamageSoftCap(proj.damage * 0.25, 60), 0f, Player.whoAmI);
+		            int FUCKYOU = Projectile.NewProjectile(Player.GetSource_FromThis(), target.Center, velocity, ProjectileID.Leaf, CalamityUtils.DamageSoftCap(proj.damage * 0.25, 60), 0f, Player.whoAmI);
 		            Main.projectile[FUCKYOU].Calamity().forceTypeless = true;
 		            Main.projectile[FUCKYOU].netUpdate = true;
 	            }
@@ -4653,7 +4653,7 @@ namespace CalRD.CalPlayer
 	            for (int i = 0; i < 3; i++)
 	            {
 		            Vector2 velocity = CalamityUtils.RandomVelocity(100f, 70f, 100f);
-		            int fire = Projectile.NewProjectile(Entity.GetSource_FromThis(), target.Center, velocity, ProjectileID.BallofFire, CalamityUtils.DamageSoftCap(proj.damage * 0.5, 120), 0f, Player.whoAmI);
+		            int fire = Projectile.NewProjectile(Player.GetSource_FromThis(), target.Center, velocity, ProjectileID.BallofFire, CalamityUtils.DamageSoftCap(proj.damage * 0.5, 120), 0f, Player.whoAmI);
 		            Main.projectile[fire].Calamity().forceTypeless = true;
 		            Main.projectile[fire].netUpdate = true;
 	            }
@@ -4682,7 +4682,7 @@ namespace CalRD.CalPlayer
 						{
 							if (Player.whoAmI == Main.myPlayer)
 							{
-								Projectile.NewProjectile(Entity.GetSource_FromThis(), target.Center, Vector2.Zero, ModContent.ProjectileType<DesertMark>(), CalamityUtils.DamageSoftCap(proj.damage, 50), proj.knockBack, Player.whoAmI, 0f, 0f);
+								Projectile.NewProjectile(Player.GetSource_FromThis(), target.Center, Vector2.Zero, ModContent.ProjectileType<DesertMark>(), CalamityUtils.DamageSoftCap(proj.damage, 50), proj.knockBack, Player.whoAmI, 0f, 0f);
 							}
 						}
 					}
@@ -4856,14 +4856,14 @@ namespace CalRD.CalPlayer
 					{
 						if (Player.whoAmI == Main.myPlayer)
 						{
-							Projectile.NewProjectile(Entity.GetSource_FromThis(), target.Center, Vector2.Zero, ModContent.ProjectileType<DesertMark>(), CalamityUtils.DamageSoftCap(item.damage * Player.RangedDamage(), 50), item.knockBack, Player.whoAmI, 0f, 0f);
+							Projectile.NewProjectile(Player.GetSource_FromThis(), target.Center, Vector2.Zero, ModContent.ProjectileType<DesertMark>(), CalamityUtils.DamageSoftCap(item.damage * Player.RangedDamage(), 50), item.knockBack, Player.whoAmI, 0f, 0f);
 						}
 					}
 				}
 			}
 
             if (!item.CountsAsClass(DamageClass.Melee) && Player.meleeEnchant == 7)
-                Projectile.NewProjectile(Entity.GetSource_FromThis(), target.Center, target.velocity, ProjectileID.ConfettiMelee, 0, 0f, Player.whoAmI, 0f, 0f);
+                Projectile.NewProjectile(Player.GetSource_FromThis(), target.Center, target.velocity, ProjectileID.ConfettiMelee, 0, 0f, Player.whoAmI, 0f, 0f);
 
             if (omegaBlueChestplate)
                 target.AddBuff(ModContent.BuffType<CrushDepth>(), 240);
@@ -5032,7 +5032,7 @@ namespace CalRD.CalPlayer
 						{
 							if (Player.whoAmI == Main.myPlayer)
 							{
-								Projectile.NewProjectile(Entity.GetSource_FromThis(), target.Center, Vector2.Zero, ModContent.ProjectileType<DesertMark>(), CalamityUtils.DamageSoftCap(proj.damage, 50), proj.knockBack, Player.whoAmI, 0f, 0f);
+								Projectile.NewProjectile(Player.GetSource_FromThis(), target.Center, Vector2.Zero, ModContent.ProjectileType<DesertMark>(), CalamityUtils.DamageSoftCap(proj.damage, 50), proj.knockBack, Player.whoAmI, 0f, 0f);
 							}
 						}
 					}
@@ -5295,7 +5295,7 @@ namespace CalRD.CalPlayer
                     {
                         if (Player.ownedProjectileCounts[ModContent.ProjectileType<ChaosGeyser>()] < 3)
                         {
-                            Projectile.NewProjectile(Entity.GetSource_FromThis(), target.Center, Vector2.Zero, ModContent.ProjectileType<ChaosGeyser>(), CalamityUtils.DamageSoftCap((double)modifiers.SourceDamage.Additive * 0.15, 45), 2f, Player.whoAmI, 0f, 0f);
+                            Projectile.NewProjectile(Player.GetSource_FromThis(), target.Center, Vector2.Zero, ModContent.ProjectileType<ChaosGeyser>(), CalamityUtils.DamageSoftCap((double)modifiers.SourceDamage.Additive * 0.15, 45), 2f, Player.whoAmI, 0f, 0f);
                         }
                     }
 				}
@@ -5675,7 +5675,7 @@ namespace CalRD.CalPlayer
                     for (int s = 0; s < 3; s++)
                     {
 						Vector2 velocity = CalamityUtils.RandomVelocity(50f, 30f, 60f);
-                        int spark = Projectile.NewProjectile(Entity.GetSource_FromThis(), target.Center, velocity, ModContent.ProjectileType<Spark>(), CalamityUtils.DamageSoftCap(proj.damage * 0.1, 30), 0f, Player.whoAmI);
+                        int spark = Projectile.NewProjectile(Player.GetSource_FromThis(), target.Center, velocity, ModContent.ProjectileType<Spark>(), CalamityUtils.DamageSoftCap(proj.damage * 0.1, 30), 0f, Player.whoAmI);
                         Main.projectile[spark].Calamity().forceRogue = true;
                         Main.projectile[spark].localNPCHitCooldown = -1;
                     }
@@ -7063,7 +7063,7 @@ namespace CalRD.CalPlayer
                     num79 *= num80;
                     float speedX4 = num78 + (float)Main.rand.Next(-30, 31) * 0.02f;
                     float speedY5 = num79 + (float)Main.rand.Next(-30, 31) * 0.02f;
-                    int p = Projectile.NewProjectile(Entity.GetSource_FromThis(), vector2.X, vector2.Y, speedX4, speedY5, type, CalamityUtils.DamageSoftCap(damage * 0.15, 75), item.knockBack * 0.5f, Player.whoAmI);
+                    int p = Projectile.NewProjectile(Player.GetSource_FromThis(), vector2.X, vector2.Y, speedX4, speedY5, type, CalamityUtils.DamageSoftCap(damage * 0.15, 75), item.knockBack * 0.5f, Player.whoAmI);
                     Main.projectile[p].Calamity().forceRogue = true; //in case melee/rogue variants bug out
 					if (item.type == ModContent.ItemType<FinalDawn>())
 					{
@@ -7082,7 +7082,7 @@ namespace CalRD.CalPlayer
                             velocity = velocity.RotatedBy(angleStep * i);
                             int knifeCol = Main.rand.Next(0, 2);
 
-                            Projectile.NewProjectile(Entity.GetSource_FromThis(), Player.Center, velocity, ModContent.ProjectileType<VeneratedKnife>(), knifeDamage, 0f, Player.whoAmI, knifeCol, 0);
+                            Projectile.NewProjectile(Player.GetSource_FromThis(), Player.Center, velocity, ModContent.ProjectileType<VeneratedKnife>(), knifeDamage, 0f, Player.whoAmI, knifeCol, 0);
                         }
                     }
                 }
@@ -7580,7 +7580,7 @@ namespace CalRD.CalPlayer
 						}
                     }
 					//Spawn the harmless brain images that are actually projectiles
-                    Projectile.NewProjectile(Entity.GetSource_FromThis(), Player.Center.X + (float)Main.rand.Next(-40, 40), Player.Center.Y - (float)Main.rand.Next(20, 60), Player.velocity.X * 0.3f, Player.velocity.Y * 0.3f, ProjectileID.BrainOfConfusion, 0, 0f, Player.whoAmI, 0f, 0f);
+                    Projectile.NewProjectile(Player.GetSource_FromThis(), Player.Center.X + (float)Main.rand.Next(-40, 40), Player.Center.Y - (float)Main.rand.Next(20, 60), Player.velocity.X * 0.3f, Player.velocity.Y * 0.3f, ProjectileID.BrainOfConfusion, 0, 0f, Player.whoAmI, 0f, 0f);
                 }
                 if (polarisBoost)
                 {
@@ -7695,7 +7695,7 @@ namespace CalRD.CalPlayer
                     if (aBulwarkRare)
                     {
                         SoundEngine.PlaySound(SoundID.Item74, Player.position);
-                        Projectile.NewProjectile(Entity.GetSource_FromThis(), Player.Center.X, Player.Center.Y, 0f, 0f, ModContent.ProjectileType<GodSlayerBlaze>(), (int)(25 * Player.AverageDamage()), 5f, Player.whoAmI, 0f, 1f);
+                        Projectile.NewProjectile(Player.GetSource_FromThis(), Player.Center.X, Player.Center.Y, 0f, 0f, ModContent.ProjectileType<GodSlayerBlaze>(), (int)(25 * Player.AverageDamage()), 5f, Player.whoAmI, 0f, 1f);
                     }
                     int starAmt = aBulwarkRare ? 12 : 5;
                     for (int n = 0; n < starAmt; n++)
@@ -7719,7 +7719,7 @@ namespace CalRD.CalPlayer
 						++num;
 					for (int index = 0; index < num; ++index)
 					{
-						int bee = Projectile.NewProjectile(Entity.GetSource_FromThis(), player.position.X, player.position.Y, (float) Main.rand.Next(-35, 36) * 0.02f, (float) Main.rand.Next(-35, 36) * 0.02f, player.beeType(), player.beeDamage(7), player.beeKB(0f), Main.myPlayer, 0f, 0f);
+						int bee = Projectile.NewProjectile(Player.GetSource_FromThis(), player.position.X, player.position.Y, (float) Main.rand.Next(-35, 36) * 0.02f, (float) Main.rand.Next(-35, 36) * 0.02f, player.beeType(), player.beeDamage(7), player.beeKB(0f), Main.myPlayer, 0f, 0f);
                         Main.projectile[bee].usesLocalNPCImmunity = true;
                         Main.projectile[bee].localNPCHitCooldown = 5;
 					}*/
@@ -7739,7 +7739,7 @@ namespace CalRD.CalPlayer
                         ++num;
                     for (int index = 0; index < num; ++index)
                     {
-                        int bee = Projectile.NewProjectile(Entity.GetSource_FromThis(), Player.position.X, Player.position.Y, (float) Main.rand.Next(-35, 36) * 0.02f, (float) Main.rand.Next(-35, 36) * 0.02f, Main.rand.NextBool(4) ? ModContent.ProjectileType<PlaguenadeBee>() : Player.beeType(), Player.beeDamage(7), Player.beeKB(0f), Main.myPlayer, 0f, 0f);
+                        int bee = Projectile.NewProjectile(Player.GetSource_FromThis(), Player.position.X, Player.position.Y, (float) Main.rand.Next(-35, 36) * 0.02f, (float) Main.rand.Next(-35, 36) * 0.02f, Main.rand.NextBool(4) ? ModContent.ProjectileType<PlaguenadeBee>() : Player.beeType(), Player.beeDamage(7), Player.beeKB(0f), Main.myPlayer, 0f, 0f);
                         Main.projectile[bee].usesLocalNPCImmunity = true;
                         Main.projectile[bee].localNPCHitCooldown = 5;
                     }
@@ -7787,8 +7787,8 @@ namespace CalRD.CalPlayer
                         for (int i = 0; i < 4; i++)
                         {
                             offsetAngle = startAngle + deltaAngle * (i + i * i) / 2f + 32f * i;
-                            int spark1 = Projectile.NewProjectile(Entity.GetSource_FromThis(), Player.Center.X, Player.Center.Y, (float)(Math.Sin(offsetAngle) * 5f), (float)(Math.Cos(offsetAngle) * 5f), ModContent.ProjectileType<Spark>(), (int)(sDamage * Player.AverageDamage()), 1.25f, Player.whoAmI, 0f, 0f);
-                            int spark2 = Projectile.NewProjectile(Entity.GetSource_FromThis(), Player.Center.X, Player.Center.Y, (float)(-Math.Sin(offsetAngle) * 5f), (float)(-Math.Cos(offsetAngle) * 5f), ModContent.ProjectileType<Spark>(), (int)(sDamage * Player.AverageDamage()), 1.25f, Player.whoAmI, 0f, 0f);
+                            int spark1 = Projectile.NewProjectile(Player.GetSource_FromThis(), Player.Center.X, Player.Center.Y, (float)(Math.Sin(offsetAngle) * 5f), (float)(Math.Cos(offsetAngle) * 5f), ModContent.ProjectileType<Spark>(), (int)(sDamage * Player.AverageDamage()), 1.25f, Player.whoAmI, 0f, 0f);
+                            int spark2 = Projectile.NewProjectile(Player.GetSource_FromThis(), Player.Center.X, Player.Center.Y, (float)(-Math.Sin(offsetAngle) * 5f), (float)(-Math.Cos(offsetAngle) * 5f), ModContent.ProjectileType<Spark>(), (int)(sDamage * Player.AverageDamage()), 1.25f, Player.whoAmI, 0f, 0f);
                             Main.projectile[spark1].timeLeft = 120;
                             Main.projectile[spark2].timeLeft = 120;
                             Main.projectile[spark1].Calamity().forceTypeless = true;
@@ -7806,7 +7806,7 @@ namespace CalRD.CalPlayer
                     for (int i = 0; i < 5; i++)
                     {
                         SoundEngine.PlaySound(SoundID.Item61, new Vector2(Main.player[Main.myPlayer].position.X, Main.player[Main.myPlayer].position.Y));
-                        Projectile.NewProjectile(Entity.GetSource_FromThis(), Player.Center.X, Player.Center.Y, Main.rand.NextFloat(-3f, 3f), Main.rand.NextFloat(-0f, -4f), ModContent.ProjectileType<InkBombProjectile>(), 0, 0, Player.whoAmI);
+                        Projectile.NewProjectile(Player.GetSource_FromThis(), Player.Center.X, Player.Center.Y, Main.rand.NextFloat(-3f, 3f), Main.rand.NextFloat(-0f, -4f), ModContent.ProjectileType<InkBombProjectile>(), 0, 0, Player.whoAmI);
                     }
                 }
             }
@@ -7820,9 +7820,9 @@ namespace CalRD.CalPlayer
                         Dust.NewDust(Player.Center, 1, 1, 244, BCDSpeed.X, BCDSpeed.Y, 0, default, 1.1f);
                     }
                     SoundEngine.PlaySound(SoundID.Item14, Player.Center);
-                    int blazingSun = Projectile.NewProjectile(Entity.GetSource_FromThis(), Player.Center, Vector2.Zero, ModContent.ProjectileType<BlazingSun>(), (int)(1690 * Player.AverageDamage()), 0f, Player.whoAmI, 0f, 0f);
+                    int blazingSun = Projectile.NewProjectile(Player.GetSource_FromThis(), Player.Center, Vector2.Zero, ModContent.ProjectileType<BlazingSun>(), (int)(1690 * Player.AverageDamage()), 0f, Player.whoAmI, 0f, 0f);
                     Main.projectile[blazingSun].Center = Player.Center;
-                    int blazingSun2 = Projectile.NewProjectile(Entity.GetSource_FromThis(), Player.Center, Vector2.Zero, ModContent.ProjectileType<BlazingSun2>(), 0, 0f, Player.whoAmI, 0f, 0f);
+                    int blazingSun2 = Projectile.NewProjectile(Player.GetSource_FromThis(), Player.Center, Vector2.Zero, ModContent.ProjectileType<BlazingSun2>(), 0, 0f, Player.whoAmI, 0f, 0f);
                     Main.projectile[blazingSun2].Center = Player.Center;
                 }
             }
@@ -7834,7 +7834,7 @@ namespace CalRD.CalPlayer
                     int eDamage = (int)(100 * Player.AverageDamage());
                     if (Player.whoAmI == Main.myPlayer)
                     {
-                        Projectile.NewProjectile(Entity.GetSource_FromThis(), Player.Center, Vector2.Zero, ModContent.ProjectileType<ChaosBlaze>(), eDamage, 1f, Player.whoAmI, 0f, 0f);
+                        Projectile.NewProjectile(Player.GetSource_FromThis(), Player.Center, Vector2.Zero, ModContent.ProjectileType<ChaosBlaze>(), eDamage, 1f, Player.whoAmI, 0f, 0f);
                     }
                 }
             }
@@ -7855,8 +7855,8 @@ namespace CalRD.CalPlayer
                             float randomSpeed = (float)Main.rand.Next(1, 7);
                             float randomSpeed2 = (float)Main.rand.Next(1, 7);
                             offsetAngle = startAngle + deltaAngle * (i + i * i) / 2f + 32f * i;
-                            int shard = Projectile.NewProjectile(Entity.GetSource_FromThis(), Player.Center.X, Player.Center.Y, (float)(Math.Sin(offsetAngle) * 5f), (float)(Math.Cos(offsetAngle) * 5f) + randomSpeed, ProjectileID.CrystalShard, sDamage, 1f, Player.whoAmI, 0f, 0f);
-                            int shard2 = Projectile.NewProjectile(Entity.GetSource_FromThis(), Player.Center.X, Player.Center.Y, (float)(-Math.Sin(offsetAngle) * 5f), (float)(-Math.Cos(offsetAngle) * 5f) + randomSpeed2, ProjectileID.CrystalShard, sDamage, 1f, Player.whoAmI, 0f, 0f);
+                            int shard = Projectile.NewProjectile(Player.GetSource_FromThis(), Player.Center.X, Player.Center.Y, (float)(Math.Sin(offsetAngle) * 5f), (float)(Math.Cos(offsetAngle) * 5f) + randomSpeed, ProjectileID.CrystalShard, sDamage, 1f, Player.whoAmI, 0f, 0f);
+                            int shard2 = Projectile.NewProjectile(Player.GetSource_FromThis(), Player.Center.X, Player.Center.Y, (float)(-Math.Sin(offsetAngle) * 5f), (float)(-Math.Cos(offsetAngle) * 5f) + randomSpeed2, ProjectileID.CrystalShard, sDamage, 1f, Player.whoAmI, 0f, 0f);
                             Main.projectile[shard].Calamity().forceTypeless = true;
                             Main.projectile[shard2].Calamity().forceTypeless = true;
                         }
@@ -7904,8 +7904,8 @@ namespace CalRD.CalPlayer
                         for (int i = 0; i < 4; i++)
                         {
                             offsetAngle = startAngle + deltaAngle * (i + i * i) / 2f + 32f * i;
-                            Projectile.NewProjectile(Entity.GetSource_FromThis(), Player.Center.X, Player.Center.Y, (float)(Math.Sin(offsetAngle) * 5f), (float)(Math.Cos(offsetAngle) * 5f), ModContent.ProjectileType<GodKiller>(), (int)(900 * Player.MeleeDamage()), 5f, Player.whoAmI, 0f, 0f);
-                            Projectile.NewProjectile(Entity.GetSource_FromThis(), Player.Center.X, Player.Center.Y, (float)(-Math.Sin(offsetAngle) * 5f), (float)(-Math.Cos(offsetAngle) * 5f), ModContent.ProjectileType<GodKiller>(), (int)(900 * Player.MeleeDamage()), 5f, Player.whoAmI, 0f, 0f);
+                            Projectile.NewProjectile(Player.GetSource_FromThis(), Player.Center.X, Player.Center.Y, (float)(Math.Sin(offsetAngle) * 5f), (float)(Math.Cos(offsetAngle) * 5f), ModContent.ProjectileType<GodKiller>(), (int)(900 * Player.MeleeDamage()), 5f, Player.whoAmI, 0f, 0f);
+                            Projectile.NewProjectile(Player.GetSource_FromThis(), Player.Center.X, Player.Center.Y, (float)(-Math.Sin(offsetAngle) * 5f), (float)(-Math.Cos(offsetAngle) * 5f), ModContent.ProjectileType<GodKiller>(), (int)(900 * Player.MeleeDamage()), 5f, Player.whoAmI, 0f, 0f);
                         }
                     }
                 }
@@ -7917,7 +7917,7 @@ namespace CalRD.CalPlayer
                     SoundEngine.PlaySound(SoundID.Item74, Player.position);
                     if (Player.whoAmI == Main.myPlayer)
                     {
-                        Projectile.NewProjectile(Entity.GetSource_FromThis(), Player.Center, Vector2.Zero, ModContent.ProjectileType<GodSlayerBlaze>(), (int)(1200 * Player.MagicDamage()), 1f, Player.whoAmI, 0f, 0f);
+                        Projectile.NewProjectile(Player.GetSource_FromThis(), Player.Center, Vector2.Zero, ModContent.ProjectileType<GodSlayerBlaze>(), (int)(1200 * Player.MagicDamage()), 1f, Player.whoAmI, 0f, 0f);
                     }
                 }
             }
@@ -8205,8 +8205,8 @@ namespace CalRD.CalPlayer
                             if (Player.whoAmI == Main.myPlayer)
                             {
                                 Player.ApplyDamageToNPC(npc, (int)num, num2, direction, crit);
-                                Projectile.NewProjectile(Entity.GetSource_FromThis(), Player.Center.X, Player.Center.Y, 0f, 0f, ModContent.ProjectileType<HolyExplosionSupreme>(), (int)(300 * Player.AverageDamage()), 20f, Main.myPlayer, 0f, 0f);
-                                Projectile.NewProjectile(Entity.GetSource_FromThis(), Player.Center.X, Player.Center.Y, 0f, 0f, ModContent.ProjectileType<HolyEruption>(), (int)(200 * Player.AverageDamage()), 5f, Main.myPlayer, 0f, 0f);
+                                Projectile.NewProjectile(Player.GetSource_FromThis(), Player.Center.X, Player.Center.Y, 0f, 0f, ModContent.ProjectileType<HolyExplosionSupreme>(), (int)(300 * Player.AverageDamage()), 20f, Main.myPlayer, 0f, 0f);
+                                Projectile.NewProjectile(Player.GetSource_FromThis(), Player.Center.X, Player.Center.Y, 0f, 0f, ModContent.ProjectileType<HolyEruption>(), (int)(200 * Player.AverageDamage()), 5f, Main.myPlayer, 0f, 0f);
                             }
 							if (npc.immune[Player.whoAmI] < 6)
 								npc.immune[Player.whoAmI] = 6;
@@ -8261,8 +8261,8 @@ namespace CalRD.CalPlayer
                             if (Player.whoAmI == Main.myPlayer)
                             {
                                 Player.ApplyDamageToNPC(npc, (int)num, num2, direction, crit);
-                                Projectile.NewProjectile(Entity.GetSource_FromThis(), Player.Center.X, Player.Center.Y, 0f, 0f, ModContent.ProjectileType<HolyExplosionSupreme>(), (int)(210 * Player.AverageDamage()), 15f, Main.myPlayer, 0f, 0f);
-                                Projectile.NewProjectile(Entity.GetSource_FromThis(), Player.Center.X, Player.Center.Y, 0f, 0f, ModContent.ProjectileType<HolyEruption>(), (int)(140 * Player.AverageDamage()), 5f, Main.myPlayer, 0f, 0f);
+                                Projectile.NewProjectile(Player.GetSource_FromThis(), Player.Center.X, Player.Center.Y, 0f, 0f, ModContent.ProjectileType<HolyExplosionSupreme>(), (int)(210 * Player.AverageDamage()), 15f, Main.myPlayer, 0f, 0f);
+                                Projectile.NewProjectile(Player.GetSource_FromThis(), Player.Center.X, Player.Center.Y, 0f, 0f, ModContent.ProjectileType<HolyEruption>(), (int)(140 * Player.AverageDamage()), 5f, Main.myPlayer, 0f, 0f);
                             }
 							if (npc.immune[Player.whoAmI] < 6)
 								npc.immune[Player.whoAmI] = 6;
@@ -8316,7 +8316,7 @@ namespace CalRD.CalPlayer
                             if (Player.whoAmI == Main.myPlayer)
                             {
                                 Player.ApplyDamageToNPC(npc, (int)num, num2, direction, crit);
-                                Projectile.NewProjectile(Entity.GetSource_FromThis(), Player.Center.X, Player.Center.Y, 0f, 0f, ModContent.ProjectileType<HolyExplosion>(), (int)(60 * Player.AverageDamage()), 15f, Main.myPlayer, 0f, 0f);
+                                Projectile.NewProjectile(Player.GetSource_FromThis(), Player.Center.X, Player.Center.Y, 0f, 0f, ModContent.ProjectileType<HolyExplosion>(), (int)(60 * Player.AverageDamage()), 15f, Main.myPlayer, 0f, 0f);
                             }
 							if (npc.immune[Player.whoAmI] < 6)
 								npc.immune[Player.whoAmI] = 6;
@@ -8534,7 +8534,7 @@ namespace CalRD.CalPlayer
                     num7 = 14f; //14
 					if (statisTimer % 5 == 0)
 					{
-						int scythe = Projectile.NewProjectile(Entity.GetSource_FromThis(), Player.Center, Vector2.Zero, ModContent.ProjectileType<CosmicScythe>(), (int)(500 * Player.AverageDamage()), 5f, Player.whoAmI);
+						int scythe = Projectile.NewProjectile(Player.GetSource_FromThis(), Player.Center, Vector2.Zero, ModContent.ProjectileType<CosmicScythe>(), (int)(500 * Player.AverageDamage()), 5f, Player.whoAmI);
 						Main.projectile[scythe].Calamity().forceTypeless = true;
 						Main.projectile[scythe].usesIDStaticNPCImmunity = true;
 						Main.projectile[scythe].idStaticNPCHitCooldown = 10;
@@ -10244,12 +10244,12 @@ namespace CalRD.CalPlayer
                         {
                             if (final)
                             {
-                                int prof = Projectile.NewProjectile(Entity.GetSource_FromThis(), Player.Center.X, Player.Center.Y, 0f, -5f, ProjectileID.RocketFireworkRed + Main.rand.Next(4),
+                                int prof = Projectile.NewProjectile(Player.GetSource_FromThis(), Player.Center.X, Player.Center.Y, 0f, -5f, ProjectileID.RocketFireworkRed + Main.rand.Next(4),
                                     0, 0f, Main.myPlayer, 0f, 1f);
                             }
                             else
                             {
-                                int prof = Projectile.NewProjectile(Entity.GetSource_FromThis(), Player.Center.X, Player.Center.Y, 0f, -5f, ProjectileID.RocketFireworksBoxRed + Main.rand.Next(4),
+                                int prof = Projectile.NewProjectile(Player.GetSource_FromThis(), Player.Center.X, Player.Center.Y, 0f, -5f, ProjectileID.RocketFireworksBoxRed + Main.rand.Next(4),
                                     0, 0f, Main.myPlayer, 0f, 0f);
                             }
                             Main.NewText(Language.GetTextValue(key), messageColor);
@@ -10267,12 +10267,12 @@ namespace CalRD.CalPlayer
                         {
                             if (final)
                             {
-                                int prof = Projectile.NewProjectile(Entity.GetSource_FromThis(), Player.Center.X, Player.Center.Y, 0f, -5f, ProjectileID.RocketFireworkRed + Main.rand.Next(4),
+                                int prof = Projectile.NewProjectile(Player.GetSource_FromThis(), Player.Center.X, Player.Center.Y, 0f, -5f, ProjectileID.RocketFireworkRed + Main.rand.Next(4),
                                     0, 0f, Main.myPlayer, 0f, 1f);
                             }
                             else
                             {
-                                int prof = Projectile.NewProjectile(Entity.GetSource_FromThis(), Player.Center.X, Player.Center.Y, 0f, -5f, ProjectileID.RocketFireworksBoxRed + Main.rand.Next(4),
+                                int prof = Projectile.NewProjectile(Player.GetSource_FromThis(), Player.Center.X, Player.Center.Y, 0f, -5f, ProjectileID.RocketFireworksBoxRed + Main.rand.Next(4),
                                     0, 0f, Main.myPlayer, 0f, 0f);
                             }
                             Main.NewText(Language.GetTextValue(key), messageColor);
@@ -10290,12 +10290,12 @@ namespace CalRD.CalPlayer
                         {
                             if (final)
                             {
-                                int prof = Projectile.NewProjectile(Entity.GetSource_FromThis(), Player.Center.X, Player.Center.Y, 0f, -5f, ProjectileID.RocketFireworkRed + Main.rand.Next(4),
+                                int prof = Projectile.NewProjectile(Player.GetSource_FromThis(), Player.Center.X, Player.Center.Y, 0f, -5f, ProjectileID.RocketFireworkRed + Main.rand.Next(4),
                                     0, 0f, Main.myPlayer, 0f, 1f);
                             }
                             else
                             {
-                                int prof = Projectile.NewProjectile(Entity.GetSource_FromThis(), Player.Center.X, Player.Center.Y, 0f, -5f, ProjectileID.RocketFireworksBoxRed + Main.rand.Next(4),
+                                int prof = Projectile.NewProjectile(Player.GetSource_FromThis(), Player.Center.X, Player.Center.Y, 0f, -5f, ProjectileID.RocketFireworksBoxRed + Main.rand.Next(4),
                                     0, 0f, Main.myPlayer, 0f, 0f);
                             }
                             Main.NewText(Language.GetTextValue(key), messageColor);
@@ -10313,12 +10313,12 @@ namespace CalRD.CalPlayer
                         {
                             if (final)
                             {
-                                int prof = Projectile.NewProjectile(Entity.GetSource_FromThis(), Player.Center.X, Player.Center.Y, 0f, -5f, ProjectileID.RocketFireworkRed + Main.rand.Next(4),
+                                int prof = Projectile.NewProjectile(Player.GetSource_FromThis(), Player.Center.X, Player.Center.Y, 0f, -5f, ProjectileID.RocketFireworkRed + Main.rand.Next(4),
                                     0, 0f, Main.myPlayer, 0f, 1f);
                             }
                             else
                             {
-                                int prof = Projectile.NewProjectile(Entity.GetSource_FromThis(), Player.Center.X, Player.Center.Y, 0f, -5f, ProjectileID.RocketFireworksBoxRed + Main.rand.Next(4),
+                                int prof = Projectile.NewProjectile(Player.GetSource_FromThis(), Player.Center.X, Player.Center.Y, 0f, -5f, ProjectileID.RocketFireworksBoxRed + Main.rand.Next(4),
                                     0, 0f, Main.myPlayer, 0f, 0f);
                             }
                             Main.NewText(Language.GetTextValue(key), messageColor);
@@ -10336,12 +10336,12 @@ namespace CalRD.CalPlayer
                         {
                             if (final)
                             {
-                                int prof = Projectile.NewProjectile(Entity.GetSource_FromThis(), Player.Center.X, Player.Center.Y, 0f, -5f, ProjectileID.RocketFireworkRed + Main.rand.Next(4),
+                                int prof = Projectile.NewProjectile(Player.GetSource_FromThis(), Player.Center.X, Player.Center.Y, 0f, -5f, ProjectileID.RocketFireworkRed + Main.rand.Next(4),
                                     0, 0f, Main.myPlayer, 0f, 1f);
                             }
                             else
                             {
-                                int prof = Projectile.NewProjectile(Entity.GetSource_FromThis(), Player.Center.X, Player.Center.Y, 0f, -5f, ProjectileID.RocketFireworksBoxRed + Main.rand.Next(4),
+                                int prof = Projectile.NewProjectile(Player.GetSource_FromThis(), Player.Center.X, Player.Center.Y, 0f, -5f, ProjectileID.RocketFireworksBoxRed + Main.rand.Next(4),
                                     0, 0f, Main.myPlayer, 0f, 0f);
                             }
                             Main.NewText(Language.GetTextValue(key), messageColor);

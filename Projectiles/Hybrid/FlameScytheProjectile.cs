@@ -41,7 +41,7 @@ namespace CalRD.Projectiles.Hybrid
             Vector2 goreVec = new Vector2(Projectile.position.X + (float)(Projectile.width / 2) + Projectile.velocity.X, Projectile.position.Y + (float)(Projectile.height / 2) + Projectile.velocity.Y);
 			if (Main.rand.NextBool(8))
 			{
-				int smoke = Gore.NewGore(Entity.GetSource_FromThis(), goreVec, default, Main.rand.Next(375, 378), 0.75f);
+				int smoke = Gore.NewGore(Projectile.GetSource_FromThis(), goreVec, default, Main.rand.Next(375, 378), 0.75f);
 				Main.gore[smoke].behindTiles = true;
 			}
         }
@@ -59,7 +59,7 @@ namespace CalRD.Projectiles.Hybrid
             target.AddBuff(BuffID.OnFire, 300);
             if (Projectile.owner == Main.myPlayer)
             {
-                int proj = Projectile.NewProjectile(Entity.GetSource_FromThis(), Projectile.Center.X, Projectile.Center.Y, 0f, 0f, ModContent.ProjectileType<FuckYou>(), Projectile.damage, Projectile.knockBack, Projectile.owner, 0f, 0.85f + Main.rand.NextFloat() * 1.15f);
+                int proj = Projectile.NewProjectile(Projectile.GetSource_FromThis(), Projectile.Center.X, Projectile.Center.Y, 0f, 0f, ModContent.ProjectileType<FuckYou>(), Projectile.damage, Projectile.knockBack, Projectile.owner, 0f, 0.85f + Main.rand.NextFloat() * 1.15f);
 				if (Projectile.CountsAsClass(DamageClass.Melee))
 					Main.projectile[proj].Calamity().forceMelee = true;
 				else
@@ -72,7 +72,7 @@ namespace CalRD.Projectiles.Hybrid
             target.AddBuff(BuffID.OnFire, 300);
             if (Projectile.owner == Main.myPlayer)
             {
-                int proj = Projectile.NewProjectile(Entity.GetSource_FromThis(), Projectile.Center.X, Projectile.Center.Y, 0f, 0f, ModContent.ProjectileType<FuckYou>(), Projectile.damage, Projectile.knockBack, Projectile.owner, 0f, 0.85f + Main.rand.NextFloat() * 1.15f);
+                int proj = Projectile.NewProjectile(Projectile.GetSource_FromThis(), Projectile.Center.X, Projectile.Center.Y, 0f, 0f, ModContent.ProjectileType<FuckYou>(), Projectile.damage, Projectile.knockBack, Projectile.owner, 0f, 0.85f + Main.rand.NextFloat() * 1.15f);
 				if (Projectile.CountsAsClass(DamageClass.Melee))
 					Main.projectile[proj].Calamity().forceMelee = true;
 				else

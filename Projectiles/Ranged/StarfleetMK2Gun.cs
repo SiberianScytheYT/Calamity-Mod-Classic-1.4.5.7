@@ -108,7 +108,7 @@ namespace CalRD.Projectiles.Ranged
 							ModContent.ProjectileType<FallenStarProj>(),
 							ProjectileID.Starfury
 						});
-                        int star = Projectile.NewProjectile(Entity.GetSource_FromThis(), position, speed, type, damage, Projectile.knockBack, Projectile.owner);
+                        int star = Projectile.NewProjectile(Projectile.GetSource_FromThis(), position, speed, type, damage, Projectile.knockBack, Projectile.owner);
                         Main.projectile[star].penetrate = 1;
                         Main.projectile[star].timeLeft = 300;
                         Main.projectile[star].Calamity().forceRanged = true;

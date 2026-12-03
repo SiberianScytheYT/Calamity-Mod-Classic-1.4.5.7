@@ -86,11 +86,11 @@ namespace CalRD.Projectiles.Ranged
                     float offsetAngle = Main.rand.NextFloat(0.2f, 0.5f) * Main.rand.NextBool(2).ToDirectionInt();
                     Vector2 sparkVelocity = Projectile.DirectionTo(Main.MouseWorld).RotatedByRandom(0.5f) * 13f;
                     sparkVelocity = sparkVelocity.RotatedBy(offsetAngle);
-                    Projectile.NewProjectile(Entity.GetSource_FromThis(), shotPosition, sparkVelocity, ModContent.ProjectileType<UltimaSpark>(), damage / 3, Projectile.knockBack, Projectile.owner);
+                    Projectile.NewProjectile(Projectile.GetSource_FromThis(), shotPosition, sparkVelocity, ModContent.ProjectileType<UltimaSpark>(), damage / 3, Projectile.knockBack, Projectile.owner);
                 }
                 knockBack = player.GetWeaponKnockback(player.ActiveItem(), Projectile.knockBack);
 
-                Projectile.NewProjectile(Entity.GetSource_FromThis(), shotPosition, shotVelocity, type, damage, Projectile.knockBack, Projectile.owner);
+                Projectile.NewProjectile(Projectile.GetSource_FromThis(), shotPosition, shotVelocity, type, damage, Projectile.knockBack, Projectile.owner);
                 Projectile.netUpdate = true;
             }
         }

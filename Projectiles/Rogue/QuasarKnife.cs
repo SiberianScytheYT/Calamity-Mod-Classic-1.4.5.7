@@ -81,7 +81,7 @@ namespace CalRD.Projectiles.Rogue
                         }
                         speed.Normalize();
                         speed *= (float)Main.rand.Next(30, 61) * 0.1f * 2.5f;
-                        int knife = Projectile.NewProjectile(Entity.GetSource_FromThis(), Projectile.Center.X, Projectile.Center.Y, speed.X, speed.Y, ModContent.ProjectileType<Quasar2>(), Projectile.damage, Projectile.knockBack, Projectile.owner, 0f, 0f);
+                        int knife = Projectile.NewProjectile(Projectile.GetSource_FromThis(), Projectile.Center.X, Projectile.Center.Y, speed.X, speed.Y, ModContent.ProjectileType<Quasar2>(), Projectile.damage, Projectile.knockBack, Projectile.owner, 0f, 0f);
 						Main.projectile[knife].Calamity().stealthStrike = Projectile.Calamity().stealthStrike;
 						if (Projectile.Calamity().stealthStrike)
 						{
@@ -89,7 +89,7 @@ namespace CalRD.Projectiles.Rogue
 						}
                     }
                     SoundEngine.PlaySound(SoundID.Item14, Projectile.position);
-                    Projectile.NewProjectile(Entity.GetSource_FromThis(), Projectile.Center.X, Projectile.Center.Y, 0f, 0f, ModContent.ProjectileType<RadiantExplosion>(), Projectile.damage, Projectile.knockBack, Projectile.owner, 0f, 0f);
+                    Projectile.NewProjectile(Projectile.GetSource_FromThis(), Projectile.Center.X, Projectile.Center.Y, 0f, 0f, ModContent.ProjectileType<RadiantExplosion>(), Projectile.damage, Projectile.knockBack, Projectile.owner, 0f, 0f);
                     Projectile.active = false;
                 }
             }

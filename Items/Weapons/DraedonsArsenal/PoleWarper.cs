@@ -52,8 +52,8 @@ namespace CalRD.Items.Weapons.DraedonsArsenal
 
 		public override bool Shoot(Player player, EntitySource_ItemUse_WithAmmo source, Vector2 position, Vector2 velocity, int type, int damage, float knockback)
 		{
-			Projectile north = Projectile.NewProjectileDirect(Entity.GetSource_FromThis(), Main.MouseWorld + Vector2.UnitY * 30f, Vector2.Zero, type, damage, Item.knockBack, player.whoAmI);
-			Projectile south = Projectile.NewProjectileDirect(Entity.GetSource_FromThis(), Main.MouseWorld - Vector2.UnitY * 30f, Vector2.Zero, type, damage, Item.knockBack, player.whoAmI);
+			Projectile north = Projectile.NewProjectileDirect(source, Main.MouseWorld + Vector2.UnitY * 30f, Vector2.Zero, type, damage, Item.knockBack, player.whoAmI);
+			Projectile south = Projectile.NewProjectileDirect(source, Main.MouseWorld - Vector2.UnitY * 30f, Vector2.Zero, type, damage, Item.knockBack, player.whoAmI);
 			north.ai[1] = 1f;
 			south.ai[1] = 0f;
 

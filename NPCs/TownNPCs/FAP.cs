@@ -216,7 +216,7 @@ namespace CalRD.NPCs.TownNPCs
 				donorList.Remove(donors[i]);
 			}
 
-			dialogue.Add(this.GetLocalization("DonorShoutout").Format(donors));
+			dialogue.Add(this.GetLocalization("Chat.DonorShoutout").Format(donors));
 
             return dialogue[Main.rand.Next(dialogue.Count)];
         }

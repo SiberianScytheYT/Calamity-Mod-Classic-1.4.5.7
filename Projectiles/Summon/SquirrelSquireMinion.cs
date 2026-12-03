@@ -338,7 +338,7 @@ namespace CalRD.Projectiles.Summon
 							projVel *= speed;
 							int damage = Projectile.damage;
 							int projType = ModContent.ProjectileType<SquirrelSquireAcorn>();
-							int index = Projectile.NewProjectile(Entity.GetSource_FromThis(), source, projVel, projType, damage, Projectile.knockBack, Projectile.owner);
+							int index = Projectile.NewProjectile(Projectile.GetSource_FromThis(), source, projVel, projType, damage, Projectile.knockBack, Projectile.owner);
 							if (projVel.X < 0f)
 								Projectile.direction = Projectile.spriteDirection = -1;
 							else if (projVel.X > 0f)
@@ -541,7 +541,7 @@ namespace CalRD.Projectiles.Summon
 
         public override void OnKill(int timeLeft)
         {
-			int index = Gore.NewGore(Entity.GetSource_FromThis(), Projectile.Center, Vector2.Zero, Main.rand.Next(61, 64), Projectile.scale);
+			int index = Gore.NewGore(Projectile.GetSource_FromThis(), Projectile.Center, Vector2.Zero, Main.rand.Next(61, 64), Projectile.scale);
 			Main.gore[index].velocity *= 0.1f;
         }
     }

@@ -104,7 +104,7 @@ namespace CalRD.Projectiles.Rogue
 						if (Projectile.Hitbox.Intersects(owner.Hitbox))
 						{
 							Projectile.Kill(); //boomerangs return to you so you get a refund
-							Item.NewItem(Entity.GetSource_FromThis(), (int)Projectile.position.X, (int)Projectile.position.Y, Projectile.width, Projectile.height, ModContent.ItemType<TitaniumShuriken>());
+							Item.NewItem(Projectile.GetSource_FromThis(), (int)Projectile.position.X, (int)Projectile.position.Y, Projectile.width, Projectile.height, ModContent.ItemType<TitaniumShuriken>());
 						}
 				}
 
@@ -150,7 +150,7 @@ namespace CalRD.Projectiles.Rogue
         {
             if (Main.rand.NextBool(2) && !Projectile.Calamity().stealthStrike)
             {
-                Item.NewItem(Entity.GetSource_FromThis(), (int)Projectile.position.X, (int)Projectile.position.Y, Projectile.width, Projectile.height, ModContent.ItemType<TitaniumShuriken>());
+                Item.NewItem(Projectile.GetSource_FromThis(), (int)Projectile.position.X, (int)Projectile.position.Y, Projectile.width, Projectile.height, ModContent.ItemType<TitaniumShuriken>());
             }
         }
 
@@ -165,7 +165,7 @@ namespace CalRD.Projectiles.Rogue
 					float yVector = (float)Main.rand.Next(-35, 36) * 0.02f;
 					xVector *= 10f;
 					yVector *= 10f;
-					Projectile.NewProjectile(Entity.GetSource_FromThis(), Projectile.Center.X, Projectile.Center.Y, xVector, yVector, ModContent.ProjectileType<TitaniumClone>(), Projectile.damage, Projectile.knockBack, Projectile.owner, 0f, 0f);
+					Projectile.NewProjectile(Projectile.GetSource_FromThis(), Projectile.Center.X, Projectile.Center.Y, xVector, yVector, ModContent.ProjectileType<TitaniumClone>(), Projectile.damage, Projectile.knockBack, Projectile.owner, 0f, 0f);
 				}
 			}
         }
@@ -181,7 +181,7 @@ namespace CalRD.Projectiles.Rogue
 					float yVector = (float)Main.rand.Next(-35, 36) * 0.02f;
 					xVector *= 10f;
 					yVector *= 10f;
-					Projectile.NewProjectile(Entity.GetSource_FromThis(), Projectile.Center.X, Projectile.Center.Y, xVector, yVector, ModContent.ProjectileType<TitaniumClone>(), Projectile.damage, Projectile.knockBack, Projectile.owner, 0f, 0f);
+					Projectile.NewProjectile(Projectile.GetSource_FromThis(), Projectile.Center.X, Projectile.Center.Y, xVector, yVector, ModContent.ProjectileType<TitaniumClone>(), Projectile.damage, Projectile.knockBack, Projectile.owner, 0f, 0f);
 				}
 			}
         }

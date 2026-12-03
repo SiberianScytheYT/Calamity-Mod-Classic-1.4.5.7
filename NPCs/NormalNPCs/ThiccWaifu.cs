@@ -140,7 +140,7 @@ namespace CalRD.NPCs.NormalNPCs
                     }
                     foreach (Point current2 in list4)
                     {
-                        Projectile.NewProjectile(Entity.GetSource_FromThis(), (float)(current2.X * 16), (float)(current2.Y * 16), 0f, 0f, ModContent.ProjectileType<StormMarkHostile>(), 0, 0f, Main.myPlayer, 0f, 0f);
+                        Projectile.NewProjectile(NPC.GetSource_FromAI(), (float)(current2.X * 16), (float)(current2.Y * 16), 0f, 0f, ModContent.ProjectileType<StormMarkHostile>(), 0, 0f, Main.myPlayer, 0f, 0f);
                     }
                 }
                 new Vector2(0.9f, 2f);

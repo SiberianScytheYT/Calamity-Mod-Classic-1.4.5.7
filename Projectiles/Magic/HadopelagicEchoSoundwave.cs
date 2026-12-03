@@ -115,7 +115,7 @@ namespace CalRD.Projectiles.Magic
 
 					if (Projectile.owner == Main.myPlayer)
 					{
-						Projectile.NewProjectile(Entity.GetSource_FromThis(), startPoint, velocity, echoID, echoDamage, echoKB, Projectile.owner, 0f, 0f);
+						Projectile.NewProjectile(Projectile.GetSource_FromThis(), startPoint, velocity, echoID, echoDamage, echoKB, Projectile.owner, 0f, 0f);
 					}
 				}
 			}

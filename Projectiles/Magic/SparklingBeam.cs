@@ -120,7 +120,7 @@ namespace CalRD.Projectiles.Magic
 					for (int s = 0; s < shardAmt; s++)
 					{
 						Vector2 velocity = CalamityUtils.RandomVelocity(100f, 70f, 100f);
-						int shard = Projectile.NewProjectile(Entity.GetSource_FromThis(), target.Center, velocity, ModContent.ProjectileType<AquashardSplit>(), shardDamage, 0f, Projectile.owner, 0f, 0f);
+						int shard = Projectile.NewProjectile(Projectile.GetSource_FromThis(), target.Center, velocity, ModContent.ProjectileType<AquashardSplit>(), shardDamage, 0f, Projectile.owner, 0f, 0f);
 						Main.projectile[shard].Calamity().forceMagic = true;
 					}
 				}

@@ -50,7 +50,7 @@ namespace CalRD.Projectiles.Rogue
 						vector2_2 *= 2f;
 					Vector2 vector2_3 = velocity * 0.25f + vector2_2;
 					Vector2 vector2_5 = vector2_3 * 0.8f;
-					int proj = Projectile.NewProjectile(Entity.GetSource_FromThis(), Projectile.Center.X - vector2_5.X, Projectile.Center.Y - vector2_5.Y, vector2_5.X, vector2_5.Y, Main.rand.Next(569,572), (int)(Projectile.damage * 0.75), Projectile.knockBack, Projectile.owner, 0f, 0f);
+					int proj = Projectile.NewProjectile(Projectile.GetSource_FromThis(), Projectile.Center.X - vector2_5.X, Projectile.Center.Y - vector2_5.Y, vector2_5.X, vector2_5.Y, Main.rand.Next(569,572), (int)(Projectile.damage * 0.75), Projectile.knockBack, Projectile.owner, 0f, 0f);
 					Main.projectile[proj].Calamity().forceRogue = true;
 					Main.projectile[proj].usesLocalNPCImmunity = true;
 					Main.projectile[proj].localNPCHitCooldown = 45;

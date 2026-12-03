@@ -375,8 +375,8 @@ namespace CalRD.NPCs.DevourerofGods
 
 								for (int x = 0; x < totalShots; x++)
 								{
-									Projectile.NewProjectile(Entity.GetSource_FromThis(), player.position.X + spawnOffset, targetPosY + shotSpacing[0], -speed, 0f, type, damage, 0f, Main.myPlayer);
-									Projectile.NewProjectile(Entity.GetSource_FromThis(), player.position.X - spawnOffset, targetPosY + shotSpacing[0], speed, 0f, type, damage, 0f, Main.myPlayer);
+									Projectile.NewProjectile(NPC.GetSource_FromAI(), player.position.X + spawnOffset, targetPosY + shotSpacing[0], -speed, 0f, type, damage, 0f, Main.myPlayer);
+									Projectile.NewProjectile(NPC.GetSource_FromAI(), player.position.X - spawnOffset, targetPosY + shotSpacing[0], speed, 0f, type, damage, 0f, Main.myPlayer);
 									shotSpacing[0] -= spacingVar;
 								}
 
@@ -388,8 +388,8 @@ namespace CalRD.NPCs.DevourerofGods
 								targetPosY += 50f;
 								for (int x = 0; x < totalShots; x++)
 								{
-									Projectile.NewProjectile(Entity.GetSource_FromThis(), player.position.X + spawnOffset, targetPosY + shotSpacing[0], -speed, 0f, type, damage, 0f, Main.myPlayer);
-									Projectile.NewProjectile(Entity.GetSource_FromThis(), player.position.X - spawnOffset, targetPosY + shotSpacing[0], speed, 0f, type, damage, 0f, Main.myPlayer);
+									Projectile.NewProjectile(NPC.GetSource_FromAI(), player.position.X + spawnOffset, targetPosY + shotSpacing[0], -speed, 0f, type, damage, 0f, Main.myPlayer);
+									Projectile.NewProjectile(NPC.GetSource_FromAI(), player.position.X - spawnOffset, targetPosY + shotSpacing[0], speed, 0f, type, damage, 0f, Main.myPlayer);
 									shotSpacing[0] -= spacingVar;
 								}
 
@@ -400,16 +400,16 @@ namespace CalRD.NPCs.DevourerofGods
 
 								for (int x = 0; x < totalShots; x++)
 								{
-									Projectile.NewProjectile(Entity.GetSource_FromThis(), player.position.X + spawnOffset, targetPosY + shotSpacing[0], -speed, 0f, type, damage, 0f, Main.myPlayer);
-									Projectile.NewProjectile(Entity.GetSource_FromThis(), player.position.X - spawnOffset, targetPosY + shotSpacing[0], speed, 0f, type, damage, 0f, Main.myPlayer);
+									Projectile.NewProjectile(NPC.GetSource_FromAI(), player.position.X + spawnOffset, targetPosY + shotSpacing[0], -speed, 0f, type, damage, 0f, Main.myPlayer);
+									Projectile.NewProjectile(NPC.GetSource_FromAI(), player.position.X - spawnOffset, targetPosY + shotSpacing[0], speed, 0f, type, damage, 0f, Main.myPlayer);
 									shotSpacing[0] -= spacingVar;
 								}
 
 								int totalBonusLasers = totalShots / 2;
 								for (int x = 0; x < totalBonusLasers; x++)
 								{
-									Projectile.NewProjectile(Entity.GetSource_FromThis(), player.position.X + spawnOffset, targetPosY + shotSpacing[3], -speed, 0f, type, damage, 0f, Main.myPlayer);
-									Projectile.NewProjectile(Entity.GetSource_FromThis(), player.position.X - spawnOffset, targetPosY + shotSpacing[3], speed, 0f, type, damage, 0f, Main.myPlayer);
+									Projectile.NewProjectile(NPC.GetSource_FromAI(), player.position.X + spawnOffset, targetPosY + shotSpacing[3], -speed, 0f, type, damage, 0f, Main.myPlayer);
+									Projectile.NewProjectile(NPC.GetSource_FromAI(), player.position.X - spawnOffset, targetPosY + shotSpacing[3], speed, 0f, type, damage, 0f, Main.myPlayer);
 									shotSpacing[3] -= Main.rand.NextBool(2) ? 180 : 200;
 								}
 
@@ -458,14 +458,14 @@ namespace CalRD.NPCs.DevourerofGods
 						// Lower wall
 						for (int x = 0; x < totalShots; x++)
 						{
-							Projectile.NewProjectile(Entity.GetSource_FromThis(), player.position.X + shotSpacing[1], player.position.Y + spawnOffset, 0f, -speed, type, damage, 0f, Main.myPlayer);
+							Projectile.NewProjectile(NPC.GetSource_FromAI(), player.position.X + shotSpacing[1], player.position.Y + spawnOffset, 0f, -speed, type, damage, 0f, Main.myPlayer);
 							shotSpacing[1] -= spacingVar;
 						}
 
 						// Upper wall
 						for (int x = 0; x < totalShots; x++)
 						{
-							Projectile.NewProjectile(Entity.GetSource_FromThis(), player.position.X + shotSpacing[2], player.position.Y - spawnOffset, 0f, speed, type, damage, 0f, Main.myPlayer);
+							Projectile.NewProjectile(NPC.GetSource_FromAI(), player.position.X + shotSpacing[2], player.position.Y - spawnOffset, 0f, speed, type, damage, 0f, Main.myPlayer);
 							shotSpacing[2] -= spacingVar;
 						}
 

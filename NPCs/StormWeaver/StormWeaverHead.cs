@@ -179,7 +179,7 @@ namespace CalRD.NPCs.StormWeaver
 						Vector2 spawnPos = new Vector2(xPos, Main.player[NPC.target].position.Y + Main.rand.Next(-500, 501));
 						int type = ProjectileID.CultistBossLightningOrb;
 						int damage = NPC.GetProjectileDamage(type);
-						Projectile.NewProjectile(Entity.GetSource_FromThis(), spawnPos, Vector2.Zero, type, damage, 0f, Main.myPlayer, 0f, 0f);
+						Projectile.NewProjectile(NPC.GetSource_FromAI(), spawnPos, Vector2.Zero, type, damage, 0f, Main.myPlayer, 0f, 0f);
 					}
 				}
 
@@ -214,7 +214,7 @@ namespace CalRD.NPCs.StormWeaver
                             float ai = Main.rand.Next(100);
 							int type = ProjectileID.CultistBossLightningOrbArc;
 							int damage = NPC.GetProjectileDamage(type);
-							Projectile.NewProjectile(Entity.GetSource_FromThis(), source, velocity, type, damage, 0f, Main.myPlayer, vector94.ToRotation(), ai);
+							Projectile.NewProjectile(NPC.GetSource_FromAI(), source, velocity, type, damage, 0f, Main.myPlayer, vector94.ToRotation(), ai);
                         }
                     }
                 }

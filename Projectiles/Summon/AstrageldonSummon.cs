@@ -214,7 +214,7 @@ namespace CalRD.Projectiles.Summon
 						Vector2 laserVel = objectivepos - Projectile.Center;
 						laserVel.Normalize();
 						laserVel *= scaleFactor3;
-						int laser = Projectile.NewProjectile(Entity.GetSource_FromThis(), Projectile.Center.X, Projectile.Center.Y, laserVel.X, laserVel.Y, projType, Projectile.damage, 0f, Projectile.owner, 0f, 0f);
+						int laser = Projectile.NewProjectile(Projectile.GetSource_FromThis(), Projectile.Center.X, Projectile.Center.Y, laserVel.X, laserVel.Y, projType, Projectile.damage, 0f, Projectile.owner, 0f, 0f);
 						Projectile.netUpdate = true;
 					}
 				}

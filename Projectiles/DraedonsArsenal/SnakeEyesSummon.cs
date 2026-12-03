@@ -202,7 +202,7 @@ namespace CalRD.Projectiles.DraedonsArsenal
             {
                 if (Projectile.ai[1] > 0 && Main.myPlayer == Projectile.owner)
                 {
-                    Projectile laser = Projectile.NewProjectileDirect(Entity.GetSource_FromThis(), Projectile.Center + Utils.Vector2FromElipse(EyeRotation.ToRotationVector2(), Projectile.Size * 0.5f * EyeOutwardness), 
+                    Projectile laser = Projectile.NewProjectileDirect(Projectile.GetSource_FromThis(), Projectile.Center + Utils.Vector2FromElipse(EyeRotation.ToRotationVector2(), Projectile.Size * 0.5f * EyeOutwardness), 
                                                    Projectile.DirectionTo(npc.Center) * 4f, ProjectileID.UFOLaser, Projectile.damage, Projectile.knockBack, Projectile.owner);
                     laser.timeLeft *= 2;
                     laser.tileCollide = false;

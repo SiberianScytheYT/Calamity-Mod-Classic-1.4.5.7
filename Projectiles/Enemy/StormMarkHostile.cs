@@ -133,7 +133,7 @@ namespace CalRD.Projectiles.Enemy
                 {
                     num1137 = 25;
                 }
-                Projectile.NewProjectile(Entity.GetSource_FromThis(), Projectile.Center, Vector2.Zero, ModContent.ProjectileType<TornadoHostile>(), num1137, 3f, Projectile.owner, 0f, 0f);
+                Projectile.NewProjectile(Projectile.GetSource_FromAI(), Projectile.Center, Vector2.Zero, ModContent.ProjectileType<TornadoHostile>(), num1137, 3f, Projectile.owner, 0f, 0f);
             }
             if (Projectile.localAI[1] >= 120f)
             {

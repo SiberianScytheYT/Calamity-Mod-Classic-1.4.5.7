@@ -91,7 +91,7 @@ namespace CalRD.Projectiles.Rogue
 				Vector2 velocity = new Vector2((float)Main.rand.Next(-100, 101), (float)Main.rand.Next(-100, 101));
 				velocity.SafeNormalize(default);
 				velocity *= Main.rand.Next(1, 6) * 0.01f;
-                Gore.NewGore(Entity.GetSource_FromThis(), Projectile.position, velocity, Main.rand.Next(16, 18), 1f);
+                Gore.NewGore(Projectile.GetSource_FromThis(), Projectile.position, velocity, Main.rand.Next(16, 18), 1f);
             }
         }
     }

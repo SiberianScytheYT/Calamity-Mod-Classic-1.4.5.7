@@ -47,7 +47,7 @@ namespace CalRD.Projectiles.Rogue
                 framesNeeded /= 6f - Projectile.penetrate + 1f; // The addition of 1 is to prevent division by zero. The more hits, the more afterimages.
                 if (Projectile.timeLeft % (int)framesNeeded == 0f)
                 {
-                    Projectile.NewProjectile(Entity.GetSource_FromThis(), Projectile.Center, Projectile.velocity, ModContent.ProjectileType<CelestialReaperAfterimage>(), Projectile.damage / 2, Projectile.knockBack / 2f, Projectile.owner);
+                    Projectile.NewProjectile(Projectile.GetSource_FromThis(), Projectile.Center, Projectile.velocity, ModContent.ProjectileType<CelestialReaperAfterimage>(), Projectile.damage / 2, Projectile.knockBack / 2f, Projectile.owner);
                 }
             }
         }
@@ -71,7 +71,7 @@ namespace CalRD.Projectiles.Rogue
             for (float i = 0f; i < 7f; i += 1f)
             {
                 float angle = MathHelper.TwoPi * i / 7f;
-                Projectile.NewProjectile(Entity.GetSource_FromThis(), Projectile.Center, angle.ToRotationVector2() * 12f, ModContent.ProjectileType<CelestialReaperAfterimage>(), Projectile.damage, 2f, Projectile.owner);
+                Projectile.NewProjectile(Projectile.GetSource_FromThis(), Projectile.Center, angle.ToRotationVector2() * 12f, ModContent.ProjectileType<CelestialReaperAfterimage>(), Projectile.damage, 2f, Projectile.owner);
             }
         }
     }

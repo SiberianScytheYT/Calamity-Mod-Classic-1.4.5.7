@@ -116,7 +116,7 @@ namespace CalRD.Projectiles.Summon
                                 if (Main.projectile[j].type == Projectile.type && Main.projectile[j].owner == Projectile.owner &&
                                     Main.projectile[j].ai[0] == 0f && Main.projectile[j].active && Main.projectile[j].ai[1] <= 0)
                                 {
-                                    Main.projectile[j].ai[0] = Projectile.NewProjectile(Entity.GetSource_FromThis(), Projectile.Center, Vector2.UnitY, ModContent.ProjectileType<GammaDeathray>(),
+                                    Main.projectile[j].ai[0] = Projectile.NewProjectile(Projectile.GetSource_FromThis(), Projectile.Center, Vector2.UnitY, ModContent.ProjectileType<GammaDeathray>(),
                                                                                 (int)(Projectile.damage * 1.2f), Projectile.knockBack, Projectile.owner, Main.projectile[j].whoAmI);
 
                                     Main.projectile[j].ai[1] = SuperchargeTimeMax;
@@ -149,7 +149,7 @@ namespace CalRD.Projectiles.Summon
                 if (Main.rand.NextBool(canisterSpawnChance * ownedGammaHeads))
                 {
                     Vector2 spawnPosition = player.Center + new Vector2(Main.screenWidth / 2, Main.screenHeight / 2) * Main.rand.NextFloat(-1f, 1f);
-                    Projectile.NewProjectileDirect(Entity.GetSource_FromThis(), spawnPosition, Vector2.Zero, ModContent.ProjectileType<GammaCanister>(), 0, 0f, Projectile.owner);
+                    Projectile.NewProjectileDirect(Projectile.GetSource_FromThis(), spawnPosition, Vector2.Zero, ModContent.ProjectileType<GammaCanister>(), 0, 0f, Projectile.owner);
                 }
             }
 
@@ -227,7 +227,7 @@ namespace CalRD.Projectiles.Summon
                     BulletShootCounter++;
                     if (BulletShootCounter % 20f == 14f)
                     {
-                        Projectile bullet = Projectile.NewProjectileDirect(Entity.GetSource_FromThis(), Projectile.Center,
+                        Projectile bullet = Projectile.NewProjectileDirect(Projectile.GetSource_FromThis(), Projectile.Center,
                             Projectile.DirectionTo(potentialTarget.Center) * 2.5f,
                             ModContent.ProjectileType<GammaBullet>(), Projectile.damage, 2f, Projectile.owner);
                         bullet.ai[0] = potentialTarget.whoAmI;

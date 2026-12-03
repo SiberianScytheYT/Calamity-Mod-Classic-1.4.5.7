@@ -60,7 +60,7 @@ namespace CalRD.Projectiles.Rogue
                     randomVelocity.Normalize();
                     randomVelocity *= 5f;
 
-                    int p = Projectile.NewProjectile(Entity.GetSource_FromThis(), Projectile.Center, randomVelocity, ModContent.ProjectileType<AlphaSeeker>(), projdamage, 1f, Projectile.owner, 2, Projectile.identity);
+                    int p = Projectile.NewProjectile(Projectile.GetSource_FromThis(), Projectile.Center, randomVelocity, ModContent.ProjectileType<AlphaSeeker>(), projdamage, 1f, Projectile.owner, 2, Projectile.identity);
                 }
             }
             else
@@ -199,7 +199,7 @@ namespace CalRD.Projectiles.Rogue
                 int damage2 = Projectile.damage;
                 Vector2 velocity = new Vector2(0, 10);
                 velocity = velocity.RotatedBy(MathHelper.ToRadians(60) * i);
-                Projectile.NewProjectile(Entity.GetSource_FromThis(), Projectile.Center, velocity, ModContent.ProjectileType<AlphaSeeker>(), damage2, 5, Projectile.owner, i % 2, 0);
+                Projectile.NewProjectile(Projectile.GetSource_FromThis(), Projectile.Center, velocity, ModContent.ProjectileType<AlphaSeeker>(), damage2, 5, Projectile.owner, i % 2, 0);
             }
 
             int numDust = 20;

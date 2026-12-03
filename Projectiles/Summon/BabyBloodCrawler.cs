@@ -133,7 +133,7 @@ namespace CalRD.Projectiles.Summon
 					num16 = (float)num15 / num16;
 					num13 *= num16;
 					num14 *= num16;
-					Projectile.NewProjectile(Entity.GetSource_FromThis(), x, y, num13, num14, ModContent.ProjectileType<BloodRain>(), (int)((float)Projectile.damage * Main.rand.NextFloat(0.7f, 1f)), Projectile.knockBack * Main.rand.NextFloat(0.7f, 1f), Projectile.owner, 0f, 0f);
+					Projectile.NewProjectile(Projectile.GetSource_FromThis(), x, y, num13, num14, ModContent.ProjectileType<BloodRain>(), (int)((float)Projectile.damage * Main.rand.NextFloat(0.7f, 1f)), Projectile.knockBack * Main.rand.NextFloat(0.7f, 1f), Projectile.owner, 0f, 0f);
 				}
 			}
         }
@@ -155,7 +155,7 @@ namespace CalRD.Projectiles.Summon
 					num16 = (float)num15 / num16;
 					num13 *= num16;
 					num14 *= num16;
-					Projectile.NewProjectile(Entity.GetSource_FromThis(), x, y, num13, num14, ModContent.ProjectileType<BloodRain>(), (int)((float)Projectile.damage * Main.rand.NextFloat(0.7f, 1f)), Projectile.knockBack * Main.rand.NextFloat(0.7f, 1f), Projectile.owner, 0f, 0f);
+					Projectile.NewProjectile(Projectile.GetSource_FromThis(), x, y, num13, num14, ModContent.ProjectileType<BloodRain>(), (int)((float)Projectile.damage * Main.rand.NextFloat(0.7f, 1f)), Projectile.knockBack * Main.rand.NextFloat(0.7f, 1f), Projectile.owner, 0f, 0f);
 				}
 			}
         }

@@ -36,7 +36,7 @@ namespace CalRD.Projectiles.Summon
             {
                 for (int i = 1; i <= 4; i++)
                 {
-                    Projectile.NewProjectile(Entity.GetSource_FromThis(), Projectile.Center, Vector2.Zero, ModContent.ProjectileType<MidnightSunSkyBeam>(), Projectile.damage / 4, 0f, Projectile.owner, 
+                    Projectile.NewProjectile(Projectile.GetSource_FromThis(), Projectile.Center, Vector2.Zero, ModContent.ProjectileType<MidnightSunSkyBeam>(), Projectile.damage / 4, 0f, Projectile.owner, 
                         Projectile.whoAmI, i - 2);
                 }
                 Projectile.ai[1] = MidnightSunSkyBeam.TrueTimeLeft + 60f;
@@ -44,7 +44,7 @@ namespace CalRD.Projectiles.Summon
             }
             if (Projectile.ai[1] == 1f)
             {
-                Projectile.NewProjectile(Entity.GetSource_FromThis(), Projectile.Center, Vector2.UnitY * 30f, ModContent.ProjectileType<MidnightSunUFO>(), Projectile.damage, Projectile.knockBack,
+                Projectile.NewProjectile(Projectile.GetSource_FromThis(), Projectile.Center, Vector2.UnitY * 30f, ModContent.ProjectileType<MidnightSunUFO>(), Projectile.damage, Projectile.knockBack,
                     Projectile.owner);
                 Projectile.Kill();
             }

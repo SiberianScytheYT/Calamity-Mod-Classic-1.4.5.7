@@ -51,7 +51,7 @@ namespace CalRD.Projectiles.Typeless
 			Vector2 goreVec = new Vector2(Projectile.position.X, Projectile.position.Y);
 			if (Main.rand.NextBool(8))
 			{
-				int smoke = Gore.NewGore(Entity.GetSource_FromThis(), goreVec, default, Main.rand.Next(375, 378), 0.75f);
+				int smoke = Gore.NewGore(Projectile.GetSource_FromThis(), goreVec, default, Main.rand.Next(375, 378), 0.75f);
 				Main.gore[smoke].behindTiles = true;
 			}
         }

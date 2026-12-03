@@ -66,7 +66,7 @@ namespace CalRD.Projectiles.Melee
             }
             if (Main.rand.NextBool(48))
             {
-                int num60 = Gore.NewGore(Entity.GetSource_FromThis(), Projectile.Center, new Vector2(Projectile.velocity.X * 0.2f, Projectile.velocity.Y * 0.2f), 16, 1f);
+                int num60 = Gore.NewGore(Projectile.GetSource_FromAI(), Projectile.Center, new Vector2(Projectile.velocity.X * 0.2f, Projectile.velocity.Y * 0.2f), 16, 1f);
                 Main.gore[num60].velocity *= 0.66f;
                 Main.gore[num60].velocity += Projectile.velocity * 0.3f;
             }
@@ -79,7 +79,7 @@ namespace CalRD.Projectiles.Melee
                 }
                 if (Main.rand.NextBool(20))
                 {
-                    Gore.NewGore(Entity.GetSource_FromThis(), Projectile.position, new Vector2(Projectile.velocity.X * 0.2f, Projectile.velocity.Y * 0.2f), Main.rand.Next(16, 18), 1f);
+                    Gore.NewGore(Projectile.GetSource_FromAI(), Projectile.position, new Vector2(Projectile.velocity.X * 0.2f, Projectile.velocity.Y * 0.2f), Main.rand.Next(16, 18), 1f);
                 }
             }
             Lighting.AddLight(Projectile.Center, 0f, 1.5f, 0f);

@@ -90,7 +90,7 @@ namespace CalRD.Projectiles.Rogue
             }
 			if (Projectile.Calamity().stealthStrike && Projectile.owner == Main.myPlayer)
 			{
-				int boomer = Projectile.NewProjectile(Entity.GetSource_FromThis(), Projectile.Center, Vector2.Zero, ModContent.ProjectileType<RadiantExplosion>(), (int)(Projectile.damage * 0.5f), Projectile.knockBack, Projectile.owner, 0f, 1f);
+				int boomer = Projectile.NewProjectile(Projectile.GetSource_FromThis(), Projectile.Center, Vector2.Zero, ModContent.ProjectileType<RadiantExplosion>(), (int)(Projectile.damage * 0.5f), Projectile.knockBack, Projectile.owner, 0f, 1f);
 				Main.projectile[boomer].Calamity().stealthStrike = Projectile.Calamity().stealthStrike;
 				Main.projectile[boomer].height = Main.projectile[boomer].width = 280;
 				Main.projectile[boomer].Center = Projectile.Center;

@@ -39,7 +39,7 @@ namespace CalRD.Projectiles.Rogue
         public override void OnKill(int timeLeft)
         {
             SoundEngine.PlaySound(SoundID.Item107, Projectile.Bottom);
-            Projectile explosion = Projectile.NewProjectileDirect(Entity.GetSource_FromThis(), Projectile.Center, Vector2.Zero, ModContent.ProjectileType<BileExplosion>(), (int)(Projectile.damage * 0.75), Projectile.knockBack, Projectile.owner);
+            Projectile explosion = Projectile.NewProjectileDirect(Projectile.GetSource_FromThis(), Projectile.Center, Vector2.Zero, ModContent.ProjectileType<BileExplosion>(), (int)(Projectile.damage * 0.75), Projectile.knockBack, Projectile.owner);
             explosion.Calamity().stealthStrike = Projectile.Calamity().stealthStrike;
             explosion.timeLeft = explosion.Calamity().stealthStrike ? 60 : 20;
         }

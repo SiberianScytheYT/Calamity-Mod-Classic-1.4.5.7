@@ -126,7 +126,7 @@ namespace CalRD.Projectiles.DraedonsArsenal
 
 						// Use charge when firing a laser.
 						modItem.Charge -= GatlingLaser.HoldoutChargeUse;
-						Projectile.NewProjectile(Entity.GetSource_FromThis(), value2.X, value2.Y, SpeedX, SpeedY, type, currentDamage, Projectile.knockBack, Projectile.owner, ai0, 0f);
+						Projectile.NewProjectile(Projectile.GetSource_FromThis(), value2.X, value2.Y, SpeedX, SpeedY, type, currentDamage, Projectile.knockBack, Projectile.owner, ai0, 0f);
 					}
 					else
 					{

@@ -44,7 +44,7 @@ namespace CalRD.Projectiles.Melee
             {
                 if (Projectile.owner == Main.myPlayer)
                 {
-                    Projectile.NewProjectile(Entity.GetSource_FromThis(), Projectile.Center.X, Projectile.Center.Y, 0f, 0f, ModContent.ProjectileType<TerrorBoom>(), Projectile.damage, Projectile.knockBack, Projectile.owner, 0f, 0f);
+                    Projectile.NewProjectile(Projectile.GetSource_FromThis(), Projectile.Center.X, Projectile.Center.Y, 0f, 0f, ModContent.ProjectileType<TerrorBoom>(), Projectile.damage, Projectile.knockBack, Projectile.owner, 0f, 0f);
                 }
                 if (Projectile.velocity.X != oldVelocity.X)
                 {
@@ -63,7 +63,7 @@ namespace CalRD.Projectiles.Melee
             if (Projectile.owner == Main.myPlayer && !hasHitEnemy)
             {
                 hasHitEnemy = true;
-                Projectile.NewProjectile(Entity.GetSource_FromThis(), Projectile.Center.X, Projectile.Center.Y, 0f, 0f, ModContent.ProjectileType<TerrorBoom>(), Projectile.damage, Projectile.knockBack, Projectile.owner, 0f, 0f);
+                Projectile.NewProjectile(Projectile.GetSource_FromThis(), Projectile.Center.X, Projectile.Center.Y, 0f, 0f, ModContent.ProjectileType<TerrorBoom>(), Projectile.damage, Projectile.knockBack, Projectile.owner, 0f, 0f);
             }
         }
 

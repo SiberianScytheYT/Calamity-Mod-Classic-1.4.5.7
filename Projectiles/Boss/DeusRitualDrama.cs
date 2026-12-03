@@ -43,7 +43,7 @@ namespace CalRD.Projectiles.Boss
 			Time++;
 			if (Time == TotalRitualTime - PulseTime)
 			{
-				int idx = NPC.NewNPC(Entity.GetSource_FromThis(), (int)Projectile.Center.X, (int)Projectile.Center.Y - (int)MaxUpwardRise, ModContent.NPCType<AstrumDeusHeadSpectral>(), 1);
+				int idx = NPC.NewNPC(Projectile.GetSource_FromThis(), (int)Projectile.Center.X, (int)Projectile.Center.Y - (int)MaxUpwardRise, ModContent.NPCType<AstrumDeusHeadSpectral>(), 1);
 				if (idx != -1)
 				{
 					SoundEngine.PlaySound(new SoundStyle("CalRD/Sounds/Custom/AstrumDeusSpawn"), Projectile.Center);

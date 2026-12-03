@@ -65,7 +65,7 @@ namespace CalRD.Projectiles.DraedonsArsenal
             if (Main.myPlayer == Projectile.owner)
             {
                 SoundEngine.PlaySound(new SoundStyle("CalRD/Sounds/Item/LargeMechGaussRifle"), Projectile.Center);
-                Projectile.NewProjectile(Entity.GetSource_FromThis(), Projectile.Center, Vector2.Zero, ModContent.ProjectileType<GaussRifleExplosion>(), Projectile.damage, Projectile.knockBack, Projectile.owner);
+                Projectile.NewProjectile(Projectile.GetSource_FromThis(), Projectile.Center, Vector2.Zero, ModContent.ProjectileType<GaussRifleExplosion>(), Projectile.damage, Projectile.knockBack, Projectile.owner);
             }
         }
     }

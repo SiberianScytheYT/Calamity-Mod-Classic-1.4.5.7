@@ -81,7 +81,7 @@ namespace CalRD.Projectiles.Rogue
 				Vector2 spearSpeed = Projectile.velocity;
 				if (Projectile.timeLeft % 18 == 0)
 				{
-					Projectile.NewProjectile(Entity.GetSource_FromThis(), spearPosition, spearSpeed, ModContent.ProjectileType<ProfanedPartisanspear>(), Projectile.damage / 10, Projectile.knockBack * 0.1f, Projectile.owner);
+					Projectile.NewProjectile(Projectile.GetSource_FromThis(), spearPosition, spearSpeed, ModContent.ProjectileType<ProfanedPartisanspear>(), Projectile.damage / 10, Projectile.knockBack * 0.1f, Projectile.owner);
 				}
 			}
         }
@@ -93,7 +93,7 @@ namespace CalRD.Projectiles.Rogue
                 Dust.NewDust(Projectile.position, Projectile.width, Projectile.height, (int)CalamityDusts.ProfanedFire, 0f, 0f, 50, default(Color), 2.6f);
             }
             SoundEngine.PlaySound(SoundID.Item45, Projectile.position);
-            Projectile.NewProjectile(Entity.GetSource_FromThis(), Projectile.Center, Vector2.Zero, ModContent.ProjectileType<PartisanExplosion>(), Projectile.damage / 2, Projectile.knockBack * 0.5f, Projectile.owner);
+            Projectile.NewProjectile(Projectile.GetSource_FromThis(), Projectile.Center, Vector2.Zero, ModContent.ProjectileType<PartisanExplosion>(), Projectile.damage / 2, Projectile.knockBack * 0.5f, Projectile.owner);
         }
 
         public override bool PreDraw(ref Color lightColor)

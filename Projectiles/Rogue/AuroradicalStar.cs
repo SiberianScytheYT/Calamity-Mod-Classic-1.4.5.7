@@ -132,7 +132,7 @@ namespace CalRD.Projectiles.Rogue
 				Vector2 pos = new Vector2(target.Center.X + target.width * 0.5f + Main.rand.Next(-201, 201), Main.screenPosition.Y - 600f - Main.rand.Next(50));
 				Vector2 velocity = (target.Center - pos) / 40f;
 				int dmg = Projectile.damage / 2;
-				int comet = Projectile.NewProjectile(Entity.GetSource_FromThis(), pos, velocity, ModContent.ProjectileType<CometQuasherMeteor>(), dmg, Projectile.knockBack, Projectile.owner, 0f, 0f);
+				int comet = Projectile.NewProjectile(Projectile.GetSource_FromThis(), pos, velocity, ModContent.ProjectileType<CometQuasherMeteor>(), dmg, Projectile.knockBack, Projectile.owner, 0f, 0f);
 				Main.projectile[comet].Calamity().forceRogue = true;
 				Main.projectile[comet].Calamity().lineColor = Main.rand.Next(3);
 			}
@@ -146,7 +146,7 @@ namespace CalRD.Projectiles.Rogue
 				Vector2 pos = new Vector2(target.Center.X + target.width * 0.5f + Main.rand.Next(-201, 201), Main.screenPosition.Y - 600f - Main.rand.Next(50));
 				Vector2 velocity = (target.Center - pos) / 40f;
 				int dmg = Projectile.damage / 2;
-				int comet = Projectile.NewProjectile(Entity.GetSource_FromThis(), pos, velocity, ModContent.ProjectileType<CometQuasherMeteor>(), dmg, Projectile.knockBack, Projectile.owner, 0f, 0f);
+				int comet = Projectile.NewProjectile(Projectile.GetSource_FromThis(), pos, velocity, ModContent.ProjectileType<CometQuasherMeteor>(), dmg, Projectile.knockBack, Projectile.owner, 0f, 0f);
 				Main.projectile[comet].Calamity().forceRogue = true;
 				Main.projectile[comet].Calamity().lineColor = Main.rand.Next(3);
 			}
@@ -174,7 +174,7 @@ namespace CalRD.Projectiles.Rogue
             }
             for (int g = 0; g < 3; g++)
             {
-                Gore.NewGore(Entity.GetSource_FromThis(), Projectile.position, new Vector2(Projectile.velocity.X * 0.05f, Projectile.velocity.Y * 0.05f), Main.rand.Next(16, 18), 1f);
+                Gore.NewGore(Projectile.GetSource_FromThis(), Projectile.position, new Vector2(Projectile.velocity.X * 0.05f, Projectile.velocity.Y * 0.05f), Main.rand.Next(16, 18), 1f);
             }
         }
     }

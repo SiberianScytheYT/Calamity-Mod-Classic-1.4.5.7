@@ -258,7 +258,7 @@ namespace CalRD.Projectiles.DraedonsArsenal
 
                     Projectile.spriteDirection = (potentialTarget.Center.X - Projectile.Center.X > 0).ToDirectionInt();
 
-                    Projectile.NewProjectile(Entity.GetSource_FromThis(), spawnPosition,
+                    Projectile.NewProjectile(Projectile.GetSource_FromThis(), spawnPosition,
                                              velocity,
                                              ModContent.ProjectileType<StarSwallowerAcid>(),
                                              Projectile.damage,

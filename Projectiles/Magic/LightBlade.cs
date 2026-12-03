@@ -122,7 +122,7 @@ namespace CalRD.Projectiles.Magic
                 if (Projectile.owner == Main.myPlayer)
                 {
                     int flashDamage = (int)(Judgement.FlashBaseDamage * player.MagicDamage());
-                    Projectile.NewProjectile(Entity.GetSource_FromThis(), Projectile.Center, Vector2.Zero, ModContent.ProjectileType<BlindingLight>(), flashDamage, 0f, Projectile.owner);
+                    Projectile.NewProjectile(Projectile.GetSource_FromThis(), Projectile.Center, Vector2.Zero, ModContent.ProjectileType<BlindingLight>(), flashDamage, 0f, Projectile.owner);
                 }
             }
 

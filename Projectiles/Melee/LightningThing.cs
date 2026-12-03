@@ -27,7 +27,7 @@ namespace CalRD.Projectiles.Melee
             int damage = GaelsGreatsword.BaseDamage;
             for (int i = 0; i < 3; i++)
             {
-                int idx = Projectile.NewProjectile(Entity.GetSource_FromThis(), Projectile.Center + new Vector2(Main.rand.NextFloat(-35f, 35f), -1600f), Vector2.UnitY * 12f,
+                int idx = Projectile.NewProjectile(Projectile.GetSource_FromThis(), Projectile.Center + new Vector2(Main.rand.NextFloat(-35f, 35f), -1600f), Vector2.UnitY * 12f,
                     ProjectileID.CultistBossLightningOrbArc, GaelsGreatsword.BaseDamage, 0f, Projectile.owner,
                     MathHelper.PiOver2, Main.rand.Next(100));
                 Main.projectile[idx].Calamity().forceMelee = true;

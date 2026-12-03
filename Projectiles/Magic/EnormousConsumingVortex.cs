@@ -97,7 +97,7 @@ namespace CalRD.Projectiles.Magic
             float xStartingAcceleration = Main.rand.NextFloat(0.001f, 0.04f) * Main.rand.NextBool(2).ToDirectionInt();
             float yStartingAcceleration = Main.rand.NextFloat(0.001f, 0.04f) * Main.rand.NextBool(2).ToDirectionInt();
             Projectile subsumingHentai = Projectile.NewProjectileDirect(
-                Entity.GetSource_FromThis(),
+                Projectile.GetSource_FromAI(),
                 Projectile.Center,
                 Vector2.UnitY.RotatedByRandom(MathHelper.TwoPi) * Main.rand.NextFloat(9f, 13f),
                 ModContent.ProjectileType<SubsumingTentacle>(),
@@ -167,7 +167,7 @@ namespace CalRD.Projectiles.Magic
                         velocity = Projectile.DirectionTo(closestTarget.Center).RotatedByRandom(0.4f);
                     velocity *= Main.rand.NextFloat(3f, 5f);
 
-                    Projectile.NewProjectileDirect(Entity.GetSource_FromThis(), Projectile.Center,
+                    Projectile.NewProjectileDirect(Projectile.GetSource_FromThis(), Projectile.Center,
                         velocity,
                         ModContent.ProjectileType<Vortex>(),
                         vortexDamage,

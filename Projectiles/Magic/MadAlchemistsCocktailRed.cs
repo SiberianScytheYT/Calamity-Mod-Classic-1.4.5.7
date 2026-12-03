@@ -49,8 +49,11 @@ namespace CalRD.Projectiles.Magic
             Vector2 value4 = value3 * Projectile.velocity.Length() * (float)Projectile.MaxUpdates;
             SoundEngine.PlaySound(SoundID.Item20.WithVolumeScale(2f), Projectile.Center);
             SoundEngine.PlaySound(SoundID.Item107, Projectile.position);
-            Gore.NewGore(Entity.GetSource_FromThis(), Projectile.Center, -Projectile.oldVelocity * 0.2f, 704, 1f);
-            Gore.NewGore(Entity.GetSource_FromThis(), Projectile.Center, -Projectile.oldVelocity * 0.2f, 705, 1f);
+            if (Main.netMode != NetmodeID.Server)
+            {
+                Gore.NewGore(Projectile.GetSource_Death(), Projectile.Center, -Projectile.oldVelocity * 0.2f, 704, 1f);
+                Gore.NewGore(Projectile.GetSource_Death(), Projectile.Center, -Projectile.oldVelocity * 0.2f, 705, 1f);
+            }
             Projectile.position = Projectile.Center;
             Projectile.width = Projectile.height = height;
             Projectile.Center = Projectile.position;

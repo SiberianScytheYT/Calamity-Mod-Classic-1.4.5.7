@@ -68,7 +68,7 @@ namespace CalRD.Projectiles.Magic
                 FiringEffects(gemPos);
                 if (Projectile.owner == Main.myPlayer)
                 {
-                    Projectile laser = Projectile.NewProjectileDirect(Entity.GetSource_FromThis(), gemPos, Projectile.velocity, ModContent.ProjectileType<ValkyrieRayBeam>(), Projectile.damage, Projectile.knockBack, Projectile.owner);
+                    Projectile laser = Projectile.NewProjectileDirect(Projectile.GetSource_FromThis(), gemPos, Projectile.velocity, ModContent.ProjectileType<ValkyrieRayBeam>(), Projectile.damage, Projectile.knockBack, Projectile.owner);
                     laser.Center = gemPos;
                 }
             }

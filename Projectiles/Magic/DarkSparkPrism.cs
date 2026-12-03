@@ -148,7 +148,7 @@ namespace CalRD.Projectiles.Magic
                         int num29 = Projectile.damage;
                         for (int l = 0; l < 7; l++)
                         {
-                            Projectile.NewProjectile(Entity.GetSource_FromThis(), center3.X, center3.Y, vector12.X, vector12.Y, ModContent.ProjectileType<DarkSparkBeam>(), num29, Projectile.knockBack, Projectile.owner, (float)l, Projectile.GetByUUID(Projectile.owner, Projectile.whoAmI));
+                            Projectile.NewProjectile(Projectile.GetSource_FromAI(), center3.X, center3.Y, vector12.X, vector12.Y, ModContent.ProjectileType<DarkSparkBeam>(), num29, Projectile.knockBack, Projectile.owner, (float)l, Projectile.GetByUUID(Projectile.owner, Projectile.whoAmI));
                         }
                         Projectile.netUpdate = true;
                     }

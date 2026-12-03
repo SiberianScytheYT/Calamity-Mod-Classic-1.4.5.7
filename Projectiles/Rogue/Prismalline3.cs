@@ -51,7 +51,7 @@ namespace CalRD.Projectiles.Rogue
 				for (int s = 0; s < shardCount; s++)
 				{
 					Vector2 velocity = CalamityUtils.RandomVelocity(100f, 70f, 100f);
-					int shard = Projectile.NewProjectile(Entity.GetSource_FromThis(), Projectile.Center, velocity, ModContent.ProjectileType<AquashardSplit>(), Projectile.damage / 3, 0f, Projectile.owner, 0f, 0f);
+					int shard = Projectile.NewProjectile(Projectile.GetSource_FromThis(), Projectile.Center, velocity, ModContent.ProjectileType<AquashardSplit>(), Projectile.damage / 3, 0f, Projectile.owner, 0f, 0f);
 					Main.projectile[shard].Calamity().forceRogue = true;
 					Main.projectile[shard].penetrate = 1;
 				}

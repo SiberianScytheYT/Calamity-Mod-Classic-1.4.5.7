@@ -87,10 +87,10 @@ namespace CalRD.Projectiles.Hybrid
 						for (int i = 0; i < 4; i++)
 						{
 							offsetAngle = startAngle + deltaAngle * (i + i * i) / 2f + 32f * i;
-							int disk = Projectile.NewProjectile(Entity.GetSource_FromThis(), Projectile.Center.X, Projectile.Center.Y, (float)(Math.Sin(offsetAngle) * 5f), (float)(Math.Cos(offsetAngle) * 5f), splitProj, Projectile.damage, Projectile.knockBack, Projectile.owner);
+							int disk = Projectile.NewProjectile(Projectile.GetSource_FromThis(), Projectile.Center.X, Projectile.Center.Y, (float)(Math.Sin(offsetAngle) * 5f), (float)(Math.Cos(offsetAngle) * 5f), splitProj, Projectile.damage, Projectile.knockBack, Projectile.owner);
 							Main.projectile[disk].Calamity().forceMelee = Projectile.CountsAsClass(DamageClass.Melee);
 							Main.projectile[disk].Calamity().forceRogue = Projectile.Calamity().rogue;
-							int disk2 = Projectile.NewProjectile(Entity.GetSource_FromThis(), Projectile.Center.X, Projectile.Center.Y, (float)(-Math.Sin(offsetAngle) * 5f), (float)(-Math.Cos(offsetAngle) * 5f), splitProj, Projectile.damage, Projectile.knockBack, Projectile.owner);
+							int disk2 = Projectile.NewProjectile(Projectile.GetSource_FromThis(), Projectile.Center.X, Projectile.Center.Y, (float)(-Math.Sin(offsetAngle) * 5f), (float)(-Math.Cos(offsetAngle) * 5f), splitProj, Projectile.damage, Projectile.knockBack, Projectile.owner);
 							Main.projectile[disk2].Calamity().forceMelee = Projectile.CountsAsClass(DamageClass.Melee);
 							Main.projectile[disk2].Calamity().forceRogue = Projectile.Calamity().rogue;
 						}

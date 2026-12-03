@@ -31,7 +31,7 @@ namespace CalRD.Projectiles.Magic
             Projectile.ai[0] += 1f;
             if (Projectile.ai[0] % 6f == 0f && Projectile.owner == Main.myPlayer)
             {
-                Projectile.NewProjectile(Entity.GetSource_FromThis(), Projectile.Center, Vector2.Zero, ModContent.ProjectileType<FabOrb>(), Projectile.damage, Projectile.knockBack, Projectile.owner, 0f, 0f);
+                Projectile.NewProjectile(Projectile.GetSource_FromAI(), Projectile.Center, Vector2.Zero, ModContent.ProjectileType<FabOrb>(), Projectile.damage, Projectile.knockBack, Projectile.owner, 0f, 0f);
             }
 
             if (Projectile.ai[0] > 16f && Projectile.ai[0] % 2f == 0f)

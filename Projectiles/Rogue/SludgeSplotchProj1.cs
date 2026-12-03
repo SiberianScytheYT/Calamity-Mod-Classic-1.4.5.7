@@ -115,7 +115,7 @@ namespace CalRD.Projectiles.Rogue
                     sparkVelocity.Normalize();
                     sparkVelocity *= 7;
 
-                    Projectile.NewProjectile(Entity.GetSource_FromThis(), Projectile.Center, sparkVelocity, ModContent.ProjectileType<SludgeSplotchProj2>(), 7, 0, Projectile.owner, 0, 0);
+                    Projectile.NewProjectile(Projectile.GetSource_FromThis(), Projectile.Center, sparkVelocity, ModContent.ProjectileType<SludgeSplotchProj2>(), 7, 0, Projectile.owner, 0, 0);
                 }
             }
 

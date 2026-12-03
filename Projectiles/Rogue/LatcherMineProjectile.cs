@@ -138,12 +138,12 @@ namespace CalRD.Projectiles.Rogue
                 if (Main.rand.NextBool(2) && Projectile.Calamity().stealthStrike)
                 {
                     Vector2 shrapnelVelocity = (Vector2.UnitY * (-16f + Main.rand.NextFloat(-3, 12f))).RotatedByRandom((double)MathHelper.ToRadians(40f));
-                    Projectile.NewProjectile(Entity.GetSource_FromThis(), Projectile.Top, shrapnelVelocity, ModContent.ProjectileType<BarrelShrapnel>(), Projectile.damage, 3f, Projectile.owner);
+                    Projectile.NewProjectile(Projectile.GetSource_FromThis(), Projectile.Top, shrapnelVelocity, ModContent.ProjectileType<BarrelShrapnel>(), Projectile.damage, 3f, Projectile.owner);
                 }
                 else
                 {
                     Vector2 fireVelocity = (Vector2.UnitY * (-16f + Main.rand.NextFloat(-3, 12f))).RotatedByRandom((double)MathHelper.ToRadians(40f));
-                    int fireIndex = Projectile.NewProjectile(Entity.GetSource_FromThis(), Projectile.Top, fireVelocity, ModContent.ProjectileType<TotalityFire>(), Projectile.damage / 3, 1f, Projectile.owner);
+                    int fireIndex = Projectile.NewProjectile(Projectile.GetSource_FromThis(), Projectile.Top, fireVelocity, ModContent.ProjectileType<TotalityFire>(), Projectile.damage / 3, 1f, Projectile.owner);
                     Main.projectile[fireIndex].localNPCHitCooldown = -2;
                 }
             }

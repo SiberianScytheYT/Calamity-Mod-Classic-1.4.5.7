@@ -156,7 +156,7 @@ namespace CalRD.Projectiles.Hybrid
             Vector2 pos = Projectile.Center + directOffset + velocityOffset;
             if (Projectile.owner == Main.myPlayer)
             {
-                int proj = Projectile.NewProjectile(Entity.GetSource_FromThis(), pos, Vector2.Zero, bladeID, bladeDamage, bladeKB, Projectile.owner, 0f, spin);
+                int proj = Projectile.NewProjectile(Projectile.GetSource_FromThis(), pos, Vector2.Zero, bladeID, bladeDamage, bladeKB, Projectile.owner, 0f, spin);
                 CalamityGlobalProjectile cgp = Main.projectile[proj].Calamity();
                 if (Projectile.CountsAsClass(DamageClass.Melee))
                     cgp.forceMelee = true;

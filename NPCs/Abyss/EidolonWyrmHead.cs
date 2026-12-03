@@ -180,7 +180,7 @@ namespace CalRD.NPCs.Abyss
                         int random = Main.rand.Next(3);
                         if (random == 0)
                         {
-                            Projectile.NewProjectile(Entity.GetSource_FromThis(), vector2.X, vector2.Y, 0f, 0f, ProjectileID.CultistBossLightningOrb, damage, 0f, Main.myPlayer, 0f, 0f);
+                            Projectile.NewProjectile(NPC.GetSource_FromAI(), vector2.X, vector2.Y, 0f, 0f, ProjectileID.CultistBossLightningOrb, damage, 0f, Main.myPlayer, 0f, 0f);
                         }
                         else if (random == 1)
                         {
@@ -193,7 +193,7 @@ namespace CalRD.NPCs.Abyss
                             for (int n = 0; n < 1; n++)
                             {
                                 Vector2 vector4 = vec * 4f;
-                                Projectile.NewProjectile(Entity.GetSource_FromThis(), vector2.X, vector2.Y, vector4.X, vector4.Y, ProjectileID.CultistBossIceMist, damage, 0f, Main.myPlayer, 0f, 1f);
+                                Projectile.NewProjectile(NPC.GetSource_FromAI(), vector2.X, vector2.Y, vector4.X, vector4.Y, ProjectileID.CultistBossIceMist, damage, 0f, Main.myPlayer, 0f, 1f);
                             }
                         }
                         else

@@ -317,7 +317,7 @@ namespace CalRD.Projectiles.Summon
 							Vector2 projVect = targetLocation - Projectile.Center;
 							projVect.Normalize();
 							projVect *= scaleFactor4;
-							Projectile.NewProjectile(Entity.GetSource_FromThis(), Projectile.Center.X, Projectile.Center.Y, projVect.X, projVect.Y, projType, (int)(Projectile.damage * 0.6f), 0f, Main.myPlayer, 0f, 0f);
+							Projectile.NewProjectile(Projectile.GetSource_FromThis(), Projectile.Center.X, Projectile.Center.Y, projVect.X, projVect.Y, projType, (int)(Projectile.damage * 0.6f), 0f, Main.myPlayer, 0f, 0f);
 							Projectile.netUpdate = true;
 						}
 					}
@@ -340,7 +340,7 @@ namespace CalRD.Projectiles.Summon
 								projVect2.Normalize();
 								float SpeedX = projVect2.X + (float)Main.rand.Next(-30, 31) * 0.05f;
 								float SpeedY = projVect2.Y + (float)Main.rand.Next(-30, 31) * 0.05f;
-								int bee = Projectile.NewProjectile(Entity.GetSource_FromThis(), Projectile.Center.X, Projectile.Center.Y, SpeedX, SpeedY, projType, (int)(Projectile.damage * 0.8f), 0f, Main.myPlayer, 0f, 0f);
+								int bee = Projectile.NewProjectile(Projectile.GetSource_FromThis(), Projectile.Center.X, Projectile.Center.Y, SpeedX, SpeedY, projType, (int)(Projectile.damage * 0.8f), 0f, Main.myPlayer, 0f, 0f);
 								if (projType == bigBee)
 								{
 									Main.projectile[bee].frame = 2;

@@ -288,7 +288,7 @@ namespace CalRD.Projectiles.Summon
 			float speedMult = 16f;
 			targetVec.Normalize();
 			targetVec *= speedMult;
-			int spike = Projectile.NewProjectile(Entity.GetSource_FromThis(), Projectile.Center, targetVec, ModContent.ProjectileType<CausticStaffProjectile>(), Projectile.damage, Projectile.knockBack, Projectile.owner, debuffToInflict, 0f);
+			int spike = Projectile.NewProjectile(Projectile.GetSource_FromThis(), Projectile.Center, targetVec, ModContent.ProjectileType<CausticStaffProjectile>(), Projectile.damage, Projectile.knockBack, Projectile.owner, debuffToInflict, 0f);
 			debuffToInflict++;
 			if (debuffToInflict >= 5f)
 				debuffToInflict = 0f;

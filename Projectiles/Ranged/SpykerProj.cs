@@ -72,7 +72,7 @@ namespace CalRD.Projectiles.Ranged
                 for (int p = 0; p < projAmt; p++)
                 {
 					Vector2 velocity = CalamityUtils.RandomVelocity(100f, 70f, 100f);
-                    Projectile.NewProjectile(Entity.GetSource_FromThis(), Projectile.Center, velocity, ModContent.ProjectileType<NeedlerProj>(), (int)(Projectile.damage * 0.65), 0f, Projectile.owner, 0f, 0f);
+                    Projectile.NewProjectile(Projectile.GetSource_FromThis(), Projectile.Center, velocity, ModContent.ProjectileType<NeedlerProj>(), (int)(Projectile.damage * 0.65), 0f, Projectile.owner, 0f, 0f);
                 }
             }
             for (int num621 = 0; num621 < 3; num621++)

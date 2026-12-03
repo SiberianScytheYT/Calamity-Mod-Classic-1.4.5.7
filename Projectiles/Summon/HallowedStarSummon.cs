@@ -64,7 +64,7 @@ namespace CalRD.Projectiles.Summon
             Projectile.rotation += (Math.Abs(Projectile.velocity.X) + Math.Abs(Projectile.velocity.Y)) * 0.01f * Projectile.direction;
             if (Main.rand.NextBool(48))
             {
-                int idx = Gore.NewGore(Entity.GetSource_FromThis(), Projectile.Center, Projectile.velocity * 0.2f, 16, 1f);
+                int idx = Gore.NewGore(Projectile.GetSource_FromThis(), Projectile.Center, Projectile.velocity * 0.2f, 16, 1f);
                 Main.gore[idx].velocity *= 0.66f;
                 Main.gore[idx].velocity += Projectile.velocity * 0.3f;
             }
@@ -77,7 +77,7 @@ namespace CalRD.Projectiles.Summon
                 }
                 if (Main.rand.NextBool(20))
                 {
-                    Gore.NewGore(Entity.GetSource_FromThis(), Projectile.position, new Vector2(Projectile.velocity.X * 0.2f, Projectile.velocity.Y * 0.2f), Main.rand.Next(16, 18), 1f);
+                    Gore.NewGore(Projectile.GetSource_FromThis(), Projectile.position, new Vector2(Projectile.velocity.X * 0.2f, Projectile.velocity.Y * 0.2f), Main.rand.Next(16, 18), 1f);
                 }
             }
         }
@@ -116,7 +116,7 @@ namespace CalRD.Projectiles.Summon
             }
             for (int i = 0; i < 3; i++)
             {
-                Gore.NewGore(Entity.GetSource_FromThis(), Projectile.position, Projectile.velocity * 0.05f, Main.rand.Next(16, 18), 1f);
+                Gore.NewGore(Projectile.GetSource_FromThis(), Projectile.position, Projectile.velocity * 0.05f, Main.rand.Next(16, 18), 1f);
             }
         }
     }

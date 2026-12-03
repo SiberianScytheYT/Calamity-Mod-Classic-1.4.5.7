@@ -54,7 +54,7 @@ namespace CalRD.Projectiles.Summon
         {
             target.AddBuff(ModContent.BuffType<Nightwither>(), 300);
             float x4 = Main.rgbToHsl(new Color(103, 203, Main.DiscoB)).X;
-			Projectile.NewProjectile(Entity.GetSource_FromThis(), Projectile.Center.X, Projectile.Center.Y, 0f, 0f, ModContent.ProjectileType<SiriusExplosion>(), Projectile.damage, Projectile.knockBack, Projectile.owner, x4, (float)Projectile.whoAmI);
+			Projectile.NewProjectile(Projectile.GetSource_FromThis(), Projectile.Center.X, Projectile.Center.Y, 0f, 0f, ModContent.ProjectileType<SiriusExplosion>(), Projectile.damage, Projectile.knockBack, Projectile.owner, x4, (float)Projectile.whoAmI);
         }
     }
 }

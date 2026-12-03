@@ -82,7 +82,7 @@ namespace CalRD.Projectiles.DraedonsArsenal
                     if (aimingAtTarget || Projectile.Distance(potentialTarget.Center) < 45f)
                     {
                         SoundEngine.PlaySound(new SoundStyle("CalRD/Sounds/Item/PulseRifleFire"), shootPosition);
-                        Projectile.NewProjectile(Entity.GetSource_FromThis(), shootPosition,
+                        Projectile.NewProjectile(Projectile.GetSource_FromThis(), shootPosition,
                                                  Vector2.Normalize(potentialTarget.Center - shootPosition) * 12f,
                                                  ModContent.ProjectileType<PulseTurretShot>(),
                                                  Projectile.damage,
@@ -92,7 +92,7 @@ namespace CalRD.Projectiles.DraedonsArsenal
                         {
                             for (int i = -1; i <= 1; i += 2)
                             {
-                                Projectile.NewProjectile(Entity.GetSource_FromThis(), shootPosition,
+                                Projectile.NewProjectile(Projectile.GetSource_FromThis(), shootPosition,
                                                          Vector2.Normalize(potentialTarget.Center - shootPosition).RotatedBy(i * MathHelper.ToRadians(28f)) * 7f,
                                                          ModContent.ProjectileType<PulseTurretShot>(),
                                                          Projectile.damage,

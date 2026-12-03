@@ -43,12 +43,12 @@ namespace CalRD.Items.Weapons.Melee
         {
             if (target.life <= (target.lifeMax * 0.2f) && target.canGhostHeal)
             {
-				if (!CalamityPlayer.areThereAnyDamnBosses || Main.rand.NextBool(2))
+				if (!CalamityPlayer.areThereAnyDamnBosses || Main.rand.NextBool(2) && Main.netMode != NetmodeID.Server)
 				{
 					int heartDrop = CalamityPlayer.areThereAnyDamnBosses ? 1 : Main.rand.Next(1, 3);
 					for (int i = 0; i < heartDrop; i++)
 					{
-						Item.NewItem(Entity.GetSource_FromThis(), (int)target.position.X, (int)target.position.Y, target.width, target.height, 58, 1, false, 0, false, false);
+						Item.NewItem(player.GetSource_OnHit(target), (int)target.position.X, (int)target.position.Y, target.width, target.height, 58, 1, false, 0, false, false);
 					}
 				}
                 SoundEngine.PlaySound(SoundID.Item14, target.position);

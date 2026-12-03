@@ -43,8 +43,11 @@ namespace CalRD.Projectiles.Magic
         {
             SoundEngine.PlaySound(SoundID.Item107, Projectile.position);
             SoundEngine.PlaySound(SoundID.Item88, Projectile.position);
-            Gore.NewGore(Entity.GetSource_FromThis(), Projectile.Center, -Projectile.oldVelocity * 0.2f, 704, 1f);
-            Gore.NewGore(Entity.GetSource_FromThis(), Projectile.Center, -Projectile.oldVelocity * 0.2f, 705, 1f);
+            if (Main.netMode != NetmodeID.Server)
+            {
+                Gore.NewGore(Projectile.GetSource_FromThis(), Projectile.Center, -Projectile.oldVelocity * 0.2f, 704, 1f);
+                Gore.NewGore(Projectile.GetSource_FromThis(), Projectile.Center, -Projectile.oldVelocity * 0.2f, 705, 1f);
+            }
             for (int num118 = 0; num118 < 3; num118++)
             {
                 float x = Projectile.position.X + (float)Main.rand.Next(-100, 100);
@@ -61,7 +64,7 @@ namespace CalRD.Projectiles.Magic
 
                 float ai2 = num16 + Projectile.position.Y;
                 if (Projectile.owner == Main.myPlayer)
-                    Projectile.NewProjectile(Entity.GetSource_FromThis(), x, y, num15, num16, ProjectileID.LunarFlare, Projectile.damage / 2, 5f, Projectile.owner, 0f, ai2);
+                    Projectile.NewProjectile(Projectile.GetSource_FromThis(), x, y, num15, num16, ProjectileID.LunarFlare, Projectile.damage / 2, 5f, Projectile.owner, 0f, ai2);
             }
         }
     }

@@ -68,7 +68,7 @@ namespace CalRD.Projectiles.Rogue
                 {
                     scaleFactor10 = 1f;
                 }
-				int defectiveBruh = Gore.NewGore(Entity.GetSource_FromThis(), new Vector2(Projectile.position.X + (float)(Projectile.width / 2) - 24f, Projectile.position.Y + (float)(Projectile.height / 2) - 24f), default, Main.rand.Next(660, 662), 1f);
+				int defectiveBruh = Gore.NewGore(Projectile.GetSource_FromThis(), new Vector2(Projectile.position.X + (float)(Projectile.width / 2) - 24f, Projectile.position.Y + (float)(Projectile.height / 2) - 24f), default, Main.rand.Next(660, 662), 1f);
 				Main.gore[defectiveBruh].velocity *= scaleFactor10;
 				Main.gore[defectiveBruh].velocity += Projectile.velocity;
             }

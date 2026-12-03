@@ -112,11 +112,11 @@ namespace CalRD.Projectiles.Hybrid
                         num629 *= 10f;
                         if (!Projectile.CountsAsClass(DamageClass.Melee))
                         {
-                            Projectile.NewProjectile(Entity.GetSource_FromThis(), Projectile.position.X, Projectile.position.Y, num628, num629, ModContent.ProjectileType<ScourgeoftheCosmosMini>(), (int)((double)Projectile.damage * 0.7), Projectile.knockBack * 0.35f, Main.myPlayer, 0f, 1f);
+                            Projectile.NewProjectile(Projectile.GetSource_FromThis(), Projectile.position.X, Projectile.position.Y, num628, num629, ModContent.ProjectileType<ScourgeoftheCosmosMini>(), (int)((double)Projectile.damage * 0.7), Projectile.knockBack * 0.35f, Main.myPlayer, 0f, 1f);
                         }
                         else
                         {
-                            Projectile.NewProjectile(Entity.GetSource_FromThis(), Projectile.position.X, Projectile.position.Y, num628, num629, ModContent.ProjectileType<ScourgeoftheCosmosMini>(), (int)((double)Projectile.damage * 0.7), Projectile.knockBack * 0.35f, Main.myPlayer, 0f, 0f);
+                            Projectile.NewProjectile(Projectile.GetSource_FromThis(), Projectile.position.X, Projectile.position.Y, num628, num629, ModContent.ProjectileType<ScourgeoftheCosmosMini>(), (int)((double)Projectile.damage * 0.7), Projectile.knockBack * 0.35f, Main.myPlayer, 0f, 0f);
                         }
                         num3 = num627;
                     }
@@ -164,11 +164,11 @@ namespace CalRD.Projectiles.Hybrid
                     num629 *= 10f;
                     if (!Projectile.CountsAsClass(DamageClass.Melee))
                     {
-                        Projectile.NewProjectile(Entity.GetSource_FromThis(), Projectile.position.X, Projectile.position.Y, num628, num629, ModContent.ProjectileType<ScourgeoftheCosmosMini>(), (int)((double)Projectile.damage * 0.7), Projectile.knockBack * 0.35f, Main.myPlayer, 0f, 1f);
+                        Projectile.NewProjectile(Projectile.GetSource_FromThis(), Projectile.position.X, Projectile.position.Y, num628, num629, ModContent.ProjectileType<ScourgeoftheCosmosMini>(), (int)((double)Projectile.damage * 0.7), Projectile.knockBack * 0.35f, Main.myPlayer, 0f, 1f);
                     }
                     else
                     {
-                        Projectile.NewProjectile(Entity.GetSource_FromThis(), Projectile.position.X, Projectile.position.Y, num628, num629, ModContent.ProjectileType<ScourgeoftheCosmosMini>(), (int)((double)Projectile.damage * 0.7), Projectile.knockBack * 0.35f, Main.myPlayer, 0f, 0f);
+                        Projectile.NewProjectile(Projectile.GetSource_FromThis(), Projectile.position.X, Projectile.position.Y, num628, num629, ModContent.ProjectileType<ScourgeoftheCosmosMini>(), (int)((double)Projectile.damage * 0.7), Projectile.knockBack * 0.35f, Main.myPlayer, 0f, 0f);
                     }
                     num3 = num627;
                 }

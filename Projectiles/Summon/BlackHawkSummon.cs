@@ -263,7 +263,7 @@ namespace CalRD.Projectiles.Summon
 				Vector2 velocity = targetVec - Projectile.Center;
 				velocity.Normalize();
 				velocity *= projSpeed;
-				Projectile.NewProjectile(Entity.GetSource_FromThis(), Projectile.Center, velocity, projType, Projectile.damage, Projectile.knockBack, Projectile.owner);
+				Projectile.NewProjectile(Projectile.GetSource_FromThis(), Projectile.Center, velocity, projType, Projectile.damage, Projectile.knockBack, Projectile.owner);
 				Projectile.netUpdate = true;
 			}
 		}

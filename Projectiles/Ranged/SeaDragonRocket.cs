@@ -123,7 +123,7 @@ namespace CalRD.Projectiles.Ranged
                     }
                     velocity.Normalize();
                     velocity *= (float)Main.rand.Next(70, 101) * 0.1f;
-                    int flames = Projectile.NewProjectile(Entity.GetSource_FromThis(), Projectile.Center, velocity, ModContent.ProjectileType<TotalityFire>(), (int)(Projectile.damage * 0.33), 0f, Projectile.owner, 0f, 0f);
+                    int flames = Projectile.NewProjectile(Projectile.GetSource_FromThis(), Projectile.Center, velocity, ModContent.ProjectileType<TotalityFire>(), (int)(Projectile.damage * 0.33), 0f, Projectile.owner, 0f, 0f);
 					Main.projectile[flames].Calamity().forceRanged = true;
 					Main.projectile[flames].penetrate = 3;
                 }

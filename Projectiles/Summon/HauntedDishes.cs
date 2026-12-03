@@ -366,7 +366,7 @@ namespace CalRD.Projectiles.Summon
 							float SpeedY = num15 * num17;
 							int damage = Projectile.damage;
 							int Type = ModContent.ProjectileType<PlateProjectile>();
-							int index = Projectile.NewProjectile(Entity.GetSource_FromThis(), vector2.X, vector2.Y, SpeedX * 2f, SpeedY * 2f, Type, damage, Projectile.knockBack, Projectile.owner, 0f, 0f);
+							int index = Projectile.NewProjectile(Projectile.GetSource_FromThis(), vector2.X, vector2.Y, SpeedX * 2f, SpeedY * 2f, Type, damage, Projectile.knockBack, Projectile.owner, 0f, 0f);
 							if (SpeedX < 0f)
 								Projectile.direction = -1;
 							if (SpeedX > 0f)
@@ -598,7 +598,7 @@ namespace CalRD.Projectiles.Summon
 
         public override void OnKill(int timeLeft)
         {
-			int index = Gore.NewGore(Entity.GetSource_FromThis(), new Vector2(Projectile.position.X - (float) (Projectile.width / 2), Projectile.position.Y - (float) (Projectile.height / 2)), new Vector2(0.0f, 0.0f), Main.rand.Next(61, 64), Projectile.scale);
+			int index = Gore.NewGore(Projectile.GetSource_FromThis(), new Vector2(Projectile.position.X - (float) (Projectile.width / 2), Projectile.position.Y - (float) (Projectile.height / 2)), new Vector2(0.0f, 0.0f), Main.rand.Next(61, 64), Projectile.scale);
 			Main.gore[index].velocity *= 0.1f;
         }
     }
