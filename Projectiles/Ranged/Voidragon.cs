@@ -71,7 +71,7 @@ namespace CalRD.Projectiles.Ranged
                 Main.dust[num59].velocity = value3 * 0.66f;
                 Main.dust[num59].position = Projectile.Center + value3 * 12f;
             }
-            if (Main.rand.NextBool(48))
+            if (Main.rand.NextBool(48) && Main.netMode != NetmodeID.Server)
             {
                 int num60 = Gore.NewGore(Projectile.GetSource_FromThis(), Projectile.Center, new Vector2(Projectile.velocity.X * 0.2f, Projectile.velocity.Y * 0.2f), 16, 1f);
                 Main.gore[num60].velocity *= 0.66f;
@@ -84,7 +84,7 @@ namespace CalRD.Projectiles.Ranged
                 {
                     Dust.NewDust(Projectile.position, Projectile.width, Projectile.height, 173, Projectile.velocity.X * 0.5f, Projectile.velocity.Y * 0.5f, 150, default, 1.2f);
                 }
-                if (Main.rand.NextBool(20))
+                if (Main.rand.NextBool(20) && Main.netMode != NetmodeID.Server)
                 {
                     Gore.NewGore(Projectile.GetSource_FromThis(), Projectile.position, new Vector2(Projectile.velocity.X * 0.2f, Projectile.velocity.Y * 0.2f), Main.rand.Next(16, 18), 1f);
                 }

@@ -596,7 +596,7 @@ namespace CalRD.CalPlayer
 
             if ((calamityPlayer.cadence || calamityPlayer.ladHearts > 0) && !Player.loveStruck)
             {
-                if (Main.rand.NextBool(5) && drawInfo.shadow == 0f)
+                if (Main.rand.NextBool(5) && drawInfo.shadow == 0f && Main.netMode != NetmodeID.Server)
                 {
                     Vector2 velocity = Main.rand.NextVector2Unit();
                     velocity.X *= 0.66f;

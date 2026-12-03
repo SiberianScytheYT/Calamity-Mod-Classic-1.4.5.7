@@ -4213,7 +4213,7 @@ namespace CalRD.CalPlayer
                         Main.dust[confetti].velocity.Y += Main.rand.Next(-50, 51) * 0.05f;
                         Main.dust[confetti].scale *= (float)(1.0 + Main.rand.Next(-30, 31) * 0.01);
                     }
-                    if (Main.rand.NextBool(40))
+                    if (Main.rand.NextBool(40) && Main.netMode != NetmodeID.Server)
                     {
                         int confettiGore = Main.rand.Next(276, 283);
                         int confetti = Gore.NewGore(Player.GetSource_FromThis(), new Vector2(hitbox.X, hitbox.Y), Player.velocity, confettiGore, 1f);

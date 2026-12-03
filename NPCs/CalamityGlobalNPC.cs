@@ -4024,7 +4024,7 @@ namespace CalRD.NPCs
             }
 			if (ladHearts > 0 && !npc.loveStruck)
 			{
-				if (Main.rand.NextBool(5))
+				if (Main.rand.NextBool(5) && Main.netMode != NetmodeID.Server)
 				{
 					Vector2 velocity = CalamityUtils.RandomVelocity(10f, 1f, 1f, 0.66f);
 					int heart = Gore.NewGore(npc.GetSource_FromThis(), npc.position + new Vector2(Main.rand.Next(npc.width + 1), Main.rand.Next(npc.height + 1)), velocity * Main.rand.Next(3, 6) * 0.33f, 331, Main.rand.Next(40, 121) * 0.01f);

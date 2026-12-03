@@ -598,8 +598,11 @@ namespace CalRD.Projectiles.Summon
 
         public override void OnKill(int timeLeft)
         {
-			int index = Gore.NewGore(Projectile.GetSource_FromThis(), new Vector2(Projectile.position.X - (float) (Projectile.width / 2), Projectile.position.Y - (float) (Projectile.height / 2)), new Vector2(0.0f, 0.0f), Main.rand.Next(61, 64), Projectile.scale);
-			Main.gore[index].velocity *= 0.1f;
+	        if (Main.netMode != NetmodeID.Server)
+	        {
+		        int index = Gore.NewGore(Projectile.GetSource_FromThis(), new Vector2(Projectile.position.X - (float) (Projectile.width / 2), Projectile.position.Y - (float) (Projectile.height / 2)), new Vector2(0.0f, 0.0f), Main.rand.Next(61, 64), Projectile.scale);
+		        Main.gore[index].velocity *= 0.1f;
+			}
         }
     }
 }

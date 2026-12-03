@@ -173,7 +173,7 @@ namespace CalRD.Projectiles
                     if (Main.rand.NextBool(10))
                         Dust.NewDust(projectile.position, projectile.width, projectile.height, 58, projectile.velocity.X * 0.5f, projectile.velocity.Y * 0.5f, 150, default, 1.2f);
 
-                    if (Main.rand.NextBool(20))
+                    if (Main.rand.NextBool(20) && Main.netMode != NetmodeID.Server)
                         Gore.NewGore(projectile.GetSource_FromThis(), projectile.position, new Vector2(projectile.velocity.X * 0.2f, projectile.velocity.Y * 0.2f), Main.rand.Next(16, 18), 1f);
                 }
                 return false;
@@ -1199,12 +1199,15 @@ namespace CalRD.Projectiles
                         if (Main.rand.NextBool(40))
                         {
                             int Type = Main.rand.Next(276, 283);
-                            int index = Gore.NewGore(projectile.GetSource_FromThis(), projectile.position, velocity, Type, 1f);
-                            Main.gore[index].velocity.X *= (float)(1.0 + Main.rand.Next(-50, 51) * 0.01);
-                            Main.gore[index].velocity.Y *= (float)(1.0 + Main.rand.Next(-50, 51) * 0.01);
-                            Main.gore[index].scale *= (float)(1.0 + Main.rand.Next(-20, 21) * 0.01);
-                            Main.gore[index].velocity.X += Main.rand.Next(-50, 51) * 0.05f;
-                            Main.gore[index].velocity.Y += Main.rand.Next(-50, 51) * 0.05f;
+                            if (Main.netMode != NetmodeID.Server)
+                            {
+                                int index = Gore.NewGore(projectile.GetSource_FromThis(), projectile.position, velocity, Type, 1f);
+                                Main.gore[index].velocity.X *= (float)(1.0 + Main.rand.Next(-50, 51) * 0.01);
+                                Main.gore[index].velocity.Y *= (float)(1.0 + Main.rand.Next(-50, 51) * 0.01);
+                                Main.gore[index].scale *= (float)(1.0 + Main.rand.Next(-20, 21) * 0.01);
+                                Main.gore[index].velocity.X += Main.rand.Next(-50, 51) * 0.05f;
+                                Main.gore[index].velocity.Y += Main.rand.Next(-50, 51) * 0.05f;
+                            }
                         }
                     }
                 }

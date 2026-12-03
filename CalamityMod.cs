@@ -936,7 +936,7 @@ namespace CalRD
                 cg *= 0.9f;
                 cb *= 0.9f;
             }
-            if (loveStruck && effects && shadow == 0f && Main.instance.IsActive && !Main.gamePaused && Main.rand.NextBool(5))
+            if (loveStruck && effects && shadow == 0f && Main.instance.IsActive && !Main.gamePaused && Main.rand.NextBool(5) && Main.netMode != NetmodeID.Server)
             {
                 Vector2 value = new Vector2(Main.rand.Next(-10, 11), Main.rand.Next(-10, 11));
                 value.Normalize();

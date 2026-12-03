@@ -534,8 +534,11 @@ namespace CalRD.Projectiles.Summon
 
         public override void OnKill(int timeLeft)
         {
-			int index = Gore.NewGore(Projectile.GetSource_FromThis(), Projectile.Center, new Vector2(0f, 0f), Main.rand.Next(61, 64), Projectile.scale);
-			Main.gore[index].velocity *= 0.1f;
+	        if (Main.netMode != NetmodeID.Server)
+	        {
+		        int index = Gore.NewGore(Projectile.GetSource_FromThis(), Projectile.Center, new Vector2(0f, 0f), Main.rand.Next(61, 64), Projectile.scale);
+		        Main.gore[index].velocity *= 0.1f;
+			}
         }
 
         public override bool? CanDamage()/* tModPorter Suggestion: Return null instead of true */ => false;

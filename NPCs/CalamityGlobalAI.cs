@@ -324,7 +324,7 @@ namespace CalRD.NPCs
                 if (npc.ai[0] >= 60f)
                     flag9 = true;
 
-                if (npc.ai[0] == 60f)
+                if (npc.ai[0] == 60f && Main.netMode != NetmodeID.Server)
                     Gore.NewGore(npc.GetSource_FromThis(), npc.Center + new Vector2(-40f, -(float)npc.height / 2), npc.velocity, 734, 1f);
 
                 if (npc.ai[0] >= 60f && Main.netMode != NetmodeID.MultiplayerClient)
@@ -904,12 +904,15 @@ namespace CalRD.NPCs
                         SoundEngine.PlaySound(SoundID.NPCHit1, npc.position);
 
                         int num;
-                        for (int num35 = 0; num35 < 2; num35 = num + 1)
+                        if (Main.netMode != NetmodeID.Server)
                         {
-                            Gore.NewGore(npc.GetSource_FromThis(), npc.position, new Vector2(Main.rand.Next(-30, 31) * 0.2f, Main.rand.Next(-30, 31) * 0.2f), 8, 1f);
-                            Gore.NewGore(npc.GetSource_FromThis(), npc.position, new Vector2(Main.rand.Next(-30, 31) * 0.2f, Main.rand.Next(-30, 31) * 0.2f), 7, 1f);
-                            Gore.NewGore(npc.GetSource_FromThis(), npc.position, new Vector2(Main.rand.Next(-30, 31) * 0.2f, Main.rand.Next(-30, 31) * 0.2f), 6, 1f);
-                            num = num35;
+                            for (int num35 = 0; num35 < 2; num35 = num + 1)
+                            {
+                                Gore.NewGore(npc.GetSource_FromThis(), npc.position, new Vector2(Main.rand.Next(-30, 31) * 0.2f, Main.rand.Next(-30, 31) * 0.2f), 8, 1f);
+                                Gore.NewGore(npc.GetSource_FromThis(), npc.position, new Vector2(Main.rand.Next(-30, 31) * 0.2f, Main.rand.Next(-30, 31) * 0.2f), 7, 1f);
+                                Gore.NewGore(npc.GetSource_FromThis(), npc.position, new Vector2(Main.rand.Next(-30, 31) * 0.2f, Main.rand.Next(-30, 31) * 0.2f), 6, 1f);
+                                num = num35;
+                            }
                         }
 
                         for (int num36 = 0; num36 < 20; num36 = num + 1)
@@ -2030,7 +2033,7 @@ namespace CalRD.NPCs
             if (npc.ai[0] < 0f)
             {
                 // Spawn gore
-                if (npc.localAI[2] == 0f)
+                if (npc.localAI[2] == 0f && Main.netMode != NetmodeID.Server)
                 {
                     SoundEngine.PlaySound(SoundID.NPCHit1, npc.position);
 

@@ -775,19 +775,22 @@ namespace CalRD.Projectiles.Summon
                 {
                     scaleFactor10 = 1f;
                 }
-                for (int i = 0; i < 4; i++)
+                if (Main.netMode != NetmodeID.Server)
                 {
-                    int num626 = Gore.NewGore(Projectile.GetSource_FromThis(), new Vector2(Projectile.position.X + (float)(Projectile.width / 2) - 24f, Projectile.position.Y + (float)(Projectile.height / 2) - 24f), default, Main.rand.Next(61, 64), 1f);
-                    Gore gore = Main.gore[num626];
-                    gore.velocity *= scaleFactor10;
-                    if (i == 0 || i == 2)
-                        gore.velocity.X += 1f;
-                    else
-                        gore.velocity.X -= 1f;
-                    if (i < 2)
-                        gore.velocity.Y += 1f;
-                    else
-                        gore.velocity.Y -= 1f;
+                    for (int i = 0; i < 4; i++)
+                    {
+                        int num626 = Gore.NewGore(Projectile.GetSource_FromThis(), new Vector2(Projectile.position.X + (float)(Projectile.width / 2) - 24f, Projectile.position.Y + (float)(Projectile.height / 2) - 24f), default, Main.rand.Next(61, 64), 1f);
+                        Gore gore = Main.gore[num626];
+                        gore.velocity *= scaleFactor10;
+                        if (i == 0 || i == 2)
+                            gore.velocity.X += 1f;
+                        else
+                            gore.velocity.X -= 1f;
+                        if (i < 2)
+                            gore.velocity.Y += 1f;
+                        else
+                            gore.velocity.Y -= 1f;
+                    }
                 }
             }
         }
