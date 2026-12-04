@@ -48,9 +48,6 @@ namespace CalRD.Projectiles.Summon
 			//On spawn effects
 			if (Projectile.localAI[0] == 0f)
 			{
-				//Set constants
-				modProj.spawnedPlayerMinionDamageValue = player.MinionDamage();
-				modProj.spawnedPlayerMinionProjectileDamageValue = Projectile.damage;
 				//Spawn dust
 				int dustAmt = 36;
 				for (int dustIndex = 0; dustIndex < dustAmt; dustIndex++)
@@ -63,14 +60,6 @@ namespace CalRD.Projectiles.Summon
 					Main.dust[fire].velocity = dustVel;
 				}
 				Projectile.localAI[0] += 1f;
-			}
-
-			//Flexible minion damage update
-			if (player.MinionDamage() != modProj.spawnedPlayerMinionDamageValue)
-			{
-				int damage2 = (int)((float)modProj.spawnedPlayerMinionProjectileDamageValue /
-					modProj.spawnedPlayerMinionDamageValue * player.MinionDamage());
-				Projectile.damage = damage2;
 			}
 
 			//Update frames

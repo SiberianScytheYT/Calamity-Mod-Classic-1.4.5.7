@@ -53,13 +53,6 @@ namespace CalRD.Projectiles.Summon
                 Projectile.frame = (Projectile.frame + 1) % Main.projFrames[Projectile.type];
                 Projectile.frameCounter = 0;
             }
-            if (player.MinionDamage() != Projectile.Calamity().spawnedPlayerMinionDamageValue)
-            {
-                int trueDamage = (int)((float)Projectile.Calamity().spawnedPlayerMinionProjectileDamageValue /
-                    Projectile.Calamity().spawnedPlayerMinionDamageValue *
-                    player.MinionDamage());
-                Projectile.damage = trueDamage;
-            }
             bool isCorrectProjectile = Projectile.type == ModContent.ProjectileType<BelladonnaSpirit>();
             player.AddBuff(ModContent.BuffType<BelladonnaSpiritBuff>(), 3600);
             if (isCorrectProjectile)
@@ -93,8 +86,6 @@ namespace CalRD.Projectiles.Summon
         }
         public void Initialize(Player player)
         {
-            Projectile.Calamity().spawnedPlayerMinionDamageValue = player.MinionDamage();
-            Projectile.Calamity().spawnedPlayerMinionProjectileDamageValue = Projectile.damage;
             for (int i = 0; i < 45; i++)
             {
                 float angle = MathHelper.TwoPi / 45f * i;

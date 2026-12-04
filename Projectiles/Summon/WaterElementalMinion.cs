@@ -58,8 +58,6 @@ namespace CalRD.Projectiles.Summon
             }
             if (dust > 0)
             {
-                Projectile.Calamity().spawnedPlayerMinionDamageValue = player.MinionDamage();
-                Projectile.Calamity().spawnedPlayerMinionProjectileDamageValue = Projectile.damage;
                 int num501 = 50;
                 for (int num502 = 0; num502 < num501; num502++)
                 {
@@ -68,12 +66,6 @@ namespace CalRD.Projectiles.Summon
                     Main.dust[num503].scale *= 1.15f;
                 }
                 dust--;
-            }
-            if (player.MinionDamage() != Projectile.Calamity().spawnedPlayerMinionDamageValue)
-            {
-                int damage2 = (int)((float)Projectile.Calamity().spawnedPlayerMinionProjectileDamageValue /
-                    Projectile.Calamity().spawnedPlayerMinionDamageValue * player.MinionDamage());
-                Projectile.damage = damage2;
             }
             Lighting.AddLight(Projectile.Center, 0f, 0.25f, 1.5f);
             Projectile.frameCounter++;

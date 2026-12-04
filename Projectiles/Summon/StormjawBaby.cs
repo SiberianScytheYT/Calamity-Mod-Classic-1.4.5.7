@@ -46,8 +46,6 @@ namespace CalRD.Projectiles.Summon
 			CalamityGlobalProjectile modProj = Projectile.Calamity();
             if (dust == 0f)
             {
-                modProj.spawnedPlayerMinionDamageValue = player.MinionDamage();
-                modProj.spawnedPlayerMinionProjectileDamageValue = Projectile.damage;
                 int dustAmt = 36;
                 for (int d = 0; d < dustAmt; d++)
                 {
@@ -60,12 +58,6 @@ namespace CalRD.Projectiles.Summon
                     Main.dust[spark].velocity = dustVel;
                 }
                 dust += 1f;
-            }
-            if (player.MinionDamage() != modProj.spawnedPlayerMinionDamageValue)
-            {
-                int damage2 = (int)((float)modProj.spawnedPlayerMinionProjectileDamageValue /
-                    modProj.spawnedPlayerMinionDamageValue * player.MinionDamage());
-                Projectile.damage = damage2;
             }
             bool projTypeCheck = Projectile.type == ModContent.ProjectileType<StormjawBaby>();
             player.AddBuff(ModContent.BuffType<StormjawBuff>(), 3600);

@@ -41,8 +41,6 @@ namespace CalRD.Projectiles.Summon
             CalamityPlayer modPlayer = player.Calamity();
             if (Projectile.localAI[0] == 0f)
             {
-                Projectile.Calamity().spawnedPlayerMinionDamageValue = player.MinionDamage();
-                Projectile.Calamity().spawnedPlayerMinionProjectileDamageValue = Projectile.damage;
                 for (int i = 0; i < 45; i++)
                 {
                     float angle = MathHelper.TwoPi / 45f * i;
@@ -61,13 +59,6 @@ namespace CalRD.Projectiles.Summon
             if (Projectile.frame >= Main.projFrames[Projectile.type])
             {
                 Projectile.frame = 0;
-            }
-            if (player.MinionDamage() != Projectile.Calamity().spawnedPlayerMinionDamageValue)
-            {
-                int trueDamage = (int)((float)Projectile.Calamity().spawnedPlayerMinionProjectileDamageValue /
-                    Projectile.Calamity().spawnedPlayerMinionDamageValue *
-                    player.MinionDamage());
-                Projectile.damage = trueDamage;
             }
             bool isCorrectProjectile = Projectile.type == ModContent.ProjectileType<TacticalPlagueEngineSummon>();
             player.AddBuff(ModContent.BuffType<TacticalPlagueEngineBuff>(), 3600);

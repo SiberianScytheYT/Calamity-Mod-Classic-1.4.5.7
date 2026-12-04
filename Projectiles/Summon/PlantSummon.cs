@@ -71,17 +71,9 @@ namespace CalRD.Projectiles.Summon
 
             if (!initialized)
             {
-                modProj.spawnedPlayerMinionDamageValue = player.MinionDamage();
-                modProj.spawnedPlayerMinionProjectileDamageValue = Projectile.damage;
 				SpawnDust();
 				SpawnTentacles();
                 initialized = true;
-            }
-            if (player.MinionDamage() != modProj.spawnedPlayerMinionDamageValue)
-            {
-                int damage2 = (int)((float)modProj.spawnedPlayerMinionProjectileDamageValue /
-                    modProj.spawnedPlayerMinionDamageValue * player.MinionDamage());
-                Projectile.damage = damage2;
             }
 
             bool correctMinion = Projectile.type == ModContent.ProjectileType<PlantSummon>();

@@ -51,8 +51,6 @@ namespace CalRD.Projectiles
 
         // Damage Adjusters
         private bool setDamageValues = true;
-        public float spawnedPlayerMinionDamageValue = 1f;
-        public int spawnedPlayerMinionProjectileDamageValue = 0;
         public int defDamage = 0;
 
         // Rogue Stuff
@@ -829,25 +827,6 @@ namespace CalRD.Projectiles
             {
                 ironHeartDamage = 0;
             }
-
-            if (projectile.ModProjectile != null && projectile.ModProjectile.Mod.Name.Equals("CalRD"))
-                goto SKIP_CALAMITY;
-
-            if ((projectile.minion || projectile.sentry) && !ProjectileID.Sets.StardustDragon[projectile.type]) //For all other mods and vanilla, exclude dragon due to bugs
-            {
-                if (setDamageValues)
-                {
-                    spawnedPlayerMinionDamageValue = player.MinionDamage();
-                    spawnedPlayerMinionProjectileDamageValue = projectile.damage;
-                    setDamageValues = false;
-                }
-                if (player.MinionDamage() != spawnedPlayerMinionDamageValue)
-                {
-                    int damage2 = (int)(spawnedPlayerMinionProjectileDamageValue / spawnedPlayerMinionDamageValue * player.MinionDamage());
-                    projectile.damage = damage2;
-                }
-            }
-            SKIP_CALAMITY:
 
             // If rogue projectiles are not internally throwing while in-flight, they can never critically strike.
             if (rogue)

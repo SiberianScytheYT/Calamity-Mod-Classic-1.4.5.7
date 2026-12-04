@@ -64,8 +64,6 @@ namespace CalRD.Projectiles.Summon
 			//Initializing dust and damage
             if (Projectile.localAI[0] == 0f)
             {
-                Projectile.Calamity().spawnedPlayerMinionDamageValue = player.MinionDamage();
-                Projectile.Calamity().spawnedPlayerMinionProjectileDamageValue = Projectile.damage;
                 int num226 = 36;
                 for (int num227 = 0; num227 < num226; num227++)
                 {
@@ -78,15 +76,6 @@ namespace CalRD.Projectiles.Summon
                     Main.dust[num228].velocity = vector7;
                 }
                 Projectile.localAI[0] += 1f;
-            }
-
-			//Flexible damage correction
-            if (player.MinionDamage() != Projectile.Calamity().spawnedPlayerMinionDamageValue)
-            {
-                int damage2 = (int)((float)Projectile.Calamity().spawnedPlayerMinionProjectileDamageValue /
-                    Projectile.Calamity().spawnedPlayerMinionDamageValue *
-                    player.MinionDamage());
-                Projectile.damage = damage2;
             }
 
 			//Periodically create dust

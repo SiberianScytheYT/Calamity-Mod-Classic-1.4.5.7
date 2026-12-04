@@ -80,8 +80,6 @@ namespace CalRD.Projectiles.Summon
             //Spawn effects
             if (Projectile.localAI[0] == 0f)
             {
-                Projectile.Calamity().spawnedPlayerMinionDamageValue = player.MinionDamage();
-                Projectile.Calamity().spawnedPlayerMinionProjectileDamageValue = Projectile.damage;
                 AttackMode = (int)Projectile.ai[0];
                 LimbID = (int)Projectile.ai[1];
                 Projectile.ai[0] = 0f;
@@ -101,13 +99,6 @@ namespace CalRD.Projectiles.Summon
             }
             Projectile.localAI[1] = AttackMode;
 
-            //Damage Update
-            if (player.MinionDamage() != Projectile.Calamity().spawnedPlayerMinionDamageValue)
-            {
-                int damage2 = (int)((float)Projectile.Calamity().spawnedPlayerMinionProjectileDamageValue /
-                    Projectile.Calamity().spawnedPlayerMinionDamageValue * player.MinionDamage());
-                Projectile.damage = damage2;
-            }
             //Variables
             float mindistance = 2000f;
             float longdistance = AttackMode != 2 ? 1300f : 1200f;

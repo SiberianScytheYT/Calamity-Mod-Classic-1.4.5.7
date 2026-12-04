@@ -7,8 +7,6 @@ namespace CalRD.Projectiles.Summon
 {
     public class IceSentry : ModProjectile
     {
-        private bool setDamage = true;
-
         public override void SetStaticDefaults()
         {
             //DisplayName.SetDefault("Ice Sentry");
@@ -31,20 +29,6 @@ namespace CalRD.Projectiles.Summon
         public override void AI()
         {
 			Player player = Main.player[Projectile.owner];
-            if (setDamage)
-            {
-                Projectile.Calamity().spawnedPlayerMinionDamageValue = player.MinionDamage();
-                Projectile.Calamity().spawnedPlayerMinionProjectileDamageValue = Projectile.damage;
-                setDamage = false;
-            }
-            if (player.MinionDamage() != Projectile.Calamity().spawnedPlayerMinionDamageValue)
-            {
-                int damage2 = (int)((float)Projectile.Calamity().spawnedPlayerMinionProjectileDamageValue /
-                    Projectile.Calamity().spawnedPlayerMinionDamageValue *
-                    player.MinionDamage());
-                Projectile.damage = damage2;
-            }
-
             Projectile.velocity = Vector2.Zero;
 
             Projectile.frameCounter++;

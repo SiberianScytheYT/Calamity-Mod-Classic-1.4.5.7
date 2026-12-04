@@ -59,8 +59,6 @@ namespace CalRD.Projectiles.Summon
                 Projectile.damage = 1; // For the initial tiny prick effect
                 Projectile.Damage();
                 Projectile.damage = oldDamage;
-                Projectile.Calamity().spawnedPlayerMinionDamageValue = player.MinionDamage();
-                Projectile.Calamity().spawnedPlayerMinionProjectileDamageValue = Projectile.damage;
                 Projectile.Center -= Vector2.UnitY * 1400f;
                 Projectile.localAI[0] += 1f;
             }
@@ -68,13 +66,6 @@ namespace CalRD.Projectiles.Summon
             {
                 Projectile.alpha = (int)MathHelper.Lerp(Projectile.alpha, 0f, 0.02f);
                 Projectile.velocity = Vector2.UnitY * 10f;
-            }
-            if (player.MinionDamage() != Projectile.Calamity().spawnedPlayerMinionDamageValue)
-            {
-                int trueDamage = (int)(Projectile.Calamity().spawnedPlayerMinionProjectileDamageValue /
-                    Projectile.Calamity().spawnedPlayerMinionDamageValue *
-                    player.MinionDamage());
-                Projectile.damage = trueDamage;
             }
             Projectile.frameCounter++;
             if (Projectile.frameCounter > 8)

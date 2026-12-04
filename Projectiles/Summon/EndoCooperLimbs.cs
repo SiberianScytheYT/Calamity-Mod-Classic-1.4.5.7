@@ -68,8 +68,6 @@ namespace CalRD.Projectiles.Summon
             //Spawn effects
             if (Projectile.localAI[0] == 0f)
             {
-                Projectile.Calamity().spawnedPlayerMinionDamageValue = player.MinionDamage();
-                Projectile.Calamity().spawnedPlayerMinionProjectileDamageValue = Projectile.damage;
                 Projectile.localAI[0] += 1f;
                 AttackMode = (int)Projectile.ai[0];
                 Projectile.ai[0] = 0f;
@@ -88,14 +86,6 @@ namespace CalRD.Projectiles.Summon
                 float rotateratio = 0.007f;
                 float rotation = (Math.Abs(body.velocity.X) + Math.Abs(body.velocity.Y)) * rotateratio;
                 Projectile.rotation += rotation * body.direction;
-            }
-
-            //Damage Update
-            if (player.MinionDamage() != Projectile.Calamity().spawnedPlayerMinionDamageValue)
-            {
-                int damage2 = (int)((float)Projectile.Calamity().spawnedPlayerMinionProjectileDamageValue /
-                    Projectile.Calamity().spawnedPlayerMinionDamageValue * player.MinionDamage());
-                Projectile.damage = damage2;
             }
 
             //Keep the limbs in place

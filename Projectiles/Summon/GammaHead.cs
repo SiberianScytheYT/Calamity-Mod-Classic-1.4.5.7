@@ -77,10 +77,6 @@ namespace CalRD.Projectiles.Summon
             {
                 int totalHeads = CalamityUtils.CountProjectiles(Projectile.type);
                 DeltaPosition = new Vector2(Main.rand.NextFloat(-42f - 6f * totalHeads, 42f + 6f * totalHeads), -Main.rand.NextFloat(8f, 64f + 7f * totalHeads));
-
-                Projectile.Calamity().spawnedPlayerMinionDamageValue = player.MinionDamage();
-                Projectile.Calamity().spawnedPlayerMinionProjectileDamageValue = Projectile.damage;
-
                 AngularMultiplier1 = Main.rand.NextFloat(3f);
                 AngularMultiplier2 = Main.rand.NextFloat(3f);
                 Projectile.netUpdate = true;
@@ -184,13 +180,6 @@ namespace CalRD.Projectiles.Summon
                     dust.scale = 1.3f;
                     dust.noGravity = true;
                 }
-            }
-            if (player.MinionDamage() != Projectile.Calamity().spawnedPlayerMinionDamageValue)
-            {
-                int trueDamage = (int)(Projectile.Calamity().spawnedPlayerMinionProjectileDamageValue /
-                    Projectile.Calamity().spawnedPlayerMinionDamageValue *
-                    player.MinionDamage());
-                Projectile.damage = trueDamage;
             }
 
             Vector2 returnPosition = DrawStartPosition + (player.direction > 0).ToDirectionInt() * 6f * Vector2.UnitX + DeltaPosition;

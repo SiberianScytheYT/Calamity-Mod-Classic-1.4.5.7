@@ -51,8 +51,6 @@ namespace CalRD.Projectiles.Summon
 			CalamityGlobalProjectile modProj = Projectile.Calamity();
             if (spawnDust)
             {
-                modProj.spawnedPlayerMinionDamageValue = player.MinionDamage();
-                modProj.spawnedPlayerMinionProjectileDamageValue = Projectile.damage;
                 int dustAmt = 20;
                 for (int d = 0; d < dustAmt; d++)
                 {
@@ -62,12 +60,6 @@ namespace CalRD.Projectiles.Summon
                 }
                 spawnDust = false;
             }
-			if (player.MinionDamage() != Projectile.Calamity().spawnedPlayerMinionDamageValue)
-			{
-				int damage2 = (int)((float)modProj.spawnedPlayerMinionProjectileDamageValue /
-					modProj.spawnedPlayerMinionDamageValue * player.MinionDamage());
-				Projectile.damage = damage2;
-			}
 
             bool correctMinion = Projectile.type == ModContent.ProjectileType<Shellfish>();
             player.AddBuff(ModContent.BuffType<ShellfishBuff>(), 3600);

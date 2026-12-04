@@ -68,8 +68,6 @@ namespace CalRD.Projectiles.Summon
 			//on spawn effects and flexible minions
             if (!dust)
             {
-                modProj.spawnedPlayerMinionDamageValue = player.MinionDamage();
-                modProj.spawnedPlayerMinionProjectileDamageValue = Projectile.damage;
                 int dustAmt = 16;
                 for (int dustIndex = 0; dustIndex < dustAmt; dustIndex++)
                 {
@@ -82,13 +80,6 @@ namespace CalRD.Projectiles.Summon
                     Main.dust[dusty].velocity = vector7;
                 }
                 dust = true;
-            }
-            if (player.MinionDamage() != modProj.spawnedPlayerMinionDamageValue)
-            {
-                int damage2 = (int)((float)modProj.spawnedPlayerMinionProjectileDamageValue /
-                    modProj.spawnedPlayerMinionDamageValue *
-                    player.MinionDamage());
-                Projectile.damage = damage2;
             }
 
 			//Bool setup

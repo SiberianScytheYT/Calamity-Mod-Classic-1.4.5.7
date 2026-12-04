@@ -66,13 +66,6 @@ namespace CalRD.Projectiles.Summon
                 Initialize(player);
                 Projectile.localAI[0] = 1f;
             }
-            if (player.MinionDamage() != Projectile.Calamity().spawnedPlayerMinionDamageValue)
-            {
-                int trueDamage = (int)((float)Projectile.Calamity().spawnedPlayerMinionProjectileDamageValue /
-                    Projectile.Calamity().spawnedPlayerMinionDamageValue *
-                    player.MinionDamage());
-                Projectile.damage = trueDamage;
-            }
             if (Projectile.owner == Main.myPlayer)
             {
                 NPC potentialTarget = Projectile.Center.MinionHoming(700f, player);
@@ -89,8 +82,6 @@ namespace CalRD.Projectiles.Summon
         }
         public void Initialize(Player player)
         {
-            Projectile.Calamity().spawnedPlayerMinionDamageValue = player.MinionDamage();
-            Projectile.Calamity().spawnedPlayerMinionProjectileDamageValue = Projectile.damage;
             for (int i = 0; i < 36; i++)
             {
                 Dust dust = Dust.NewDustPerfect(Projectile.Center, DustID.Torch);
