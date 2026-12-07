@@ -20,7 +20,6 @@ namespace CalRD.Projectiles.Summon
         {
             Projectile.width = 32;
             Projectile.height = 32;
-            Projectile.minion = true;
             Projectile.friendly = true;
             Projectile.ignoreWater = true;
             Projectile.alpha = 255;

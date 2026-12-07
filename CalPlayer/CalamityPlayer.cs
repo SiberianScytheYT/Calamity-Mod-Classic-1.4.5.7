@@ -5623,7 +5623,7 @@ namespace CalRD.CalPlayer
 						heldItem.hammer == 0 && heldItem.pick == 0 && heldItem.axe == 0 && heldItem.useStyle != 0 && 
 						!heldItem.accessory && heldItem.ammo == AmmoID.None)
 					{
-						proj.damage = (int)(proj.damage * summonNerfMult);
+						modifiers.SourceDamage *= (float)summonNerfMult;
 					}
 				}
             }
@@ -5634,33 +5634,33 @@ namespace CalRD.CalPlayer
 				if (heldItem.type == ModContent.ItemType<HalibutCannon>())
 				{
 					if (!Main.hardMode)
-						proj.damage = (int)(proj.damage * 0.5);
+						modifiers.SourceDamage *= 0.5f;
 					if (proj.type == ProjectileID.IchorBullet || proj.type == ModContent.ProjectileType<AcidBulletProj>())
-						proj.damage = (int)(proj.damage * 0.85);
+						modifiers.SourceDamage *= 0.85f;
 				}
 
                 switch (proj.type)
                 {
                     case ProjectileID.CrystalShard:
-	                    proj.damage = (int)(proj.damage * 0.6);
+	                    modifiers.SourceDamage *= 0.6f;
                         break;
                     case ProjectileID.ChlorophyteBullet:
-                        proj.damage = (int)(proj.damage * 0.8);
+	                    modifiers.SourceDamage *= 0.8f;
                         break;
                     case ProjectileID.HallowStar:
-	                    proj.damage = (int)(proj.damage * 0.7);
+	                    modifiers.SourceDamage *= 0.7f;
                         break;
                 }
 
                 if (proj.type == ModContent.ProjectileType<AcidBulletProj>() && heldItem.type == ModContent.ItemType<P90>())
-	                proj.damage = (int)(proj.damage * 0.75);
+	                modifiers.SourceDamage *= 0.75f;
             }
 
             if (proj.type == ProjectileID.SpectreWrath && Player.ghostHurt)
-	            proj.damage = (int)(proj.damage * 0.7);
+	            modifiers.SourceDamage *= 0.7f;
 
             if (yharonLore)
-	            proj.damage = (int)(proj.damage * 0.75);
+	            modifiers.SourceDamage *= 0.75f;
 
             #endregion
 
@@ -6076,17 +6076,17 @@ namespace CalRD.CalPlayer
 			// Reduce damage from vanilla traps
 			// 350 in normal, 450 in expert
 			if (proj.type == ProjectileID.Explosives)
-				proj.damage = (int)(proj.damage * (Main.expertMode ? 0.225 : 0.35));
+				modifiers.SourceDamage *= Main.expertMode ? 0.225f : 0.35f;
 			if (Main.expertMode)
 			{
 				// 140 in normal, 182 in expert
 				if (proj.type == ProjectileID.Boulder)
-					proj.damage = (int)(proj.damage * 0.65);
+					modifiers.SourceDamage *= 0.65f;
 			}
 
 			// Reduce the bullshit damage Ichor Stickers do
 			if (proj.type == ProjectileID.GoldenShowerHostile)
-				proj.damage = (int)(proj.damage * 0.35);
+				modifiers.SourceDamage *= 0.35f;
 
 			if (CalamityWorld.revenge)
 			{
@@ -6113,7 +6113,7 @@ namespace CalRD.CalPlayer
 					if (CalamityWorld.death)
 						damageMultiplier += (damageMultiplier - 1D) * 0.6;
 
-					proj.damage = (int)(proj.damage * damageMultiplier);
+					modifiers.SourceDamage *= (float)damageMultiplier;
 				}
 			}
 
@@ -6166,7 +6166,7 @@ namespace CalRD.CalPlayer
 
 			// Reduce damage
 			if (hasBanner)
-				BannerProjectileDamageReduction(proj, ref proj.damage, NPCBannerBuff);
+				BannerProjectileDamageReduction(proj, ref modifiers, NPCBannerBuff);
 
             if (projRefRare)
             {
@@ -6273,7 +6273,7 @@ namespace CalRD.CalPlayer
 					projectileDamageReduction *= 1f - (DRStat * 0.01f);
 
 				projectileDamageReduction = 1D / (1D + projectileDamageReduction);
-				proj.damage = (int)(proj.damage * projectileDamageReduction);
+				modifiers.SourceDamage *= (float)projectileDamageReduction;
 			}
 
 			if (CalamityWorld.ironHeart)
@@ -6312,7 +6312,7 @@ namespace CalRD.CalPlayer
 		#endregion
 
 		#region Banner Projectile Damage Reduction
-		private void BannerProjectileDamageReduction(Projectile proj, ref int damage, bool[] NPCBannerBuffs)
+		private void BannerProjectileDamageReduction(Projectile proj, ref Player.HurtModifiers modifiers, bool[] NPCBannerBuffs)
 		{
 			bool? reduceDamage = null;
 			double bannerDamageMultiplier = Main.expertMode ? 0.5 : 0.75;
@@ -6827,7 +6827,7 @@ namespace CalRD.CalPlayer
 					if (reduceDamage.HasValue)
 					{
 						if (reduceDamage.Value)
-							damage = (int)(damage * bannerDamageMultiplier);
+							modifiers.SourceDamage *= (float)bannerDamageMultiplier;
 
 						break;
 					}

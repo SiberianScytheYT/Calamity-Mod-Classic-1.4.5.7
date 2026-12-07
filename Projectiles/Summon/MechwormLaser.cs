@@ -26,8 +26,6 @@ namespace CalRD.Projectiles.Summon
             Projectile.penetrate = 4;
             Projectile.extraUpdates = 2;
             Projectile.timeLeft = 600;
-            Projectile.minion = true;
-            Projectile.minionSlots = 0;
             Projectile.tileCollide = false;
             Projectile.usesLocalNPCImmunity = true;
             Projectile.localNPCHitCooldown = 5;

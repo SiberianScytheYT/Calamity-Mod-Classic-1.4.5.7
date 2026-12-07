@@ -26,7 +26,6 @@ namespace CalRD.Projectiles.Summon
             Projectile.penetrate = 1;
             Projectile.timeLeft = 420;
             Projectile.ignoreWater = true;
-            Projectile.minion = true;
             Projectile.DamageType = DamageClass.Summon;
         }
 

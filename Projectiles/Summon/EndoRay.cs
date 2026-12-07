@@ -19,7 +19,6 @@ namespace CalRD.Projectiles.Summon
             Projectile.width = 4;
             Projectile.height = 4;
             Projectile.friendly = true;
-            Projectile.minion = true;
             Projectile.penetrate = 10;
             Projectile.extraUpdates = 100;
             Projectile.timeLeft = 265;

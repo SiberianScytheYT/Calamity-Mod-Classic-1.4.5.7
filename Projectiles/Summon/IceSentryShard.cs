@@ -17,7 +17,6 @@ namespace CalRD.Projectiles.Summon
             Projectile.aiStyle = 1;
             Projectile.coldDamage = true;
             Projectile.friendly = true;
-            Projectile.minion = true;
             Projectile.penetrate = 1;
 			Projectile.coldDamage = true;
             Projectile.DamageType = DamageClass.Summon;

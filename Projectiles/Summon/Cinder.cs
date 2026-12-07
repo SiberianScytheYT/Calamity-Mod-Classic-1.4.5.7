@@ -27,7 +27,6 @@ namespace CalRD.Projectiles.Summon
             Projectile.timeLeft = 300;
             Projectile.usesIDStaticNPCImmunity = true;
             Projectile.idStaticNPCHitCooldown = 10;
-            Projectile.minion = true;
             Projectile.DamageType = DamageClass.Summon;
         }
 

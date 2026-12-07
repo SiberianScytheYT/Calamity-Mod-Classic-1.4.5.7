@@ -25,7 +25,6 @@ namespace CalRD.Projectiles.Summon
             Projectile.timeLeft = 300;
             Projectile.alpha = 255;
             Projectile.scale = 1.1f;
-            Projectile.minion = true;
             AIType = ProjectileID.RainFriendly;
             Projectile.DamageType = DamageClass.Summon;
         }

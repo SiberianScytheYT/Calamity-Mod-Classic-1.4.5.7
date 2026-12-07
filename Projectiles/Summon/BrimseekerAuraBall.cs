@@ -35,8 +35,6 @@ namespace CalRD.Projectiles.Summon
             Projectile.height = 8;
             Projectile.friendly = true;
             Projectile.penetrate = 1;
-            Projectile.minion = true;
-            Projectile.minionSlots = 0f;
             Projectile.tileCollide = false;
             Projectile.DamageType = DamageClass.Summon;
         }

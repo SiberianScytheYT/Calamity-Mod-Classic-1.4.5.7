@@ -20,8 +20,6 @@ namespace CalRD.Projectiles.Summon
             Projectile.width = 20;
             Projectile.height = 28;
             Projectile.friendly = Projectile.hostile = false;
-            Projectile.minion = true;
-            Projectile.minionSlots = 0f;
             Projectile.timeLeft = 300;
             Projectile.tileCollide = true;
             Projectile.ignoreWater = true;

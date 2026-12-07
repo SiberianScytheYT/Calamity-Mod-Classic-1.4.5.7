@@ -23,7 +23,6 @@ namespace CalRD.Projectiles.DraedonsArsenal
             Projectile.width = 10;
             Projectile.height = 10;
             Projectile.friendly = true;
-            Projectile.minion = true;
             Projectile.penetrate = 1;
             Projectile.timeLeft = 600;
             Projectile.Calamity().hasInorganicEnemyHitBoost = true;

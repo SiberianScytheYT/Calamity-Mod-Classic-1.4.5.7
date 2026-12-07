@@ -24,13 +24,11 @@ namespace CalRD.Projectiles.Summon
             Projectile.height = 26;
             Projectile.netImportant = true;
             Projectile.friendly = true;
-            Projectile.minionSlots = 0f;
             Projectile.alpha = 75;
             Projectile.aiStyle = 26;
             Projectile.timeLeft = 18000;
             Projectile.penetrate = -1;
             Projectile.timeLeft *= 5;
-            Projectile.minion = true;
             AIType = ProjectileID.BabySlime;
             Projectile.tileCollide = false;
             Projectile.usesLocalNPCImmunity = true;

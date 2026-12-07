@@ -23,8 +23,6 @@ namespace CalRD.Projectiles.Summon
             Projectile.netImportant = true;
             Projectile.penetrate = 1;
             Projectile.timeLeft = 180;
-            Projectile.minion = true;
-            Projectile.minionSlots = 0f;
             Projectile.DamageType = DamageClass.Summon;
         }
 

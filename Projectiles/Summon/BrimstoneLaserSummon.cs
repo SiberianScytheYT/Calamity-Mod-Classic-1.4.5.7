@@ -24,8 +24,6 @@ namespace CalRD.Projectiles.Summon
             AIType = ProjectileID.DeathLaser;
             Projectile.friendly = true;
             Projectile.ignoreWater = true;
-            Projectile.minion = true;
-            Projectile.minionSlots = 0f;
             Projectile.penetrate = 1;
             Projectile.alpha = 120;
             Projectile.timeLeft = 300;

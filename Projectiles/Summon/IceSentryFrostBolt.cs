@@ -27,7 +27,6 @@ namespace CalRD.Projectiles.Summon
             Projectile.alpha = 255;
             Projectile.penetrate = 2;
             Projectile.timeLeft = 480;
-            Projectile.minion = true;
 			Projectile.coldDamage = true;
             Projectile.DamageType = DamageClass.Summon;
         }

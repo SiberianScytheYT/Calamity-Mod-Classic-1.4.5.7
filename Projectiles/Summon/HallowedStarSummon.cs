@@ -27,8 +27,6 @@ namespace CalRD.Projectiles.Summon
             Projectile.width = 24;
             Projectile.height = 24;
             Projectile.friendly = true;
-            Projectile.minion = true;
-            Projectile.minionSlots = 0f;
             Projectile.alpha = 50;
             Projectile.penetrate = 1;
             Projectile.tileCollide = false;

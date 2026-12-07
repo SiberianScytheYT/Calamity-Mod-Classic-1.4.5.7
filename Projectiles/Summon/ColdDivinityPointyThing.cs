@@ -65,12 +65,10 @@ namespace CalRD.Projectiles.Summon
             Projectile.netImportant = true;
             Projectile.friendly = true;
             Projectile.ignoreWater = true;
-            Projectile.minionSlots = 0f;
             Projectile.timeLeft = 18000;
             Projectile.penetrate = 1;
             Projectile.tileCollide = false;
             Projectile.timeLeft *= 5;
-            Projectile.minion = true;
             Projectile.DamageType = DamageClass.Summon;
         }
         public override void SendExtraAI(BinaryWriter writer)

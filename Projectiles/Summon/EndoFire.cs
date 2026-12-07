@@ -25,8 +25,6 @@ namespace CalRD.Projectiles.Summon
             Projectile.height = 22;
             Projectile.friendly = true;
             Projectile.ignoreWater = true;
-            Projectile.minion = true;
-            Projectile.minionSlots = 0f;
             Projectile.penetrate = -1;
             Projectile.extraUpdates = 10;
             Projectile.usesIDStaticNPCImmunity = true;

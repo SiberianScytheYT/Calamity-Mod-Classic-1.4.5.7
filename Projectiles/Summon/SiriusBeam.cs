@@ -21,8 +21,6 @@ namespace CalRD.Projectiles.Summon
             Projectile.width = 4;
             Projectile.height = 4;
             Projectile.friendly = true;
-            Projectile.minion = true;
-            Projectile.minionSlots = 0f;
             Projectile.extraUpdates = 220;
             Projectile.timeLeft = 1000;
 			Projectile.usesLocalNPCImmunity = true;

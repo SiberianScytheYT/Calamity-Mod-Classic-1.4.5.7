@@ -17,7 +17,6 @@ namespace CalRD.Projectiles.Summon
             Projectile.width = 26;
             Projectile.height = 32;
             Projectile.friendly = true;
-			Projectile.minion = true;
             Projectile.tileCollide = true;
             Projectile.penetrate = 1;
             Projectile.DamageType = DamageClass.Summon;

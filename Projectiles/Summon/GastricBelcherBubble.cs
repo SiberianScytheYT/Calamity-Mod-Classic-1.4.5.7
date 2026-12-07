@@ -18,7 +18,6 @@ namespace CalRD.Projectiles.Summon
 		{
 			Projectile.friendly = true;
 			Projectile.width = Projectile.height = 18;
-			Projectile.minion = true;
 			Projectile.timeLeft = 180;
 			Projectile.aiStyle = 72;
 			Projectile.DamageType = DamageClass.Summon;

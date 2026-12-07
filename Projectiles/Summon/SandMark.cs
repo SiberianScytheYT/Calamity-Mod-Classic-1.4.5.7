@@ -27,7 +27,6 @@ namespace CalRD.Projectiles.Summon
             Projectile.timeLeft = 900;
             Projectile.ignoreWater = true;
             Projectile.alpha = 255;
-			Projectile.minion = true;
             Projectile.penetrate = -1;
             Projectile.usesLocalNPCImmunity = true;
             Projectile.localNPCHitCooldown = 30 -

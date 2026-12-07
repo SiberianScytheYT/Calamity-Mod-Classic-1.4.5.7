@@ -28,8 +28,6 @@ namespace CalRD.Projectiles.Summon
             Projectile.friendly = true;
             Projectile.ignoreWater = true;
             Projectile.tileCollide = false;
-            Projectile.minionSlots = 0f;
-            Projectile.minion = true;
             Projectile.penetrate = 1;
             Projectile.timeLeft = 300;
 			Projectile.extraUpdates = 2;
