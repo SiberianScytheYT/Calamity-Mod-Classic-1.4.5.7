@@ -250,6 +250,7 @@ namespace CalRD.Projectiles.Summon
             Projectile.velocity = new Vector2(0f, 5f).RotatedBy(Projectile.velocity.ToRotation() + 1.5f);
             int sand = Projectile.NewProjectile(Projectile.GetSource_FromThis(), Projectile.Center, Vector2.Zero, ModContent.ProjectileType<SandExplosion>(), (int)(Projectile.damage * 0.7f), (int)(Projectile.knockBack * 0.7f), Projectile.owner, 0f, 0f);
             Main.projectile[sand].Center = Projectile.Center;
+            Main.projectile[sand].DamageType = DamageClass.Summon;
             Projectile.netUpdate = true;
             HitCooldown = 20;
             
