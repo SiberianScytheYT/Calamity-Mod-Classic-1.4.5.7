@@ -40,7 +40,8 @@ namespace CalRD.Items.Weapons.Summon
         {
             if (player.altFunctionUse != 2) //throws a flask
             {
-                Projectile.NewProjectile(source, position, new Vector2(velocity.X, velocity.Y), ModContent.ProjectileType<MK2FlaskSummon>(), damage, Item.knockBack, player.whoAmI);
+                int p = Projectile.NewProjectile(source, position, new Vector2(velocity.X, velocity.Y), ModContent.ProjectileType<MK2FlaskSummon>(), damage, Item.knockBack, player.whoAmI);
+                Main.projectile[p].originalDamage = Item.damage;
             }
             return false;
         }
