@@ -91,9 +91,10 @@ namespace CalRD.Projectiles.Summon
                     Projectile.velocity = Vector2.Lerp(Projectile.velocity, Projectile.DirectionTo(destination) * 24f, 0.03f);
                     if (Projectile.ai[0] % 3f == 2f && potentialTarget.Top.Y > Projectile.Bottom.Y)
                     {
-                        Projectile.NewProjectile(Projectile.GetSource_FromThis(), Projectile.Bottom, Projectile.DirectionTo(potentialTarget.Center).RotatedByRandom(0.15f) * 25f, 
+                        var p = Projectile.NewProjectile(Projectile.GetSource_FromThis(), Projectile.Bottom, Projectile.DirectionTo(potentialTarget.Center).RotatedByRandom(0.15f) * 25f, 
                             ModContent.ProjectileType<MidnightSunLaser>(),
                             Projectile.damage, Projectile.knockBack, Projectile.owner);
+                        Main.projectile[p].originalDamage = Projectile.damage;
                     }
 					Projectile.MinionAntiClump(0.35f);
                 }

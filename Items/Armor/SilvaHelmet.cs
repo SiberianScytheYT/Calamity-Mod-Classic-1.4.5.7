@@ -53,7 +53,8 @@ namespace CalRD.Items.Armor
                 }
                 if (player.ownedProjectileCounts[ModContent.ProjectileType<SilvaCrystal>()] < 1)
                 {
-                    Projectile.NewProjectile(player.GetSource_ItemUse(Item), player.Center.X, player.Center.Y, 0f, -1f, ModContent.ProjectileType<SilvaCrystal>(), (int)(1500f * player.MinionDamage()), 0f, Main.myPlayer, -20f, 0f);
+                    var p = Projectile.NewProjectile(player.GetSource_ItemUse(Item), player.Center.X, player.Center.Y, 0f, -1f, ModContent.ProjectileType<SilvaCrystal>(), (int)(1500f * player.MinionDamage()), 0f, Main.myPlayer, -20f, 0f);
+                    Main.projectile[p].originalDamage = 1500;
                 }
             }
             player.GetDamage(DamageClass.Summon) += 0.75f;

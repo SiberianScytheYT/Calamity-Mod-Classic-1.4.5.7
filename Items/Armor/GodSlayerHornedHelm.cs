@@ -129,19 +129,23 @@ namespace CalRD.Items.Armor
                         vector2.X = (float)Main.mouseX + Main.screenPosition.X;
                         vector2.Y = (float)Main.mouseY + Main.screenPosition.Y;
                         int curr = Projectile.NewProjectile(player.GetSource_ItemUse(Item), vector2.X, vector2.Y, velX, velY, ModContent.ProjectileType<MechwormHead>(), damage, 1f, owner);
+                        Main.projectile[curr].originalDamage = damage;
 
                         int prev = curr;
                         curr = Projectile.NewProjectile(player.GetSource_ItemUse(Item), vector2.X, vector2.Y, velX, velY, ModContent.ProjectileType<MechwormBody>(), damage, 1f, owner, (float)prev);
+                        Main.projectile[curr].originalDamage = damage;
 
                         prev = curr;
                         curr = Projectile.NewProjectile(player.GetSource_ItemUse(Item), vector2.X, vector2.Y, velX, velY, ModContent.ProjectileType<MechwormBody>(), damage, 1f, owner, (float)prev);
                         Main.projectile[prev].localAI[1] = (float)curr;
                         Main.projectile[prev].netUpdate = true;
+                        Main.projectile[curr].originalDamage = damage;
 
                         prev = curr;
                         curr = Projectile.NewProjectile(player.GetSource_ItemUse(Item), vector2.X, vector2.Y, velX, velY, ModContent.ProjectileType<MechwormTail>(), damage, 1f, owner, (float)prev);
                         Main.projectile[prev].localAI[1] = (float)curr;
                         Main.projectile[prev].netUpdate = true;
+                        Main.projectile[curr].originalDamage = damage;
                     }
                     else if (head != -1 && tail != -1)
                     {
@@ -152,15 +156,18 @@ namespace CalRD.Items.Armor
                         Main.projectile[body].ai[1] = 1f;
                         Main.projectile[body].minionSlots = 0f;
                         Main.projectile[body].netUpdate = true;
+                        Main.projectile[body].originalDamage = damage;
 
                         Main.projectile[back].localAI[1] = (float)tail;
                         Main.projectile[back].netUpdate = true;
                         Main.projectile[back].minionSlots = 0f;
                         Main.projectile[back].ai[1] = 1f;
+                        Main.projectile[back].originalDamage = damage;
 
                         Main.projectile[tail].ai[0] = (float)back;
                         Main.projectile[tail].netUpdate = true;
                         Main.projectile[tail].ai[1] = 1f;
+                        Main.projectile[tail].originalDamage = damage;
                     }
                 }
             }
