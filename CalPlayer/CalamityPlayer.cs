@@ -3680,6 +3680,7 @@ namespace CalRD.CalPlayer
             #region DashEffects
             if (Player.pulley && dashMod > 0)
             {
+	            Player.dashType = -1; // to avoid making an IL edit akin to Calamity 2.0's, we set the player's dash type directly to an unused index.
                 ModDashMovement();
 			}
             else if (Player.grappling[0] == -1 && !Player.tongued)
@@ -3687,7 +3688,10 @@ namespace CalRD.CalPlayer
                 ModHorizontalMovement();
 
 				if (dashMod > 0)
-                    ModDashMovement();
+				{
+					Player.dashType = -1;
+					ModDashMovement();
+				}
 
 				if (pAmulet && modStealth < 1f)
                 {
@@ -7247,7 +7251,7 @@ namespace CalRD.CalPlayer
 
 			// Put the player in a permanent state of dash cooldown. This is removed 1/5 of a second after disabling the effect.
 			// This is necessary so that arbitrary dashes from other mods are also blocked by Calamity.
-            if (!dashInactive && Player.dashDelay < DashDisableCooldown)
+            if (Player.dashDelay >= 0 && Player.dashDelay < DashDisableCooldown)
 			    Player.dashDelay = DashDisableCooldown;
 
 			// Prevent the possibility of Shield of Cthulhu invulnerability exploits.
@@ -8110,10 +8114,9 @@ namespace CalRD.CalPlayer
         #endregion
 
         #region Dash Stuff
-        public bool dashInactive;
         public void ModDashMovement()
         {
-            if (dashMod == 6 && dashInactive && Player.whoAmI == Main.myPlayer) //cryo lore
+            if (dashMod == 6 && Player.dashDelay < 0 && Player.whoAmI == Main.myPlayer) //cryo lore
             {
                 Rectangle rectangle = new Rectangle((int)((double)Player.position.X + (double)Player.velocity.X * 0.5 - 4.0), (int)((double)Player.position.Y + (double)Player.velocity.Y * 0.5 - 4.0), Player.width + 8, Player.height + 8);
                 for (int i = 0; i < Main.maxNPCs; i++)
@@ -8167,7 +8170,7 @@ namespace CalRD.CalPlayer
                     }
                 }
             }
-            if (dashMod == 4 && dashInactive && Player.whoAmI == Main.myPlayer) //Asgardian Aegis
+            if (dashMod == 4 && Player.dashDelay < 0 && Player.whoAmI == Main.myPlayer) //Asgardian Aegis
             {
                 Rectangle rectangle = new Rectangle((int)((double)Player.position.X + (double)Player.velocity.X * 0.5 - 4.0), (int)((double)Player.position.Y + (double)Player.velocity.Y * 0.5 - 4.0), Player.width + 8, Player.height + 8);
                 for (int i = 0; i < Main.maxNPCs; i++)
@@ -8223,7 +8226,7 @@ namespace CalRD.CalPlayer
                     }
                 }
             }
-            if (dashMod == 3 && dashInactive && Player.whoAmI == Main.myPlayer) //Elysian Aegis
+            if (dashMod == 3 && Player.dashDelay < 0 && Player.whoAmI == Main.myPlayer) //Elysian Aegis
             {
                 Rectangle rectangle = new Rectangle((int)((double)Player.position.X + (double)Player.velocity.X * 0.5 - 4.0), (int)((double)Player.position.Y + (double)Player.velocity.Y * 0.5 - 4.0), Player.width + 8, Player.height + 8);
                 for (int i = 0; i < Main.maxNPCs; i++)
@@ -8278,7 +8281,7 @@ namespace CalRD.CalPlayer
                     }
                 }
             }
-            if (dashMod == 2 && dashInactive && Player.whoAmI == Main.myPlayer) //Asgard's Valor
+            if (dashMod == 2 && Player.dashDelay < 0 && Player.whoAmI == Main.myPlayer) //Asgard's Valor
             {
                 Rectangle rectangle = new Rectangle((int)((double)Player.position.X + (double)Player.velocity.X * 0.5 - 4.0), (int)((double)Player.position.Y + (double)Player.velocity.Y * 0.5 - 4.0), Player.width + 8, Player.height + 8);
                 for (int i = 0; i < Main.maxNPCs; i++)
@@ -8332,7 +8335,7 @@ namespace CalRD.CalPlayer
                     }
                 }
             }
-            if (dashMod == 8 && dashInactive && Player.whoAmI == Main.myPlayer) //plaguebringer armor
+            if (dashMod == 8 && Player.dashDelay < 0 && Player.whoAmI == Main.myPlayer) //plaguebringer armor
             {
                 Rectangle rectangle = new Rectangle((int)(Player.position.X + Player.velocity.X * 0.5f - 4f), (int)(Player.position.Y + Player.velocity.Y * 0.5f - 4f), Player.width + 8, Player.height + 8);
                 for (int i = 0; i < Main.maxNPCs; i++)
@@ -8374,7 +8377,7 @@ namespace CalRD.CalPlayer
                     }
                 }
             }
-            if (dashMod == 1 && dashInactive && Player.whoAmI == Main.myPlayer) //Counter Scarf
+            if (dashMod == 1 && Player.dashDelay < 0 && Player.whoAmI == Main.myPlayer) //Counter Scarf
             {
                 Rectangle rectangle = new Rectangle((int)((double)Player.position.X + (double)Player.velocity.X * 0.5 - 4.0), (int)((double)Player.position.Y + (double)Player.velocity.Y * 0.5 - 4.0), Player.width + 8, Player.height + 8);
                 for (int i = 0; i < Main.maxNPCs; i++)
@@ -8408,7 +8411,7 @@ namespace CalRD.CalPlayer
             {
                 return;
             }
-            if (dashInactive)
+            if (Player.dashDelay < 0)
             {
                 float num7 = 12f;
                 float num8 = 0.985f;
@@ -8570,7 +8573,6 @@ namespace CalRD.CalPlayer
                         return;
                     }
                     Player.dashDelay = delay;
-                    dashInactive = false;
                     if (Player.velocity.X < 0f)
                     {
                         Player.velocity.X = -num9;
@@ -8634,7 +8636,7 @@ namespace CalRD.CalPlayer
                         {
                             Player.velocity.X = Player.velocity.X / 2f;
                         }
-                        dashInactive = true;
+                        Player.dashDelay = -1;
                         for (int num17 = 0; num17 < 20; num17++)
                         {
                             int num18 = Dust.NewDust(Player.position, Player.width, Player.height, 235, 0f, 0f, 100, default, 2f);
@@ -8696,7 +8698,7 @@ namespace CalRD.CalPlayer
                         {
                             Player.velocity.X = Player.velocity.X / 2f;
                         }
-                        dashInactive = true;
+                        Player.dashDelay = -1;
                         for (int num24 = 0; num24 < 20; num24++)
                         {
                             int num25 = Dust.NewDust(Player.position, Player.width, Player.height, 246, 0f, 0f, 100, default, 3f);
@@ -8759,7 +8761,7 @@ namespace CalRD.CalPlayer
                         {
                             Player.velocity.X = Player.velocity.X / 2f;
                         }
-                        dashInactive = true;
+                        Player.dashDelay = -1;
                         for (int num24 = 0; num24 < 40; num24++)
                         {
                             int num25 = Dust.NewDust(Player.position, Player.width, Player.height, 244, 0f, 0f, 100, default, 3f);
@@ -8822,7 +8824,7 @@ namespace CalRD.CalPlayer
                         {
                             Player.velocity.X = Player.velocity.X / 2f;
                         }
-                        dashInactive = true;
+                        Player.dashDelay = -1;
                         for (int num24 = 0; num24 < 60; num24++)
                         {
                             int num25 = Dust.NewDust(Player.position, Player.width, Player.height, 244, 0f, 0f, 100, default, 3f);
@@ -8885,7 +8887,7 @@ namespace CalRD.CalPlayer
                         {
                             Player.velocity.X = Player.velocity.X / 2f;
                         }
-                        dashInactive = true;
+                        Player.dashDelay = -1;
                         for (int num24 = 0; num24 < 60; num24++)
                         {
                             int num25 = Dust.NewDust(Player.position, Player.width, Player.height, 33, 0f, 0f, 100, default, 3f);
@@ -8948,7 +8950,7 @@ namespace CalRD.CalPlayer
                         {
                             Player.velocity.X = Player.velocity.X / 2f;
                         }
-                        dashInactive = true;
+                        Player.dashDelay = -1;
                         for (int num24 = 0; num24 < 60; num24++)
                         {
                             int num25 = Dust.NewDust(Player.position, Player.width, Player.height, 67, 0f, 0f, 100, default, 1.25f);
@@ -9011,7 +9013,7 @@ namespace CalRD.CalPlayer
                         {
                             Player.velocity.X = Player.velocity.X / 2f;
                         }
-                        dashInactive = true;
+                        Player.dashDelay = -1;
                         for (int num17 = 0; num17 < 20; num17++)
                         {
                             int num18 = Dust.NewDust(Player.position, Player.width, Player.height, 70, 0f, 0f, 100, default, 2f);
@@ -9073,7 +9075,7 @@ namespace CalRD.CalPlayer
                         {
                             Player.velocity.X = Player.velocity.X / 2f;
                         }
-                        dashInactive = true;
+                        Player.dashDelay = -1;
                         for (int num24 = 0; num24 < 60; num24++)
                         {
                             int num25 = Dust.NewDust(Player.position, Player.width, Player.height, 89, 0f, 0f, 100, default, 1.25f);
@@ -9136,7 +9138,7 @@ namespace CalRD.CalPlayer
         public void ModHorizontalMovement()
         {
             float num = (Player.accRunSpeed + Player.maxRunSpeed) / 2f;
-            if (Player.controlLeft && Player.velocity.X > -Player.accRunSpeed && !dashInactive)
+            if (Player.controlLeft && Player.velocity.X > -Player.accRunSpeed && Player.dashDelay >= 0)
             {
                 if (Player.velocity.X < -num && Player.velocity.Y == 0f && !Player.mount.Active)
                 {
@@ -9203,7 +9205,7 @@ namespace CalRD.CalPlayer
                     }
                 }
             }
-            else if (Player.controlRight && Player.velocity.X < Player.accRunSpeed && !dashInactive)
+            else if (Player.controlRight && Player.velocity.X < Player.accRunSpeed && Player.dashDelay >= 0)
             {
                 if (Player.velocity.X > num && Player.velocity.Y == 0f && !Player.mount.Active)
                 {

@@ -1006,7 +1006,7 @@ namespace CalRD.CalPlayer
 				modPlayer.hurtSoundTimer--;
 			if (modPlayer.icicleCooldown > 0)
 				modPlayer.icicleCooldown--;
-			if (modPlayer.statisTimer > 0 && !modPlayer.dashInactive)
+			if (modPlayer.statisTimer > 0 && player.dashDelay >= 0)
 				modPlayer.statisTimer = 0;
 			if (modPlayer.hallowedRuneCooldown > 0)
 				modPlayer.hallowedRuneCooldown--;
