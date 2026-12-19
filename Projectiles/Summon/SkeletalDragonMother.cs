@@ -43,8 +43,9 @@ namespace CalRD.Projectiles.Summon
             {
                 for (int i = 0; i < 2; i++)
                 {
-                    Projectile.NewProjectile(Projectile.GetSource_FromThis(), Projectile.Center + Utils.RandomVector2(Main.rand, -24f, 24f), 
+                    int p = Projectile.NewProjectile(Projectile.GetSource_FromThis(), Projectile.Center + Utils.RandomVector2(Main.rand, -24f, 24f), 
                         Vector2.One.RotatedByRandom(MathHelper.TwoPi) * 4f, ModContent.ProjectileType<SkeletalDragonChild>(), Projectile.damage, Projectile.knockBack, player.whoAmI, Projectile.whoAmI);
+                    Main.projectile[p].originalDamage = Projectile.originalDamage;
                 }
                 Projectile.localAI[0] = 1f;
             }

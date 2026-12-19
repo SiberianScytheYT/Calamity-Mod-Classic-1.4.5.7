@@ -51,7 +51,8 @@ namespace CalRD.Items.Weapons.Summon
 			CalamityUtils.KillShootProjectiles(true, type, player);
             CalamityPlayer modPlayer = player.Calamity();
             bool hasSummonerSet = modPlayer.tarraSummon || modPlayer.bloodflareSummon || modPlayer.godSlayerSummon || modPlayer.silvaSummon || modPlayer.dsSetBonus || modPlayer.omegaBlueSet || modPlayer.fearmongerSet; //demonshade included so summoner isn't forced to use auric for BR
-            Projectile.NewProjectile(source, Main.MouseWorld, Vector2.Zero, type, (int)(damage * (hasSummonerSet ? 1 : 0.66)), Item.knockBack, player.whoAmI, 0f, 0f);
+            int p = Projectile.NewProjectile(source, Main.MouseWorld, Vector2.Zero, type, (int)(damage * (hasSummonerSet ? 1 : 0.66)), Item.knockBack, player.whoAmI, 0f, 0f);
+            Main.projectile[p].originalDamage = (int)(int)(Item.damage * (hasSummonerSet ? 1 : 0.66));
             return false;
         }
 

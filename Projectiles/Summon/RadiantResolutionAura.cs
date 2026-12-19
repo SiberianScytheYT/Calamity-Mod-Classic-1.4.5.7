@@ -71,6 +71,8 @@ namespace CalRD.Projectiles.Summon
 
             int radiantOrbDamage = (int)(Projectile.damage * newMult);
             int radiantOrbAppearRate = (int)(130 * Math.Pow(0.9, allocatedSlots));
+            
+            int radiantOrbOriginalDamage = (int)(Projectile.originalDamage * newMult);
 
             if (radiantOrbAppearRate < 7)
                 radiantOrbAppearRate = 7;
@@ -87,19 +89,22 @@ namespace CalRD.Projectiles.Summon
                     for (int i = 0; i < 2; i++)
                     {
                         float angle = MathHelper.Lerp(-MathHelper.ToRadians(20f), MathHelper.ToRadians(20f), i / 2f);
-                        Projectile.NewProjectile(Projectile.GetSource_FromThis(), Projectile.Center, Projectile.DirectionTo(potentialTarget.Center).RotatedBy(angle) * 15f,
+                        int p = Projectile.NewProjectile(Projectile.GetSource_FromThis(), Projectile.Center, Projectile.DirectionTo(potentialTarget.Center).RotatedBy(angle) * 15f,
                             ModContent.ProjectileType<RadiantResolutionFire>(), radiantOrbDamage / 2, Projectile.knockBack, Projectile.owner);
+                        Main.projectile[p].originalDamage = radiantOrbOriginalDamage / 2;
                     }
                 }
                 if (Projectile.ai[1] % radiantOrbAppearRate == radiantOrbAppearRate - 1)
                 {
-                    Projectile.NewProjectile(Projectile.GetSource_FromThis(), Projectile.Center + Utils.NextVector2Unit(Main.rand) * Main.rand.NextFloat(100f, 360f),
+                    int p2 = Projectile.NewProjectile(Projectile.GetSource_FromThis(), Projectile.Center + Utils.NextVector2Unit(Main.rand) * Main.rand.NextFloat(100f, 360f),
                         Projectile.DirectionTo(potentialTarget.Center) * 2f, ModContent.ProjectileType<RadiantResolutionOrb>(), radiantOrbDamage, Projectile.knockBack * 4f, Projectile.owner);
+                    Main.projectile[p2].originalDamage = radiantOrbOriginalDamage;
                     for (int i = 0; i < 3; i++)
                     {
                         float angle = MathHelper.Lerp(-MathHelper.ToRadians(30f), MathHelper.ToRadians(30f), i / 3f);
-                        Projectile.NewProjectile(Projectile.GetSource_FromThis(), Projectile.Center, Projectile.DirectionTo(potentialTarget.Center).RotatedBy(angle) * 19f,
+                        int p = Projectile.NewProjectile(Projectile.GetSource_FromThis(), Projectile.Center, Projectile.DirectionTo(potentialTarget.Center).RotatedBy(angle) * 19f,
                             ModContent.ProjectileType<RadiantResolutionFire>(), radiantOrbDamage / 2, Projectile.knockBack, Projectile.owner);
+                        Main.projectile[p].originalDamage = radiantOrbOriginalDamage / 2;
                     }
                 }
             }

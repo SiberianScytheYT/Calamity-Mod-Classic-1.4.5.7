@@ -181,7 +181,8 @@ namespace CalRD.Projectiles.Summon
 								velocity.Normalize();
 								velocity *= projSpeed;
 								velocity *= speedMult;
-								Projectile.NewProjectile(Projectile.GetSource_FromThis(), Projectile.Center, velocity, projType, projDmg, Projectile.knockBack, Projectile.owner, 0f, 0f);
+								int p = Projectile.NewProjectile(Projectile.GetSource_FromThis(), Projectile.Center, velocity, projType, projDmg, Projectile.knockBack, Projectile.owner, 0f, 0f);
+								Main.projectile[p].originalDamage = Projectile.damage;
 							}
 							Projectile.netUpdate = true;
 						}
@@ -278,7 +279,8 @@ namespace CalRD.Projectiles.Summon
 							{
 								Vector2 projVelocity = whereIsTarget * 2f;
 								int projDmg = (int)(Projectile.damage * 1.5f);
-								Projectile.NewProjectile(Projectile.GetSource_FromThis(), Projectile.Center, projVelocity, projType, projDmg, Projectile.knockBack, Projectile.owner, 0f, 1f);
+								int p = Projectile.NewProjectile(Projectile.GetSource_FromThis(), Projectile.Center, projVelocity, projType, projDmg, Projectile.knockBack, Projectile.owner, 0f, 1f);
+								Main.projectile[p].originalDamage = Projectile.damage;
 							}
 							if (Main.rand.NextBool(3))
 							{
@@ -402,7 +404,8 @@ namespace CalRD.Projectiles.Summon
 			for (int i = -8; i <= 8; i += 8)
 			{
 				Vector2 perturbedSpeed = projVelocity.RotatedBy(MathHelper.ToRadians(i));
-				Projectile.NewProjectile(Projectile.GetSource_FromThis(), Projectile.Center, perturbedSpeed, projType, projDmg, Projectile.knockBack * attackMult, Projectile.owner, Main.rand.Next(3), 1f);
+				int p = Projectile.NewProjectile(Projectile.GetSource_FromThis(), Projectile.Center, perturbedSpeed, projType, projDmg, Projectile.knockBack * attackMult, Projectile.owner, Main.rand.Next(3), 1f);
+				Main.projectile[p].originalDamage = Projectile.damage;
 			}
 		}
 
@@ -461,7 +464,8 @@ namespace CalRD.Projectiles.Summon
 				int tentacleAmt = 6;
 				for (int tentacleIndex = 0; tentacleIndex < tentacleAmt; tentacleIndex++)
 				{
-					Projectile.NewProjectile(Projectile.GetSource_FromThis(), Projectile.Center, Vector2.Zero, ModContent.ProjectileType<PlantTentacle>(), Projectile.damage, Projectile.knockBack, Projectile.owner, tentacleIndex, Projectile.GetByUUID(Projectile.owner, Projectile.whoAmI));
+					int p = Projectile.NewProjectile(Projectile.GetSource_FromThis(), Projectile.Center, Vector2.Zero, ModContent.ProjectileType<PlantTentacle>(), Projectile.damage, Projectile.knockBack, Projectile.owner, tentacleIndex, Projectile.GetByUUID(Projectile.owner, Projectile.whoAmI));
+					Main.projectile[p].originalDamage = Projectile.damage;
 				}
 			}
 		}

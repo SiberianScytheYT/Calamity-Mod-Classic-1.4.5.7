@@ -131,12 +131,12 @@ namespace CalRD.Projectiles.Summon
                 for (int i = 0; i < 4; i++)
                 {
                     Projectile.NewProjectile(Projectile.GetSource_FromThis(), Projectile.Center, Vector2.UnitY.RotatedByRandom(MathHelper.TwoPi) * 8f, ModContent.ProjectileType<RustShrapnel>(),
-                        (int)(ExplosionShrapnelBaseDamage * player.MinionDamage()), 2f, Projectile.owner);
+                        (int)(ExplosionShrapnelBaseDamage), 2f, Projectile.owner);
                 }
                 Projectile.Kill();
             }
         }
 
-        public override bool? CanDamage()/* tModPorter Suggestion: Return null instead of true */ => Projectile.localAI[0] == 0f; // Only do damage from the initial 1 damage prick, and never again. This is a support summon.
+        public override bool? CanDamage() => Projectile.localAI[0] == 0f; // Only do damage from the initial 1 damage prick, and never again. This is a support summon.
     }
 }

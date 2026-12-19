@@ -193,6 +193,7 @@ namespace CalRD.Projectiles.DraedonsArsenal
                     laser.tileCollide = false;
                     laser.netUpdate = true;
                     laser.Calamity().forceMinion = true;
+                    laser.originalDamage = Projectile.originalDamage;
                 }
                 Projectile.ai[1]++;
                 OldCenter = Projectile.Center;

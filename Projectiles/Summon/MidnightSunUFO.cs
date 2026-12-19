@@ -94,7 +94,7 @@ namespace CalRD.Projectiles.Summon
                         var p = Projectile.NewProjectile(Projectile.GetSource_FromThis(), Projectile.Bottom, Projectile.DirectionTo(potentialTarget.Center).RotatedByRandom(0.15f) * 25f, 
                             ModContent.ProjectileType<MidnightSunLaser>(),
                             Projectile.damage, Projectile.knockBack, Projectile.owner);
-                        Main.projectile[p].originalDamage = Projectile.damage;
+                        Main.projectile[p].originalDamage = Projectile.originalDamage;
                     }
 					Projectile.MinionAntiClump(0.35f);
                 }

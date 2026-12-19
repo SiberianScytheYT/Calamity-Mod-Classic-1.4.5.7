@@ -125,6 +125,7 @@ namespace CalRD.Projectiles.Summon
 					velocity *= shootSpeed;
                     int beam = Projectile.NewProjectile(Projectile.GetSource_FromThis(), source, velocity, ProjectileID.HeatRay, Projectile.damage, Projectile.knockBack, Projectile.owner);
                     Main.projectile[beam].Calamity().forceMinion = true;
+                    Main.projectile[beam].originalDamage = Projectile.originalDamage;
                     Projectile.ai[0] = 50f;
                 }
             }

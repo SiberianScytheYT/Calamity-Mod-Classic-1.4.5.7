@@ -23,8 +23,6 @@ namespace CalRD.Projectiles.Summon
             Projectile.extraUpdates = 2;
 			Projectile.tileCollide = false;
             Projectile.friendly = true;
-            Projectile.minion = true;
-            Projectile.minionSlots = 0f;
             Projectile.ignoreWater = true;
             Projectile.aiStyle = 1;
             AIType = ProjectileID.BulletHighVelocity;

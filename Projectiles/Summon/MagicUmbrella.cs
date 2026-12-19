@@ -25,11 +25,9 @@ namespace CalRD.Projectiles.Summon
             Projectile.netImportant = true;
             Projectile.friendly = true;
             Projectile.ignoreWater = true;
-            Projectile.minionSlots = 0f;
             Projectile.timeLeft = 180;
             Projectile.penetrate = 10;
             Projectile.tileCollide = false;
-            Projectile.minion = true;
             Projectile.usesLocalNPCImmunity = true;
             Projectile.localNPCHitCooldown = 10;
 			Projectile.alpha = 255;

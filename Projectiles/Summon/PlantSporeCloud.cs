@@ -25,7 +25,6 @@ namespace CalRD.Projectiles.Summon
             Projectile.alpha = 60;
             Projectile.penetrate = -1;
             Projectile.tileCollide = false;
-            Projectile.minion = true;
             Projectile.usesLocalNPCImmunity = true;
             Projectile.localNPCHitCooldown = 30;
             Projectile.DamageType = DamageClass.Summon;

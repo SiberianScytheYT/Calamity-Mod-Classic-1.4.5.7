@@ -41,7 +41,8 @@ namespace CalRD.Items.Weapons.Summon
         {
             if (player.altFunctionUse != 2)
             {
-                Projectile.NewProjectile(source, Main.MouseWorld, Vector2.Zero, type, damage, Item.knockBack, player.whoAmI, 0f, 1f);
+                int p = Projectile.NewProjectile(source, Main.MouseWorld, Vector2.Zero, type, damage, Item.knockBack, player.whoAmI, 0f, 1f);
+                Main.projectile[p].originalDamage = Item.damage;
             }
             return false;
         }

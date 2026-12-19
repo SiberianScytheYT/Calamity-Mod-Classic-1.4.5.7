@@ -1535,7 +1535,7 @@ namespace CalRD.NPCs
 
                 case NPCID.CultistBoss:
                     npcLoot.AddIf(() => Main.expertMode, ModContent.ItemType<StardustStaff>(), 3);
-                    npcLoot.AddIf(() => Main.expertMode, ModContent.ItemType<StardustStaff>(), 5);
+                    npcLoot.AddIf(() => !Main.expertMode, ModContent.ItemType<StardustStaff>(), 5);
                     npcLoot.Add(ModContent.ItemType<ThornBlossom>(), DropHelper.RareVariantDropRateInt);
                     break;
 

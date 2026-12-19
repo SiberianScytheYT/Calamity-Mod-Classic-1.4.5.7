@@ -262,6 +262,7 @@ namespace CalRD.Projectiles.Summon
 							Main.projectile[spark].usesIDStaticNPCImmunity = true;
 							Main.projectile[spark].idStaticNPCHitCooldown = 10;
 							Main.projectile[spark].usesLocalNPCImmunity = false;
+							Main.projectile[spark].originalDamage = Projectile.originalDamage;
 						}
 						sparkCounter = 0;
 					}
@@ -506,6 +507,7 @@ namespace CalRD.Projectiles.Summon
 										Main.projectile[spark].usesIDStaticNPCImmunity = true;
 										Main.projectile[spark].idStaticNPCHitCooldown = 10;
 										Main.projectile[spark].usesLocalNPCImmunity = false;
+										Main.projectile[spark].originalDamage = Projectile.originalDamage;
 									}
 									sparkCounter = 0;
 								}

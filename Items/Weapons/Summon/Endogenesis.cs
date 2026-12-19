@@ -83,6 +83,8 @@ namespace CalRD.Items.Weapons.Summon
                 AttackMode++;
                 if (AttackMode > 3)
                     AttackMode = 0;
+                Main.projectile[body].originalDamage = (int)(Item.damage * dmgMult);
+                Main.projectile[limbs].originalDamage = (int)(Item.damage * dmgMult);
             }
             return false;
         }

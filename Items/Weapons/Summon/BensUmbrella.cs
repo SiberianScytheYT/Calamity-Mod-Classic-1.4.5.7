@@ -48,7 +48,8 @@ namespace CalRD.Items.Weapons.Summon
 		public override bool Shoot(Player player, EntitySource_ItemUse_WithAmmo source, Vector2 position, Vector2 velocity, int type, int damage, float knockback)
 		{
 			CalamityUtils.KillShootProjectiles(true, type, player);
-			Projectile.NewProjectile(source, position, Vector2.Zero, type, damage, Item.knockBack, player.whoAmI);
+			int p = Projectile.NewProjectile(source, position, Vector2.Zero, type, damage, Item.knockBack, player.whoAmI);
+			Main.projectile[p].originalDamage = Item.damage;
 			return false;
 		}
 

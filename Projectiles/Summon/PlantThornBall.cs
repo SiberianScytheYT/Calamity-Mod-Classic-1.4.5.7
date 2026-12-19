@@ -20,7 +20,6 @@ namespace CalRD.Projectiles.Summon
             Projectile.friendly = true;
             Projectile.penetrate = 3;
             Projectile.timeLeft = 300;
-            Projectile.minion = true;
 			Projectile.aiStyle = 14;
             Projectile.usesLocalNPCImmunity = true;
             Projectile.localNPCHitCooldown = 10;
